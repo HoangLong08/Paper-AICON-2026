@@ -22,3 +22,4 @@ notebooks/
 # smoke-test synthetic
 results/_smoke*/
 
+results/_local*

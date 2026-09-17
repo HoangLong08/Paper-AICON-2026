@@ -65,8 +65,9 @@ def main() -> None:
     r = subprocess.run([sys.executable, "-m", "kaggle", "kernels", "push", "-p", str(tmp)],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
     print(r.stdout.strip()); print(r.stderr.strip()[-800:])
-    if r.returncode != 0:
-        raise SystemExit(r.returncode)
+    # CLI trả mã 0 cả khi push bị từ chối (vd. "Maximum batch CPU session count") -> đọc stdout
+    if r.returncode != 0 or "successfully pushed" not in r.stdout:
+        raise SystemExit(f"[push] THẤT BẠI: {args.name}")
     print(f"[prov] {slug} <- notebooks/kaggle_{args.name}.py @commit {commit[:12]} dirty={dirty} "
           f"gpu={args.gpu} datasets={args.dataset} kernels={args.kernel}")
 
