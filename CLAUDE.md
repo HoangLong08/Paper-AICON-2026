@@ -5,9 +5,11 @@ Toàn bộ thực nghiệm dự kiến chạy trên Kaggle free tier (< 3 GPU-gi
 
 ## Kaggle MCP
 
-Server: **Kaggle official MCP** — `https://www.kaggle.com/mcp` (HTTP, OAuth 2.0), khai báo trong `.mcp.json`. Không cần cài gì local.
+Server: **Kaggle official MCP** — `https://www.kaggle.com/mcp` (HTTP), khai báo trong `.mcp.json`. Không cần cài gì local.
 
-- **Xác thực / hết hạn token**: gõ `/mcp` → chọn `kaggle` → *Authenticate* → Allow trên trình duyệt. Token tĩnh `~/.kaggle/access_token` (KGAT_) chỉ dùng cho `kaggle` CLI, **không** dùng được cho MCP.
+- **Xác thực**: dùng token tĩnh `~/.kaggle/access_token` (KGAT_) qua header `Authorization: Bearer ${KAGGLE_API_TOKEN}` trong `.mcp.json` — cùng biến môi trường (User scope) mà paper 3 và 4 đã dùng. **Không** hard-code token vào `.mcp.json` vì file này commit lên git. Khi token hết hạn / đổi token: cập nhật lại biến môi trường rồi khởi động lại VS Code.
+- **Không dùng OAuth** (`/mcp` → Authenticate): Kaggle đăng ký client kiểu public (`token_endpoint_auth_method: none`) nhưng không khai báo `token_endpoint_auth_methods_supported`, Claude Code (≤ 2.1.220) rơi về `client_secret_basic` và báo lỗi `client_secret_basic authentication requires a client_secret`. Nếu gặp lại lỗi này, xoá entry `kaggle|…` trong `~/.claude/.credentials.json` (`mcpOAuth`).
+- Schema tool: mọi tham số bọc trong `request` (vd. `get_accelerator_quota` → `{"request": {}}`).
 - **Tool read-only** đã allow sẵn trong `.claude/settings.local.json`; tool ghi (`save_notebook`, `upload_dataset_file`, `cancel_notebook_session`, `submit_to_competition`, `create_*`, `update_*`) luôn hỏi trước khi gọi.
 
 Quy trình thực nghiệm chuẩn:
