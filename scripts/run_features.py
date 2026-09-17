@@ -36,6 +36,27 @@ MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
 STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
 
 
+def find_class_root(hint: Path, max_depth: int = 4) -> Path:
+    """Dò thư mục chứa đủ 10 thư mục lớp EuroSAT, bắt đầu từ `hint` rồi lên
+    /kaggle/input. Điểm mount trên Kaggle có thể lồng thêm một cấp so với cây
+    file mà API liệt kê — không đoán, in cây ra log và dò."""
+    starts = [hint, hint.parent, Path("/kaggle/input")]
+    for s in starts:
+        if not s.is_dir():
+            continue
+        print(f"[data] cây {s}:")
+        for p in sorted(s.iterdir())[:20]:
+            print(f"        {p.name}{'/' if p.is_dir() else ''}")
+        stack = [(s, 0)]
+        while stack:
+            d, depth = stack.pop()
+            if all((d / c).is_dir() for c in CLASSES) and any((d / CLASSES[0]).glob("*.jpg")):
+                return d
+            if depth < max_depth:
+                stack.extend((x, depth + 1) for x in d.iterdir() if x.is_dir() and not x.name.startswith("."))
+    raise FileNotFoundError(f"không tìm thấy thư mục chứa 10 lớp EuroSAT (jpg) quanh {hint}")
+
+
 class Imgs(Dataset):
     def __init__(self, root: Path, paths: list[str], size: int):
         self.root, self.paths, self.size = root, paths, size
@@ -121,7 +142,8 @@ def main() -> None:
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"[env ] device={dev} torch={torch.__version__}")
 
-    root = Path(cfg["data_root"])
+    root = find_class_root(Path(cfg["data_root"]))
+    print(f"[data] root = {root}")
     df = index_images(root)
     if args.limit:
         df = df.sample(n=args.limit, random_state=0).sort_index().reset_index(drop=True)
@@ -154,12 +176,14 @@ def main() -> None:
                         path=df.path.to_numpy().astype("U64"), row_id=np.arange(len(df)))
     sha = sha256_file(npz)
 
-    geo = None if args.limit else geo_probe(Path(cfg["bands_root"]), df)
+    bands_root = root.parent / "EuroSATallBands"  # cùng cấp với thư mục RGB đã dò
+    geo = None if args.limit else geo_probe(bands_root, df)
     geo_available = geo is not None and "lat" in geo and geo.lat.notna().mean() > 0.95
     if geo is not None:
         geo.to_csv(out / "geo.csv", index=False)
 
     write_manifest(out, cfg["experiment"], cfg, extra={
+        "data_root_resolved": str(root), "bands_root_resolved": str(bands_root),
         "features_sha256": sha, "features_bytes": npz.stat().st_size,
         "n_rows": int(len(df)), "feat_dim": 512, "classes": CLASSES,
         "split_counts": df.split.value_counts().to_dict(),
