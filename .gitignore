@@ -16,3 +16,9 @@ paper/*.log
 paper/*.out
 paper/*.bbl
 paper/*.blg
+
+# Script Kaggle sinh tu dong: ban chinh nam tren Kaggle (versioned), commit hash + sha12 nam trong file
+notebooks/
+# smoke-test synthetic
+results/_smoke*/
+
