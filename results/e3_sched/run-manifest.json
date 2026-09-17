@@ -1,0 +1,241 @@
+{
+  "experiment": "e3_sched",
+  "git_commit": "bf3add650f3c33f8335cb54e80ea8bab9c59f684",
+  "git_dirty": false,
+  "config_hash": "67b90a97711c2beb",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "config": {
+    "experiment": "e3_sched",
+    "features": "results/features/features_resnet18.npz",
+    "passes": "results/e0_orbit/passes_planet.csv",
+    "orbit_config": "configs/e0_orbit.yaml",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "base": {
+      "n_clients": 20,
+      "days": 7,
+      "eval_every_s": 3600,
+      "passes": "results/e0_orbit/passes_planet.csv",
+      "orbit_config": "configs/e0_orbit.yaml",
+      "family": "qikan",
+      "budget": 19500,
+      "algo": "fedbuff",
+      "buffer_k": 4,
+      "server_lr": 1.0,
+      "sync_min_frac": 0.8,
+      "prox_mu": 0.0,
+      "local_epochs": 2,
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "batch_size": 64,
+      "partition": "dirichlet",
+      "alpha": 0.5,
+      "rate_down_bps": 2400,
+      "rate_up_ratio": 0.25,
+      "overhead_s": 10.0,
+      "duration_noise_s": 0.0,
+      "scheduler": "window_aware"
+    },
+    "grid": [
+      {
+        "tag": "wa_r2400",
+        "scheduler": "window_aware",
+        "rate_down_bps": 2400
+      },
+      {
+        "tag": "oracle_r2400",
+        "scheduler": "oracle",
+        "rate_down_bps": 2400
+      },
+      {
+        "tag": "perm_r2400",
+        "scheduler": "permuted",
+        "rate_down_bps": 2400
+      },
+      {
+        "tag": "none_r2400",
+        "scheduler": "none_drop",
+        "rate_down_bps": 2400
+      },
+      {
+        "tag": "fq8_r2400",
+        "scheduler": "fixed_q8",
+        "rate_down_bps": 2400
+      },
+      {
+        "tag": "ftk20_r2400",
+        "scheduler": "fixed_topk20_q8",
+        "rate_down_bps": 2400
+      },
+      {
+        "tag": "ftk10_r2400",
+        "scheduler": "fixed_topk10_q4",
+        "rate_down_bps": 2400
+      },
+      {
+        "tag": "ftk5_r2400",
+        "scheduler": "fixed_topk5_q4",
+        "rate_down_bps": 2400
+      },
+      {
+        "tag": "ftk2_r2400",
+        "scheduler": "fixed_topk2_q4",
+        "rate_down_bps": 2400
+      },
+      {
+        "tag": "wa_r1200",
+        "scheduler": "window_aware",
+        "rate_down_bps": 1200
+      },
+      {
+        "tag": "perm_r1200",
+        "scheduler": "permuted",
+        "rate_down_bps": 1200
+      },
+      {
+        "tag": "none_r1200",
+        "scheduler": "none_drop",
+        "rate_down_bps": 1200
+      },
+      {
+        "tag": "ftk20_r1200",
+        "scheduler": "fixed_topk20_q8",
+        "rate_down_bps": 1200
+      },
+      {
+        "tag": "ftk5_r1200",
+        "scheduler": "fixed_topk5_q4",
+        "rate_down_bps": 1200
+      },
+      {
+        "tag": "ftk2_r1200",
+        "scheduler": "fixed_topk2_q4",
+        "rate_down_bps": 1200
+      },
+      {
+        "tag": "wa_r9600",
+        "scheduler": "window_aware",
+        "rate_down_bps": 9600
+      },
+      {
+        "tag": "perm_r9600",
+        "scheduler": "permuted",
+        "rate_down_bps": 9600
+      },
+      {
+        "tag": "none_r9600",
+        "scheduler": "none_drop",
+        "rate_down_bps": 9600
+      },
+      {
+        "tag": "fq8_r9600",
+        "scheduler": "fixed_q8",
+        "rate_down_bps": 9600
+      },
+      {
+        "tag": "ftk20_r9600",
+        "scheduler": "fixed_topk20_q8",
+        "rate_down_bps": 9600
+      },
+      {
+        "tag": "ftk5_r9600",
+        "scheduler": "fixed_topk5_q4",
+        "rate_down_bps": 9600
+      },
+      {
+        "tag": "wa_r38400",
+        "scheduler": "window_aware",
+        "rate_down_bps": 38400
+      },
+      {
+        "tag": "perm_r38400",
+        "scheduler": "permuted",
+        "rate_down_bps": 38400
+      },
+      {
+        "tag": "none_r38400",
+        "scheduler": "none_drop",
+        "rate_down_bps": 38400
+      },
+      {
+        "tag": "ftk20_r38400",
+        "scheduler": "fixed_topk20_q8",
+        "rate_down_bps": 38400
+      },
+      {
+        "tag": "wa_r2400_n15",
+        "scheduler": "window_aware",
+        "rate_down_bps": 2400,
+        "duration_noise_s": 15
+      },
+      {
+        "tag": "wa_r2400_n30",
+        "scheduler": "window_aware",
+        "rate_down_bps": 2400,
+        "duration_noise_s": 30
+      },
+      {
+        "tag": "wa_r2400_n60",
+        "scheduler": "window_aware",
+        "rate_down_bps": 2400,
+        "duration_noise_s": 60
+      },
+      {
+        "tag": "wam10_r2400_n30",
+        "scheduler": "window_aware_m10",
+        "rate_down_bps": 2400,
+        "duration_noise_s": 30
+      },
+      {
+        "tag": "wam10_r2400_n60",
+        "scheduler": "window_aware_m10",
+        "rate_down_bps": 2400,
+        "duration_noise_s": 60
+      }
+    ]
+  },
+  "timestamp_utc": "2026-09-17T19:05:00.863933+00:00",
+  "lib_versions": {
+    "python": "3.12.13",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "torch": "2.10.0+cpu",
+    "torchvision": "0.25.0+cpu",
+    "scipy": "1.16.3",
+    "skyfield": "1.55",
+    "sgp4": "2.27",
+    "tifffile": "2026.4.11",
+    "cuda": "cpu-only",
+    "gpu": "none"
+  },
+  "platform": "Linux-6.12.90+-x86_64-with-glibc2.35",
+  "kaggle_kernel": "Batch",
+  "synthetic": false,
+  "smoke": false,
+  "shard": "1/4",
+  "features_sha256": "b38b933288920a9c5ead6365270eb5e4b2fe4580a81f0834ffaca3f784701132",
+  "passes_sha256": "272422a97e5c16134537290f8069c386cb226b9f66e26d783a4a0422a513aad1",
+  "orbit_manifest": "fea7c513faa4f2d476ada22cc3cdf29e892e05ba98a4b162cc45026a7c23f2cb",
+  "n_runs": 60,
+  "grid_hash": "cb21de3ec1ee3ab0",
+  "torch_threads_per_process": 1,
+  "workers": 4,
+  "cpu_count": 4
+}

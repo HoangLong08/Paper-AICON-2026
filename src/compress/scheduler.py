@@ -25,7 +25,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from src.compress.codec import LEVELS, LEVEL_BY_NAME, Level, payload_bytes
+from src.compress.codec import LADDERS, LEVEL_BY_NAME, Level, payload_bytes
 from src.orbit.linkbudget import Link
 
 
@@ -43,8 +43,8 @@ def _cap(link: Link, duration_s: float, direction: str) -> int:
     return down if direction == "down" else up
 
 
-def _best_fitting(n_params: int, cap: int) -> Level | None:
-    for lv in LEVELS:  # fidelity giảm dần
+def _best_fitting(n_params: int, cap: int, ladder: str = "prereg") -> Level | None:
+    for lv in LADDERS[ladder]:  # fidelity giảm dần
         if payload_bytes(lv, n_params) <= cap:
             return lv
     return None
@@ -52,6 +52,7 @@ def _best_fitting(n_params: int, cap: int) -> Level | None:
 
 class Scheduler:
     name = "base"
+    ladder = "prereg"
 
     def choose(self, n_params: int, ctx: PassCtx) -> Level | None:
         raise NotImplementedError
@@ -76,41 +77,49 @@ class Fixed(Scheduler):
 class WindowAware(Scheduler):
     name = "window_aware"
 
-    def __init__(self, margin: float = 0.0):
-        self.margin = margin
+    def __init__(self, margin: float = 0.0, ladder: str = "prereg"):
+        self.margin, self.ladder = margin, ladder
         if margin:
             self.name = f"window_aware_m{int(margin*100):02d}"
 
     def choose(self, n_params, ctx):
         cap = _cap(ctx.link, ctx.duration_pred_s * (1.0 - self.margin), ctx.direction)
-        return _best_fitting(n_params, cap)
+        return _best_fitting(n_params, cap, self.ladder)
 
 
 class Oracle(Scheduler):
     name = "oracle"
 
+    def __init__(self, ladder: str = "prereg"):
+        self.ladder = ladder
+
     def choose(self, n_params, ctx):
-        return _best_fitting(n_params, _cap(ctx.link, ctx.duration_true_s, ctx.direction))
+        return _best_fitting(n_params, _cap(ctx.link, ctx.duration_true_s, ctx.direction), self.ladder)
 
 
 class Permuted(Scheduler):
     name = "permuted"
 
+    def __init__(self, ladder: str = "prereg"):
+        self.ladder = ladder
+
     def choose(self, n_params, ctx):
-        return _best_fitting(n_params, _cap(ctx.link, ctx.duration_perm_s, ctx.direction))
+        return _best_fitting(n_params, _cap(ctx.link, ctx.duration_perm_s, ctx.direction), self.ladder)
 
 
-def build_scheduler(name: str) -> Scheduler:
+def build_scheduler(name: str, ladder: str = "prereg") -> Scheduler:
+    """`ladder`: 'prereg' (E2–E5, thang đã preregister) hoặc 'ext' (E6 thăm dò,
+    Amendment 2 — thêm q4/q2 dày). Mức cố định không phụ thuộc thang."""
     if name == "none_drop":
         return NoneDrop()
     if name.startswith("fixed_"):
         return Fixed(name[len("fixed_"):])
     if name == "window_aware":
-        return WindowAware()
+        return WindowAware(ladder=ladder)
     if name.startswith("window_aware_m"):
-        return WindowAware(margin=int(name[len("window_aware_m"):]) / 100)
+        return WindowAware(margin=int(name[len("window_aware_m"):]) / 100, ladder=ladder)
     if name == "oracle":
-        return Oracle()
+        return Oracle(ladder=ladder)
     if name == "permuted":
-        return Permuted()
+        return Permuted(ladder=ladder)
     raise ValueError(f"scheduler {name!r} không có")

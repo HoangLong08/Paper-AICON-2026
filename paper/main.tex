@@ -1,0 +1,92 @@
+% Paper #5 — Window-Aware Quantum-Inspired Federated Learning over LEO
+% KHUNG BÀI: mọi bảng/hình \input từ paper/tables|figures, sinh bởi
+% scripts/build_tables.py và scripts/build_figures.py từ results/.
+% CẤM gõ số bằng tay (docs/preregistration.md, IRON RULE 1 & 3).
+% Build: latexmk -pdf main.tex   Cổng trước khi nộp: python scripts/check_paper.py
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx,booktabs,amsmath,amssymb,url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+
+\title{Window-Aware Quantum-Inspired Federated Learning\\for Earth Observation over LEO Constellations}
+\author{\IEEEauthorblockN{Nguyen Vo Hoang Long}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% VIẾT SAU KHI CÓ SỐ (E3 quyết định + E5 sàn nhiễu). Không viết claim trước.
+[TODO abstract]
+\end{abstract}
+
+\section{Introduction}
+% Luận điểm: ràng buộc chặn của FL trên LEO là byte trên mỗi cửa sổ, không phải compute.
+% Căn cứ: FedSN (tiếp xúc ~5 phút), sat-QFL (vi phạm giả định FL).
+[TODO]
+
+\section{Related Work}
+% Ba nhánh: FL trên LEO (FedGSM, FedSN, DFedSat, SFL-LEO, FedOrbit, FL-in-Space) ·
+% QFL vệ tinh (sat-QFL, orb-QFL, slimmable QFL, survey SAGIN) · KAN và tham số hoá QI
+% (KAN, HQKAN, CG-FKAN, PIKAN). Phải tự phân biệt tường minh khỏi HQKAN và sat-QFL.
+[TODO]
+
+\section{System Model}
+% Hình học tất định (SGP4/Skyfield, ngưỡng 10 độ, 4 trạm), cửa sổ visibility,
+% dung lượng cửa sổ = rate x (duration - overhead); uplink/downlink hai kênh.
+% Ghi rõ: KHÔNG mô hình fading, nhiễu, beam scheduling.
+\input{tables/tab_e0}
+\begin{figure}[t]\centering
+  \includegraphics[width=\columnwidth]{fig_e0_pass.pdf}
+  \caption{Pass-duration distribution over 7 simulated days (elevation mask $10^\circ$, 4 ground stations), for the real Planet snapshot and the synthetic Walker-Star constellation.}
+  \label{fig:e0}
+\end{figure}
+
+\section{Method}
+\subsection{Closed-form quantum-inspired edge parameterisation}
+% phi(x) = sum_k [a_k cos(omega_k x) + b_k sin(omega_k x)], omega học được, chia sẻ
+% theo đầu vào. Nói thẳng: tương đương một Fourier feature map tần số học được,
+% mô phỏng dạng đóng trên phần cứng cổ điển. KHÔNG phát biểu ưu thế lượng tử.
+[TODO]
+
+\subsection{Window-aware compression scheduling (C1)}
+% Dự báo độ dài cửa sổ kế tiếp từ SGP4 -> dung lượng -> chọn mức fidelity cao nhất vừa khít.
+% Mức nén không bị thống trị: none > q8 > topk20_q8 > topk10_q4 > topk5_q4 > topk2_q4.
+[TODO]
+
+\subsection{Staleness-aware aggregation}
+% FedAvg / FedProx / FedBuff (trọng số 1/sqrt(1+tau)).
+[TODO]
+
+\section{Experimental Setup}
+% EuroSAT RGB 27.000 ảnh; đặc trưng ResNet18 ImageNet ĐÔNG LẠNH (không fine-tune);
+% Dirichlet alpha và phân hoạch địa lý từ GeoTIFF; 5 seed, 8 seed cho cặp quyết định;
+% Wilcoxon + Holm; preregistration công bố kèm.
+\input{tables/tab_e1}
+
+\section{Results}
+\input{tables/tab_e3}
+\begin{figure*}[t]\centering
+  \includegraphics[width=\textwidth]{fig_e3_time.pdf}
+  \caption{[TODO caption sau khi có số]}
+  \label{fig:e3time}
+\end{figure*}
+\begin{figure}[t]\centering
+  \includegraphics[width=\columnwidth]{fig_e3_bytes.pdf}
+  \caption{[TODO caption sau khi có số]}
+  \label{fig:e3bytes}
+\end{figure}
+\input{tables/tab_e5c}
+
+\section{Limitations}
+% Chỉ mô phỏng; EuroSAT không phải dữ liệu on-board thật; không mô hình tầng vật lý;
+% tỉ số uplink/downlink 1:4 là giả định; sự thật cửa sổ là chính SGP4 nên oracle trùng
+% window-aware khi không tiêm nhiễu (dùng permutation control làm cổng sống/chết).
+[TODO]
+
+\section{Conclusion}
+[TODO]
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

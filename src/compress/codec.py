@@ -49,7 +49,24 @@ LEVELS: list[Level] = [
     Level("topk5_q4", 0.05, 4),
     Level("topk2_q4", 0.02, 4),
 ]
-LEVEL_BY_NAME = {lv.name: lv for lv in LEVELS}
+# Thang MỞ RỘNG — chỉ cho E6 (preregistration Amendment 2, THĂM DÒ). Là BIÊN PARETO
+# đo trên delta thật của QI-KAN 19,5k (byte, sai số tương đối):
+#   none 81.460/0,000 · q8 20.374/0,010 · q4 10.193/0,178 · topk10_q4 5.102/0,749
+#   · topk5_q4 2.557/0,849 · topk2_q4 1.030/0,925
+# Bị LOẠI vì bị chi phối: topk20_q8 (12.228 B, 0,591 — đắt hơn và tệ hơn q4),
+# q2 (5.103 B, 0,951 — cùng giá topk10_q4 nhưng tệ hơn).
+# E2–E5 giữ nguyên thang preregister ở trên, không chạy lại.
+LEVELS_EXT: list[Level] = [
+    Level("none", 1.0, 32),
+    Level("q8", 1.0, 8),
+    Level("q4", 1.0, 4),
+    Level("topk10_q4", 0.10, 4),
+    Level("topk5_q4", 0.05, 4),
+    Level("topk2_q4", 0.02, 4),
+]
+LEVEL_Q2 = Level("q2", 1.0, 2)   # chỉ dùng làm baseline cố định, không nằm trong thang
+LADDERS = {"prereg": LEVELS, "ext": LEVELS_EXT}
+LEVEL_BY_NAME = {lv.name: lv for lv in LEVELS + LEVELS_EXT + [LEVEL_Q2]}
 
 
 def n_kept(level: Level, n: int) -> int:

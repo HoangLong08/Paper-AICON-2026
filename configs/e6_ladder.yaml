@@ -1,0 +1,46 @@
+experiment: e6_ladder
+# E6 — THĂM DÒ (preregistration Amendment 2, 18/09/2026). KHÔNG dùng để hậu thuẫn H1.
+# Thang mở rộng thêm lượng tử hoá dày q4/q2 (rẻ hơn q8, đo ở mức codec là trội hơn
+# top-k theo Pareto). Mọi dòng của E6 phải mang nhãn "exploratory" khi lên bảng.
+features: results/features/features_resnet18.npz
+passes: results/e0_orbit/passes_planet.csv
+orbit_config: configs/e0_orbit.yaml
+seeds: [0, 1, 2, 3, 4]
+base:
+  n_clients: 20
+  days: 7
+  eval_every_s: 3600
+  passes: results/e0_orbit/passes_planet.csv
+  orbit_config: configs/e0_orbit.yaml
+  family: qikan
+  budget: 19500
+  algo: fedbuff
+  buffer_k: 4
+  server_lr: 1.0
+  sync_min_frac: 0.8
+  prox_mu: 0.0
+  local_epochs: 2
+  lr: 0.001
+  weight_decay: 0.0
+  batch_size: 64
+  partition: dirichlet
+  alpha: 0.5
+  rate_down_bps: 2400
+  rate_up_ratio: 0.25
+  overhead_s: 10.0
+  duration_noise_s: 0.0
+  scheduler: window_aware
+  ladder: prereg
+grid:
+  # rate 2400
+  - {tag: waext_r2400,  scheduler: window_aware, ladder: ext,    rate_down_bps: 2400}
+  - {tag: wa_r2400,     scheduler: window_aware, ladder: prereg, rate_down_bps: 2400}
+  - {tag: permext_r2400, scheduler: permuted,    ladder: ext,    rate_down_bps: 2400}
+  - {tag: fq4_r2400,    scheduler: fixed_q4,     rate_down_bps: 2400}
+  - {tag: fq2_r2400,    scheduler: fixed_q2,     rate_down_bps: 2400}
+  # rate 1200
+  - {tag: waext_r1200,  scheduler: window_aware, ladder: ext,    rate_down_bps: 1200}
+  - {tag: wa_r1200,     scheduler: window_aware, ladder: prereg, rate_down_bps: 1200}
+  - {tag: permext_r1200, scheduler: permuted,    ladder: ext,    rate_down_bps: 1200}
+  - {tag: fq4_r1200,    scheduler: fixed_q4,     rate_down_bps: 1200}
+  - {tag: fq2_r1200,    scheduler: fixed_q2,     rate_down_bps: 1200}

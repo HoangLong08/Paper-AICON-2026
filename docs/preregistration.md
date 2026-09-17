@@ -68,4 +68,15 @@
 1. Lưới `rate_down` ∈ {1,2; 2,4; 9,6; 38,4} kbps; `rate_up = rate_down / 4` (uplink S-band/UHF chậm hơn downlink; tỉ số cố định 1:4 là giả định, ghi Limitations). Lưới này trải tỉ số payload/dung lượng từ ≈0,2 (không bị chặn — vùng C1 phải ≈ none, in ra để kiểm) tới ≈6 (bị chặn nặng).
 2. Cấu hình quyết định H1: `rate_down = 2,4 kbps` (giữa vùng bị chặn: down median 102 KiB > 80 KB nhưng p10 52 KiB < 80 KB; up median 25 KiB < 80 KB nên global phải nén). Các thành phần khác giữ nguyên: FedBuff K=4, QI-KAN 20k, Dirichlet 0,5, 8 seed.
 3. Uplink global cũng đi qua codec: server gửi delta `global(t) − global(v_s)` nén cùng mức, vì server biết phiên bản `v_s` vệ tinh đang giữ.
-4. Sự thật mặt đất về độ dài cửa sổ trong mô phỏng **là chính SGP4** (không có nguồn chính xác hơn). Vì thế `oracle` = `window_aware` với biên an toàn 0; khác biệt `oracle − window_aware` chỉ phản ánh biên an toàn `margin`. Cổng sống/chết của cơ chế vẫn là `permuted` (H1b). Thêm **phân tích độ nhạy** (không phải claim về độ chính xác TLE): tiêm sai số thời gian rise/set ε ~ N(0, σ), σ ∈ {0, 15, 30, 60} s vào lịch thật, giữ lịch dự báo nguyên — báo cáo accuracy@7d của `window_aware` theo σ.
+4. Sự thật mặt đất về độ dài cửa sổ trong mô phỏng (giữ nguyên, xem tiếp Amendment 2) **là chính SGP4** (không có nguồn chính xác hơn). Vì thế `oracle` = `window_aware` với biên an toàn 0; khác biệt `oracle − window_aware` chỉ phản ánh biên an toàn `margin`. Cổng sống/chết của cơ chế vẫn là `permuted` (H1b). Thêm **phân tích độ nhạy** (không phải claim về độ chính xác TLE): tiêm sai số thời gian rise/set ε ~ N(0, σ), σ ∈ {0, 15, 30, 60} s vào lịch thật, giữ lịch dự báo nguyên — báo cáo accuracy@7d của `window_aware` theo σ.
+
+---
+
+## Amendment 2 — 18/09/2026, thang nén thăm dò (E6). **Không đụng H1–H4.**
+
+**Căn cứ (đo ở mức codec, không phải ở kết quả H1).** Trên delta huấn luyện thật của QI-KAN 19,5k (`||δ||` = 1,03; 20.362 tham số): `q8` sai số tương đối 0,0098 tại 20.374 B; `topk20_q8` 0,6145 tại 12.228 B; `topk10_q4` 0,7662; `topk5_q4` 0,8566; `topk2_q4` 0,9161. Delta của mô hình nhỏ này **dày và biên độ đồng đều**, nên thưa hoá top-k mất phần lớn chuẩn. Thang preregister vẫn đơn điệu (byte giảm ⇒ sai số tăng), nên logic chọn mức của C1 không đổi; nhưng nó **thiếu** các mức lượng tử hoá dày rẻ hơn `q8` (q4 dày ≈ 10.193 B, q2 dày ≈ 5.103 B) vốn nhiều khả năng trội hơn top-k theo Pareto.
+
+**Quyết định.**
+1. **H1–H4 và mọi kết quả E2–E5 giữ nguyên thang preregister** (`none > q8 > topk20_q8 > topk10_q4 > topk5_q4 > topk2_q4`). Không chạy lại, không thay thế.
+2. Thêm **E6, dán nhãn THĂM DÒ (post-hoc, không kiểm định khẳng định)**: thang mở rộng `none > q8 > q4 > q2 > topk20_q8 > topk10_q4 > topk5_q4 > topk2_q4`, so `window_aware` trên thang mở rộng với `window_aware` thang gốc, `fixed_q4`, `fixed_q2`, `permuted`, tại rate 1,2 và 2,4 kbps, 5 seed. Báo cáo là quan sát kèm chú thích "exploratory, chọn sau khi thấy số ở mức codec"; **không** dùng để hậu thuẫn H1.
+3. Viết amendment này **trước khi chạy** E6; kết quả E6 dù tốt hay xấu đều báo cáo.

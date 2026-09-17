@@ -83,7 +83,7 @@ def run_simulation(
     server_view = {s: g0.clone() for s in names}
     ef_server = {s: ErrorFeedback(n) for s in names}
     link = Link(cfg["rate_down_bps"], cfg["rate_up_bps"], cfg.get("overhead_s", 10.0))
-    sched = build_scheduler(cfg["scheduler"])
+    sched = build_scheduler(cfg["scheduler"], cfg.get("ladder", "prereg"))
     horizon = cfg["days"] * 86400.0
 
     # Lịch: chỉ pass của vệ tinh có dữ liệu, trong horizon

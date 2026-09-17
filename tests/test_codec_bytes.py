@@ -19,6 +19,24 @@ def test_payload_bytes_hand_computed():
     assert payload_bytes(LEVEL_BY_NAME["topk10_q4"], n2) == HEADER_BYTES + 4000 + 8000 * 4
 
 
+def test_ext_ladder_is_pareto_and_monotone():
+    """Thang E6 (Amendment 2) = biên Pareto: đơn điệu cả byte lẫn sai số, và không
+    chứa mức bị chi phối (topk20_q8 đắt hơn + tệ hơn q4; q2 cùng giá topk10_q4 mà tệ hơn)."""
+    from src.compress.codec import LADDERS, LEVEL_BY_NAME
+    ext = LADDERS["ext"]
+    n = 20362
+    torch.manual_seed(0)
+    d = torch.randn(n) * 0.05
+    sizes = [payload_bytes(lv, n) for lv in ext]
+    errs = [rel_error(d, lv) for lv in ext]
+    assert sizes == sorted(sizes, reverse=True)
+    assert all(e2 >= e1 - 1e-6 for e1, e2 in zip(errs, errs[1:]))
+    assert "q4" in {lv.name for lv in ext} and "topk20_q8" not in {lv.name for lv in ext}
+    q4, tk20, q2 = LEVEL_BY_NAME["q4"], LEVEL_BY_NAME["topk20_q8"], LEVEL_BY_NAME["q2"]
+    assert payload_bytes(q4, n) < payload_bytes(tk20, n) and rel_error(d, q4) < rel_error(d, tk20)
+    assert rel_error(d, q2) > rel_error(d, LEVEL_BY_NAME["topk10_q4"])
+
+
 def test_levels_monotone_fidelity():
     n = 20000
     sizes = [payload_bytes(lv, n) for lv in LEVELS]
