@@ -16,6 +16,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import multiprocessing as mp
+import os
 import subprocess
 import sys
 import time
@@ -60,6 +62,51 @@ def make_partition(run: dict, ytr: np.ndarray, sat_names: list[str], seed: int, 
     raise ValueError(kind)
 
 
+_W: dict = {}
+
+
+def _init_worker(passes_path, feat_path, synthetic, sat_names, out, is_synth):
+    """Mỗi process nạp dữ liệu MỘT lần; 1 thread torch (đo: nút thắt là tính toán
+    từng batch nhỏ, nhiều thread không nhanh hơn — song song theo process)."""
+    torch.set_num_threads(1)
+    feat = load_features(feat_path, synthetic)
+    T = split_tensors(feat)
+    geo_path = ROOT / "results" / "features" / "geo.csv"
+    geo = pd.read_csv(geo_path) if geo_path.exists() else None
+    train_paths = None
+    if feat["path"] and geo is not None:
+        train_paths = np.load(feat["path"], allow_pickle=False)["path"][feat["split"] == "train"]
+    _W.update(passes=pd.read_csv(passes_path), T=T, geo=geo, train_paths=train_paths,
+              sat_names=sat_names, out=Path(out), is_synth=is_synth)
+
+
+def _run_job(job):
+    run_id, rid, tag, seed, run = job
+    (Xtr, ytr), (Xte, yte) = _W["T"]["train"], _W["T"]["test"]
+    try:
+        parts = make_partition(run, ytr.numpy(), _W["sat_names"], seed, _W["geo"], _W["train_paths"])
+    except RuntimeError as e:
+        print(f"[skip] {rid}: {e}", flush=True)
+        return None
+    psum = partition_summary(ytr.numpy(), parts)
+    sats_data = {s: (Xtr[p], ytr[p]) for s, p in zip(_W["sat_names"], parts)}
+    m = match(run["family"], run["budget"])
+    set_seed(seed)  # khởi tạo model TẤT ĐỊNH theo seed, độc lập thứ tự/process chạy
+    model = build_head(run["family"], 512, 10, m["width"])
+    run_cfg = {**run, "rate_up_bps": run["rate_down_bps"] * run["rate_up_ratio"]}
+    print(f"[run ] {rid}: {run['algo']} {run['scheduler']} {run['family']}{m['params']} "
+          f"{run['partition']}{run.get('alpha', '')} down={run['rate_down_bps']/1000:.1f}kbps", flush=True)
+    res = run_simulation(_W["passes"], sats_data, Xte, yte, model, run_cfg, seed, log=False)
+    out = _W["out"]
+    res["curve"].to_csv(out / "curves" / f"{rid}.csv", index=False)
+    row = {"run_id": run_id, "rid": rid, "tag": tag, "seed": seed, **run_cfg,
+           **{f"part_{k}": v for k, v in psum.items()},
+           **{k: v for k, v in res["summary"].items() if k != "level_hist"},
+           "level_hist": json.dumps(res["summary"]["level_hist"]), "synthetic": _W["is_synth"]}
+    (out / "curves" / f"{rid}.json").write_text(json.dumps(row, default=str), encoding="utf-8")
+    return row
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
@@ -67,6 +114,7 @@ def main() -> None:
     ap.add_argument("--synthetic", type=int, default=0)
     ap.add_argument("--smoke", action="store_true", help="1 seed, 1 ngày, grid rút gọn")
     ap.add_argument("--shard", default=None, help="i/n: chỉ chạy phần i của lưới (run_id mod n == i)")
+    ap.add_argument("--workers", type=int, default=0, help="số process (0 = os.cpu_count()); mỗi process 1 thread torch")
     args = ap.parse_args()
     cfg = load_config(ROOT / args.config)
     out = Path(args.out) if args.out else ROOT / "results" / cfg["experiment"]
@@ -95,44 +143,44 @@ def main() -> None:
     if args.shard:
         shard_i, shard_n = (int(x) for x in args.shard.split("/"))
 
-    rows = []
+    jobs, rows = [], []
     run_id = -1
-    for gi, override in enumerate(grid):
-        run = {**cfg["base"], **override}
+    for override in grid:
         for seed in seeds:
             run_id += 1
             if run_id % shard_n != shard_i:
                 continue
-            if args.smoke:
-                run = {**run, "days": 1}
+            run = {**cfg["base"], **override, **({"days": 1} if args.smoke else {})}
             tag = override.get("tag") or "_".join(f"{k}{v}" for k, v in override.items())
             rid = f"{run_id:04d}_{tag}_s{seed}"
-            if (out / "curves" / f"{rid}.csv").exists() and (out / "curves" / f"{rid}.json").exists():
-                rows.append(json.loads((out / "curves" / f"{rid}.json").read_text(encoding="utf-8")))
+            done = out / "curves" / f"{rid}.json"
+            if done.exists() and (out / "curves" / f"{rid}.csv").exists():
+                rows.append(json.loads(done.read_text(encoding="utf-8")))
                 print(f"[skip] {rid} đã có", flush=True)
                 continue
-            try:
-                parts = make_partition(run, ytr.numpy(), sat_names, seed, geo, train_paths)
-            except RuntimeError as e:
-                print(f"[skip] {rid}: {e}", flush=True)
-                continue
-            psum = partition_summary(ytr.numpy(), parts)
-            sats_data = {s: (Xtr[p], ytr[p]) for s, p in zip(sat_names, parts)}
-            m = match(run["family"], run["budget"])
-            set_seed(seed)  # khởi tạo model TẤT ĐỊNH theo seed, độc lập thứ tự chạy
-            model = build_head(run["family"], 512, 10, m["width"])
-            run_cfg = {**run, "rate_up_bps": run["rate_down_bps"] * run["rate_up_ratio"]}
-            print(f"[run ] {rid}: {run['algo']} {run['scheduler']} {run['family']}{m['params']} "
-                  f"{run['partition']}{run.get('alpha','')} down={run['rate_down_bps']/1000:.1f}kbps", flush=True)
-            res = run_simulation(passes, sats_data, Xte, yte, model, run_cfg, seed, log=True)
-            res["curve"].to_csv(out / "curves" / f"{rid}.csv", index=False)
-            row = {"run_id": run_id, "rid": rid, "tag": tag, "seed": seed, **{k: v for k, v in run_cfg.items()},
-                   **{f"part_{k}": v for k, v in psum.items()},
-                   **{k: v for k, v in res["summary"].items() if k != "level_hist"},
-                   "level_hist": json.dumps(res["summary"]["level_hist"]), "synthetic": feat["synthetic"]}
-            (out / "curves" / f"{rid}.json").write_text(json.dumps(row, default=str), encoding="utf-8")
-            rows.append(row)
-            pd.DataFrame(rows).to_csv(out / f"metrics{'' if shard_n == 1 else f'_shard{shard_i}'}.csv", index=False)
+            jobs.append((run_id, rid, tag, seed, run))
+
+    workers = args.workers or max(1, os.cpu_count() or 1)
+    print(f"[pool] {len(jobs)} run cần chạy, {workers} process, shard {shard_i}/{shard_n}", flush=True)
+    ctx_args = (str(passes_path), str(ROOT / cfg["features"]) if not args.synthetic else None, args.synthetic,
+                sat_names, str(out), bool(feat["synthetic"]))
+    metrics_name = f"metrics{'' if shard_n == 1 else f'_shard{shard_i}'}.csv"
+    t0 = time.time()
+    if workers == 1:
+        _init_worker(*ctx_args)
+        it = map(_run_job, jobs)
+    else:
+        pool = mp.get_context("spawn").Pool(workers, initializer=_init_worker, initargs=ctx_args)
+        it = pool.imap_unordered(_run_job, jobs)
+    for k, row in enumerate(it, 1):
+        if row is None:
+            continue
+        rows.append(row)
+        pd.DataFrame(rows).to_csv(out / metrics_name, index=False)
+        eta = (time.time() - t0) / k * (len(jobs) - k)
+        print(f"[done] {k}/{len(jobs)} {row['rid']} acc@7d={row['acc_final']:.4f} {row['wall_s']:.0f}s  ETA {eta/60:.0f} phút", flush=True)
+    if workers > 1:
+        pool.close(); pool.join()
 
     df = pd.DataFrame(rows)
     df.to_csv(out / f"metrics{'' if shard_n == 1 else f'_shard{shard_i}'}.csv", index=False)
@@ -142,6 +190,8 @@ def main() -> None:
         "passes_sha256": sha256_file(passes_path),
         "orbit_manifest": json.loads((passes_path.parent / "run-manifest.json").read_text(encoding="utf-8")).get("tle_sha256"),
         "n_runs": len(df), "grid_hash": config_hash(cfg["grid"]),
+        # 1 thread/process: kết quả tất định, độc lập số process; số thread KHÁC làm lệch số
+        "torch_threads_per_process": 1, "workers": workers, "cpu_count": os.cpu_count(),
     })
     if len(df):
         cols = [c for c in ("algo", "scheduler", "family", "budget", "alpha", "rate_down_bps", "duration_noise_s") if c in df]

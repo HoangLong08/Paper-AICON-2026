@@ -1,0 +1,63 @@
+{
+  "experiment": "e1_models",
+  "git_commit": "a438201faf0203f0e8c97bdaa7875bb9da80e500",
+  "git_dirty": true,
+  "config_hash": "540708868afb522b",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "config": {
+    "experiment": "e1_models",
+    "features": "results/features/features_resnet18.npz",
+    "families": [
+      "linear",
+      "mlp",
+      "kan",
+      "qikan"
+    ],
+    "budgets": [
+      19500,
+      80000,
+      320000
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "epochs": 30,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "batch_size": 128,
+    "select_on": "val"
+  },
+  "timestamp_utc": "2026-09-17T12:02:25.846447+00:00",
+  "lib_versions": {
+    "python": "3.13.5",
+    "numpy": "2.4.2",
+    "pandas": "3.0.0",
+    "torch": "2.11.0+cpu",
+    "torchvision": "0.26.0+cpu",
+    "scipy": "1.15.3",
+    "skyfield": "1.55",
+    "sgp4": "2.27",
+    "tifffile": "2025.2.18",
+    "cuda": "cpu-only",
+    "gpu": "none"
+  },
+  "platform": "Windows-11-10.0.22621-SP0",
+  "kaggle_kernel": null,
+  "synthetic": false,
+  "smoke": false,
+  "features_sha256": "b38b933288920a9c5ead6365270eb5e4b2fe4580a81f0834ffaca3f784701132",
+  "n_rows": 50,
+  "outputs": [
+    "metrics.csv"
+  ]
+}

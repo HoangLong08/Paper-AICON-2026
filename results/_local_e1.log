@@ -1,0 +1,72 @@
+﻿python : C:\Users\Admin\AppData\Roaming\Python\Python313\site-packages\pandas\core\computation\expressions.py:22: 
+UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+At line:1 char:302
++ ... tch {} } }; python scripts/run_models.py --config configs/e1_models.y ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\Admin\...tly installed).:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+[data] train 18900 val 4050 test 4050 synthetic=False
+[e1 ] linear  19500 w=   0 p=  5130 seed=0 val=0.9477@10 test=0.9469 f1=0.9445 0.18s/ep
+[e1 ] linear  19500 w=   0 p=  5130 seed=1 val=0.9472@16 test=0.9484 f1=0.9460 0.11s/ep
+[e1 ] linear  19500 w=   0 p=  5130 seed=2 val=0.9481@28 test=0.9496 f1=0.9476 0.14s/ep
+[e1 ] linear  19500 w=   0 p=  5130 seed=3 val=0.9479@24 test=0.9496 f1=0.9472 0.12s/ep
+[e1 ] linear  19500 w=   0 p=  5130 seed=4 val=0.9474@18 test=0.9481 f1=0.9457 0.11s/ep
+[e1 ] mlp     19500 w=  37 p= 19361 seed=0 val=0.9477@08 test=0.9506 f1=0.9480 0.17s/ep
+[e1 ] mlp     19500 w=  37 p= 19361 seed=1 val=0.9479@12 test=0.9501 f1=0.9482 0.20s/ep
+[e1 ] mlp     19500 w=  37 p= 19361 seed=2 val=0.9479@06 test=0.9489 f1=0.9465 0.16s/ep
+[e1 ] mlp     19500 w=  37 p= 19361 seed=3 val=0.9491@08 test=0.9496 f1=0.9475 0.16s/ep
+[e1 ] mlp     19500 w=  37 p= 19361 seed=4 val=0.9484@12 test=0.9494 f1=0.9471 0.16s/ep
+[e1 ] mlp     80000 w= 153 p= 80029 seed=0 val=0.9494@10 test=0.9521 f1=0.9500 0.22s/ep
+[e1 ] mlp     80000 w= 153 p= 80029 seed=1 val=0.9501@07 test=0.9506 f1=0.9484 0.20s/ep
+[e1 ] mlp     80000 w= 153 p= 80029 seed=2 val=0.9504@11 test=0.9494 f1=0.9472 0.18s/ep
+[e1 ] mlp     80000 w= 153 p= 80029 seed=3 val=0.9494@12 test=0.9511 f1=0.9493 0.19s/ep
+[e1 ] mlp     80000 w= 153 p= 80029 seed=4 val=0.9511@08 test=0.9511 f1=0.9489 0.19s/ep
+[e1 ] mlp    320000 w= 612 p=320086 seed=0 val=0.9496@10 test=0.9523 f1=0.9500 0.40s/ep
+[e1 ] mlp    320000 w= 612 p=320086 seed=1 val=0.9509@18 test=0.9519 f1=0.9498 0.39s/ep
+[e1 ] mlp    320000 w= 612 p=320086 seed=2 val=0.9504@23 test=0.9526 f1=0.9504 0.45s/ep
+[e1 ] mlp    320000 w= 612 p=320086 seed=3 val=0.9509@03 test=0.9469 f1=0.9446 0.39s/ep
+[e1 ] mlp    320000 w= 612 p=320086 seed=4 val=0.9501@19 test=0.9511 f1=0.9487 0.38s/ep
+[e1 ] kan     19500 w=   4 p= 18792 seed=0 val=0.8741@28 test=0.8746 f1=0.8689 2.06s/ep
+[e1 ] kan     19500 w=   4 p= 18792 seed=1 val=0.8827@17 test=0.8790 f1=0.8726 2.11s/ep
+[e1 ] kan     19500 w=   4 p= 18792 seed=2 val=0.8664@27 test=0.8684 f1=0.8607 2.01s/ep
+[e1 ] kan     19500 w=   4 p= 18792 seed=3 val=0.8696@24 test=0.8642 f1=0.8577 2.25s/ep
+[e1 ] kan     19500 w=   4 p= 18792 seed=4 val=0.8775@12 test=0.8701 f1=0.8639 2.31s/ep
+[e1 ] kan     80000 w=  17 p= 79866 seed=0 val=0.9477@05 test=0.9440 f1=0.9414 2.98s/ep
+[e1 ] kan     80000 w=  17 p= 79866 seed=1 val=0.9474@08 test=0.9405 f1=0.9379 2.33s/ep
+[e1 ] kan     80000 w=  17 p= 79866 seed=2 val=0.9481@05 test=0.9462 f1=0.9440 2.24s/ep
+[e1 ] kan     80000 w=  17 p= 79866 seed=3 val=0.9474@06 test=0.9444 f1=0.9423 2.04s/ep
+[e1 ] kan     80000 w=  17 p= 79866 seed=4 val=0.9464@02 test=0.9420 f1=0.9400 2.06s/ep
+[e1 ] kan    320000 w=  68 p=319464 seed=0 val=0.9491@05 test=0.9484 f1=0.9457 2.40s/ep
+[e1 ] kan    320000 w=  68 p=319464 seed=1 val=0.9472@27 test=0.9459 f1=0.9433 2.38s/ep
+[e1 ] kan    320000 w=  68 p=319464 seed=2 val=0.9481@09 test=0.9415 f1=0.9389 2.38s/ep
+[e1 ] kan    320000 w=  68 p=319464 seed=3 val=0.9489@18 test=0.9452 f1=0.9426 2.38s/ep
+[e1 ] kan    320000 w=  68 p=319464 seed=4 val=0.9484@12 test=0.9462 f1=0.9438 2.63s/ep
+[e1 ] qikan   19500 w=   6 p= 20362 seed=0 val=0.8953@06 test=0.8931 f1=0.8882 0.57s/ep
+[e1 ] qikan   19500 w=   6 p= 20362 seed=1 val=0.8985@10 test=0.8904 f1=0.8863 0.58s/ep
+[e1 ] qikan   19500 w=   6 p= 20362 seed=2 val=0.8983@08 test=0.9040 f1=0.9003 0.58s/ep
+[e1 ] qikan   19500 w=   6 p= 20362 seed=3 val=0.8985@06 test=0.8938 f1=0.8885 0.56s/ep
+[e1 ] qikan   19500 w=   6 p= 20362 seed=4 val=0.8919@06 test=0.8906 f1=0.8866 0.57s/ep
+[e1 ] qikan   80000 w=  25 p= 79946 seed=0 val=0.9346@27 test=0.9309 f1=0.9279 0.75s/ep
+[e1 ] qikan   80000 w=  25 p= 79946 seed=1 val=0.9333@05 test=0.9262 f1=0.9228 0.68s/ep
+[e1 ] qikan   80000 w=  25 p= 79946 seed=2 val=0.9336@02 test=0.9291 f1=0.9263 0.71s/ep
+[e1 ] qikan   80000 w=  25 p= 79946 seed=3 val=0.9341@03 test=0.9262 f1=0.9238 0.67s/ep
+[e1 ] qikan   80000 w=  25 p= 79946 seed=4 val=0.9336@17 test=0.9254 f1=0.9218 0.78s/ep
+[e1 ] qikan  320000 w= 102 p=321418 seed=0 val=0.9348@03 test=0.9326 f1=0.9295 1.35s/ep
+[e1 ] qikan  320000 w= 102 p=321418 seed=1 val=0.9370@14 test=0.9306 f1=0.9271 1.28s/ep
+[e1 ] qikan  320000 w= 102 p=321418 seed=2 val=0.9328@05 test=0.9326 f1=0.9297 1.65s/ep
+[e1 ] qikan  320000 w= 102 p=321418 seed=3 val=0.9353@26 test=0.9338 f1=0.9303 1.68s/ep
+[e1 ] qikan  320000 w= 102 p=321418 seed=4 val=0.9370@21 test=0.9370 f1=0.9339 1.48s/ep
+                 mean     std
+family budget                
+kan    19500   0.8713  0.0057
+       80000   0.9434  0.0022
+       320000  0.9454  0.0025
+linear 19500   0.9485  0.0011
+mlp    19500   0.9497  0.0007
+       80000   0.9509  0.0010
+       320000  0.9510  0.0023
+qikan  19500   0.8944  0.0056
+       80000   0.9276  0.0023
+       320000  0.9333  0.0024
