@@ -1,0 +1,37 @@
+experiment: e2_algos
+features: results/features/features_resnet18.npz
+passes: results/e0_orbit/passes_planet.csv
+orbit_config: configs/e0_orbit.yaml
+seeds: [0, 1, 2, 3, 4]
+base:
+  n_clients: 20
+  days: 7
+  eval_every_s: 3600
+  passes: results/e0_orbit/passes_planet.csv
+  orbit_config: configs/e0_orbit.yaml
+  family: qikan
+  budget: 19500
+  algo: fedbuff
+  buffer_k: 4
+  server_lr: 1.0
+  sync_min_frac: 0.8
+  prox_mu: 0.0
+  local_epochs: 2
+  lr: 0.001
+  weight_decay: 0.0
+  batch_size: 64
+  partition: dirichlet
+  alpha: 0.5
+  rate_down_bps: 2400
+  rate_up_ratio: 0.25
+  overhead_s: 10.0
+  duration_noise_s: 0.0
+  scheduler: window_aware
+# E2: thuật toán FL × {không nén, window-aware}
+grid:
+  - {tag: fedavg_none,     algo: fedavg,  scheduler: none_drop}
+  - {tag: fedavg_wa,       algo: fedavg,  scheduler: window_aware}
+  - {tag: fedprox_none,    algo: fedprox, prox_mu: 0.01, scheduler: none_drop}
+  - {tag: fedprox_wa,      algo: fedprox, prox_mu: 0.01, scheduler: window_aware}
+  - {tag: fedbuff_none,    algo: fedbuff, scheduler: none_drop}
+  - {tag: fedbuff_wa,      algo: fedbuff, scheduler: window_aware}

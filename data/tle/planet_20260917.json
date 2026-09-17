@@ -1,0 +1,8 @@
+{
+  "group": "planet",
+  "url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=planet&FORMAT=tle",
+  "fetched_utc": "2026-09-17T08:25:45.511463+00:00",
+  "n_sat": 118,
+  "file": "planet_20260917.txt",
+  "sha256": "de36cdd0af4afc3db92a3e3af0059e793da9e23ee6a812b687d699f9f66e066f"
+}

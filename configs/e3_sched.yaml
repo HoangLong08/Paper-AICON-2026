@@ -1,0 +1,68 @@
+experiment: e3_sched
+features: results/features/features_resnet18.npz
+passes: results/e0_orbit/passes_planet.csv
+orbit_config: configs/e0_orbit.yaml
+# E3 là cặp so sánh QUYẾT ĐỊNH (H1) -> 8 seed
+seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+base:
+  n_clients: 20
+  days: 7
+  eval_every_s: 3600
+  passes: results/e0_orbit/passes_planet.csv
+  orbit_config: configs/e0_orbit.yaml
+  family: qikan
+  budget: 19500
+  algo: fedbuff
+  buffer_k: 4
+  server_lr: 1.0
+  sync_min_frac: 0.8
+  prox_mu: 0.0
+  local_epochs: 2
+  lr: 0.001
+  weight_decay: 0.0
+  batch_size: 64
+  partition: dirichlet
+  alpha: 0.5
+  rate_down_bps: 2400
+  rate_up_ratio: 0.25
+  overhead_s: 10.0
+  duration_noise_s: 0.0
+  scheduler: window_aware
+# scheduler × rate. Rate quyết định = 2400 (Amendment 1); 3 rate còn lại là trục
+# quét để in ra vùng C1 có/không có nghĩa.
+grid:
+  # --- rate 2400 (quyết định) ---
+  - {tag: wa_r2400,        scheduler: window_aware,     rate_down_bps: 2400}
+  - {tag: oracle_r2400,    scheduler: oracle,           rate_down_bps: 2400}
+  - {tag: perm_r2400,      scheduler: permuted,         rate_down_bps: 2400}
+  - {tag: none_r2400,      scheduler: none_drop,        rate_down_bps: 2400}
+  - {tag: fq8_r2400,       scheduler: fixed_q8,         rate_down_bps: 2400}
+  - {tag: ftk20_r2400,     scheduler: fixed_topk20_q8,  rate_down_bps: 2400}
+  - {tag: ftk10_r2400,     scheduler: fixed_topk10_q4,  rate_down_bps: 2400}
+  - {tag: ftk5_r2400,      scheduler: fixed_topk5_q4,   rate_down_bps: 2400}
+  - {tag: ftk2_r2400,      scheduler: fixed_topk2_q4,   rate_down_bps: 2400}
+  # --- rate 1200 ---
+  - {tag: wa_r1200,        scheduler: window_aware,     rate_down_bps: 1200}
+  - {tag: perm_r1200,      scheduler: permuted,         rate_down_bps: 1200}
+  - {tag: none_r1200,      scheduler: none_drop,        rate_down_bps: 1200}
+  - {tag: ftk20_r1200,     scheduler: fixed_topk20_q8,  rate_down_bps: 1200}
+  - {tag: ftk5_r1200,      scheduler: fixed_topk5_q4,   rate_down_bps: 1200}
+  - {tag: ftk2_r1200,      scheduler: fixed_topk2_q4,   rate_down_bps: 1200}
+  # --- rate 9600 ---
+  - {tag: wa_r9600,        scheduler: window_aware,     rate_down_bps: 9600}
+  - {tag: perm_r9600,      scheduler: permuted,         rate_down_bps: 9600}
+  - {tag: none_r9600,      scheduler: none_drop,        rate_down_bps: 9600}
+  - {tag: fq8_r9600,       scheduler: fixed_q8,         rate_down_bps: 9600}
+  - {tag: ftk20_r9600,     scheduler: fixed_topk20_q8,  rate_down_bps: 9600}
+  - {tag: ftk5_r9600,      scheduler: fixed_topk5_q4,   rate_down_bps: 9600}
+  # --- rate 38400 (kỳ vọng: C1 ≈ none, vùng không bị chặn) ---
+  - {tag: wa_r38400,       scheduler: window_aware,     rate_down_bps: 38400}
+  - {tag: perm_r38400,     scheduler: permuted,         rate_down_bps: 38400}
+  - {tag: none_r38400,     scheduler: none_drop,        rate_down_bps: 38400}
+  - {tag: ftk20_r38400,    scheduler: fixed_topk20_q8,  rate_down_bps: 38400}
+  # --- độ nhạy sai số dự báo (Amendment 1.4), rate 2400 ---
+  - {tag: wa_r2400_n15,    scheduler: window_aware,     rate_down_bps: 2400, duration_noise_s: 15}
+  - {tag: wa_r2400_n30,    scheduler: window_aware,     rate_down_bps: 2400, duration_noise_s: 30}
+  - {tag: wa_r2400_n60,    scheduler: window_aware,     rate_down_bps: 2400, duration_noise_s: 60}
+  - {tag: wam10_r2400_n30, scheduler: window_aware_m10, rate_down_bps: 2400, duration_noise_s: 30}
+  - {tag: wam10_r2400_n60, scheduler: window_aware_m10, rate_down_bps: 2400, duration_noise_s: 60}

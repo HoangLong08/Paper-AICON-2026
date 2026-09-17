@@ -1,0 +1,46 @@
+experiment: e5_controls
+features: results/features/features_resnet18.npz
+passes: results/e0_orbit/passes_planet.csv
+orbit_config: configs/e0_orbit.yaml
+# E5b sàn nhiễu: 8 seed cùng cấu hình mặc định; E5c: head × window_aware trong FL
+seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+base:
+  n_clients: 20
+  days: 7
+  eval_every_s: 3600
+  passes: results/e0_orbit/passes_planet.csv
+  orbit_config: configs/e0_orbit.yaml
+  family: qikan
+  budget: 19500
+  algo: fedbuff
+  buffer_k: 4
+  server_lr: 1.0
+  sync_min_frac: 0.8
+  prox_mu: 0.0
+  local_epochs: 2
+  lr: 0.001
+  weight_decay: 0.0
+  batch_size: 64
+  partition: dirichlet
+  alpha: 0.5
+  rate_down_bps: 2400
+  rate_up_ratio: 0.25
+  overhead_s: 10.0
+  duration_noise_s: 0.0
+  scheduler: window_aware
+grid:
+  # E5b — sàn nhiễu (chính là cấu hình quyết định; 8 seed)
+  - {tag: floor_default}
+  # E5c — khớp tham số: family × {wa, none} ở 19.5k và 80k
+  - {tag: mlp19k_wa,     family: mlp,   budget: 19500, scheduler: window_aware}
+  - {tag: mlp19k_none,   family: mlp,   budget: 19500, scheduler: none_drop}
+  - {tag: kan19k_wa,     family: kan,   budget: 19500, scheduler: window_aware}
+  - {tag: kan19k_none,   family: kan,   budget: 19500, scheduler: none_drop}
+  - {tag: lin_wa,        family: linear, budget: 19500, scheduler: window_aware}
+  - {tag: lin_none,      family: linear, budget: 19500, scheduler: none_drop}
+  - {tag: qikan80k_wa,   family: qikan, budget: 80000, scheduler: window_aware}
+  - {tag: qikan80k_none, family: qikan, budget: 80000, scheduler: none_drop}
+  - {tag: mlp80k_wa,     family: mlp,   budget: 80000, scheduler: window_aware}
+  - {tag: mlp80k_none,   family: mlp,   budget: 80000, scheduler: none_drop}
+  - {tag: kan80k_wa,     family: kan,   budget: 80000, scheduler: window_aware}
+  - {tag: kan80k_none,   family: kan,   budget: 80000, scheduler: none_drop}

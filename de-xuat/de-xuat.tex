@@ -1,0 +1,294 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Segoe UI}
+\setmonofont{Consolas}[Scale=0.9]
+
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\usepackage{parskip}
+\usepackage{url}
+\urlstyle{tt}
+
+% Ngày theo định dạng Việt Nam, đồng thời tránh tràn dòng do chuỗi ngày tiếng Anh
+\renewcommand{\today}{\number\day/\number\month/\number\year}
+
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{warn}{HTML}{9C2A00}
+\definecolor{soft}{HTML}{F2F5F8}
+
+\titleformat{\section}{\sffamily\large\bfseries\color{accent}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries}{\thesubsection}{0.5em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily Đề xuất hướng paper \#5}
+\fancyhead[R]{\footnotesize\sffamily \today}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\vn}[1]{\textcolor{warn}{\textbf{#1}}}
+\newcommand{\key}[1]{\texttt{\footnotesize[#1]}}
+
+\begin{document}
+
+\begin{center}
+{\sffamily\LARGE\bfseries\color{accent} Đề xuất hướng nghiên cứu -- Paper \#5}\\[4pt]
+{\sffamily\large Window-Aware Quantum-Inspired Federated Learning}\\
+{\sffamily\large over LEO Constellations}\\[10pt]
+{\footnotesize Nguyễn Võ Hoàng Long \quad$\cdot$\quad \today \quad$\cdot$\quad Tài liệu nội bộ, xin ý kiến trước khi triển khai}
+\end{center}
+
+\vspace{4pt}
+\noindent\fcolorbox{accent!30}{soft}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule}
+\textbf{Tóm tắt.} Tài liệu này đề xuất hướng cho paper \#5, nhắm một conference có CFP gồm bốn nhóm chủ đề: (A)~quantum-inspired learning \& optimisation, (B)~autonomous SAGINs \& NTN, (C)~trustworthy \& secure QI-AI, (D)~benchmarks, datasets \& tooling. Hướng đề xuất nằm ở giao điểm C~$\times$~A~$\times$~D. Toàn bộ 17 tài liệu tham khảo trong văn bản đã được kiểm chứng trực tiếp từ nguồn gốc; sổ kiểm chứng kèm theo ở \texttt{citations-verified.md}. Chưa có con số thực nghiệm nào trong tài liệu này -- mọi ô kết quả đều là \key{PLACEHOLDER}.
+\end{minipage}}
+
+\section{Đề xuất và căn cứ}
+
+\subsection{Hướng đề xuất}
+
+\noindent\textbf{Tiêu đề dự kiến:} \emph{Window-Aware Quantum-Inspired Federated Learning for Earth Observation over LEO Constellations.}
+
+\noindent\textbf{Bài toán.} Huấn luyện federated learning (FL) trên chòm vệ tinh quỹ đạo thấp (LEO) để phân loại ảnh viễn thám, trong điều kiện liên kết vệ tinh--trạm mặt đất bị gián đoạn theo chu kỳ quỹ đạo.
+
+\subsection{Luận điểm trung tâm}
+
+Trong FL trên chòm LEO, ràng buộc chặn \emph{không} phải năng lực tính toán mà là \textbf{số byte đẩy được qua mỗi cửa sổ nhìn thấy}. FedSN \key{fedsn} nêu con số thời gian tiếp xúc chỉ khoảng 5 phút mỗi lần; sat-QFL \key{satqfl} phát biểu thẳng rằng ``LEO constellations violate core assumptions of standard federated learning: client-server connectivity is intermittent, participation is time varying, and latency budgets are strict''.
+
+Hệ quả: nếu một bản cập nhật mô hình không lọt qua cửa sổ, vòng huấn luyện đó mất trắng. Vì vậy \textbf{mật độ tham số} của mô hình client trở thành biến thiết kế bậc nhất, chứ không phải chi tiết tối ưu hoá.
+
+\subsection{Những hướng đã bị chiếm chỗ (đã rà, đề nghị loại)}
+
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}YY@{}}
+\toprule
+\textbf{Hướng} & \textbf{Ai đã làm} & \textbf{Kết luận} \\
+\midrule
+QFL trên LEO &
+sat-QFL \key{satqfl}, orb-QFL \key{orbqfl} (cùng nhóm Gurung \& Pokhrel, 9/2025); Slimmable QFL vệ tinh--mặt đất \key{sqfl} &
+Đã có framework hoàn chỉnh. \vn{Nhưng cả ba dựa vào lượng tử thật}: sat-QFL dùng QKD và đánh giá teleportation, chạy workload trên Qiskit; orb-QFL dựa vào ``quantum entanglement and local quantum processing''. \textbf{Đây chính là kẽ hở của ta} \\
+\addlinespace
+LEO handover prediction &
+DRL, GNN+QMIX, LSTM+Rainbow DQN, DHO & Bão hoà nặng. Dễ mô phỏng nhưng gần như không còn chỗ cho đóng góp mới \\
+\addlinespace
+QIPSO / QGA cho UAV offloading &
+Nhiều bài 2025--2026 (J. Supercomputing, JNSM) & Bão hoà, \vn{và xung đột với lập trường đã công bố của chính ta} (xem \S4.2) \\
+\addlinespace
+FL + non-IID trên chòm vệ tinh &
+FedOrbit \key{fedorbit}, FedSN \key{fedsn}, DFedSat \key{dfedsat}, SFL-LEO \key{sflleo} & Là \emph{nền}, không phải đóng góp. Phải trích dẫn làm baseline \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Khoảng trống còn lại}
+
+Không tìm thấy công trình nào kết hợp đồng thời \emph{tham số hoá quantum-inspired} $+$ \emph{federated learning} $+$ \emph{liên kết gián đoạn NTN}. Bốn công trình gần nhất đều lệch đúng một chiều:
+
+\begin{tabularx}{\textwidth}{@{}p{3.4cm}YY@{}}
+\toprule
+\textbf{Công trình} & \textbf{Đã làm gì} & \textbf{Lệch ở đâu} \\
+\midrule
+HQKAN \key{hqkan} (8/2026) & KAN quantum-inspired $+$ FedAvg, dữ liệu non-IID. Giảm 37.35\% tham số và 24.89\% chi phí truyền trên MIT-BIH; 44.81\% và 36.41\% trên INCART & Trên \vn{tín hiệu ECG}. Không staleness, không đứt liên kết, không bất đồng bộ \\
+\addlinespace
+CG-FKAN \key{cgfkan} (11/2025) & Federated KAN dưới ngân sách truyền; RMSE thấp hơn fixed-grid KAN tới 13.6\% & Không quantum-inspired, không NTN \\
+\addlinespace
+Bringing FL to Space \key{flspace} (11/2025, Cambridge \& Stanford) & ``Space-ification'' FedAvg/FedProx/FedBuff; Walker-Star tới 100 vệ tinh, 13 trạm mặt đất, mô phỏng 3 tháng; rút thời gian huấn luyện từ $\sim$3 tháng còn $\sim$10 ngày & Dùng \vn{STK bản thương mại}; \vn{không công bố mã nguồn}; chỉ FEMNIST với mô hình 47k tham số; \vn{không nén mô hình}. Tự nêu chưa xử lý năng lượng và ảnh vệ tinh thật \\
+\addlinespace
+PIKAN \key{pikan} (10/2025) & KAN cho mô hình kênh UAV, chỉ 232 tham số, nhẹ hơn MLP tới 37 lần & Physics-inspired chứ không quantum-inspired; không có federated learning \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Phát biểu delta -- đã thu hẹp sau kiểm chứng}
+
+\noindent\fcolorbox{warn!40}{warn!5}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule}
+\vn{Lưu ý quan trọng.} Bản nháp đầu của đề xuất này định phát biểu rằng ``tính tất định của quỹ đạo chưa ai khai thác''. Khi đọc abstract gốc của FedGSM \key{fedgsm} thì \textbf{phát biểu đó sai}: FedGSM đã ``leverages the deterministic and time-varying topology of the orbits to offset the negative effects of staleness''. Delta phải thu hẹp lại cho đúng.
+\end{minipage}}
+
+\vspace{6pt}
+Phát biểu đúng gồm ba mức, tách bạch:
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+\item FedGSM \key{fedgsm} khai thác tính tất định quỹ đạo để \textbf{bù staleness trong trọng số tổng hợp}.
+\item sat-QFL \key{satqfl} khai thác cửa sổ nhìn thấy để \textbf{lập lịch huấn luyện} (tuần tự / đồng thời / bất đồng bộ).
+\item \vn{Chưa ai dùng độ dài cửa sổ dự báo được để định cỡ payload}, tức chọn mức nén sao cho bản cập nhật vừa khít tích \emph{bandwidth} $\times$ \emph{pass duration}. Đây là đóng góp đề xuất.
+\end{enumerate}
+
+Delta hẹp hơn dự kiến ban đầu, nhưng \textbf{hẹp và đúng thì bảo vệ được}, còn rộng và sai thì reviewer sẽ tìm ra FedGSM trong năm phút.
+
+\section{Khung paper}
+
+\subsection{Ba đóng góp, xếp theo thứ tự ưu tiên khi bị cắt trang}
+
+\begin{description}[leftmargin=0pt,labelsep=0.6em,style=nextline]
+\item[C1 -- Cơ chế (đóng góp chính, không được bỏ).] Bộ lập lịch nén nhận biết cửa sổ. Từ TLE, dự báo độ dài cửa sổ kế tiếp bằng SGP4, rồi chọn mức nén sao cho payload vừa khít dung lượng cửa sổ. So sánh với nén cố định và với không nén.
+\item[C2 -- Mô hình (đóng góp phụ).] Dùng KAN \key{kan} với hàm cạnh tham số hoá kiểu unitary thay cho B-spline, theo mạch HQKAN \key{hqkan}. \textbf{Định vị bắt buộc:} mô tả là \emph{``a unitary-structured edge parameterisation, mathematically a learnable-frequency Fourier feature map, simulated in closed form on classical hardware''}. Điểm bán hàng không phải chữ ``quantum'' mà là: chạy hoàn toàn trên phần cứng cổ điển, \emph{khác hẳn} sat-QFL và orb-QFL vốn cần bộ xử lý lượng tử trên quỹ đạo.
+\item[C3 -- Công cụ (bonus, cắt trước nếu chật trang).] Harness mở thay cho STK: TLE từ CelesTrak $\rightarrow$ SGP4 qua Skyfield \key{skyfield} (hàm \texttt{find\_events()} cho rise/culminate/set theo ngưỡng độ cao) $\rightarrow$ lịch visibility $\rightarrow$ vòng FL. Lấp đúng chỗ \key{flspace} để trống: họ dùng phần mềm thương mại và không thả mã nguồn.
+\end{description}
+
+\subsection{Bố cục 8 mục}
+
+\begin{longtable}{@{}p{0.8cm}p{2.9cm}p{5.4cm}p{6.0cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Mục} & \textbf{Claim sẽ viết ra} & \textbf{Căn cứ} \\
+\midrule
+\endhead
+I & Introduction & Ràng buộc chặn của FL trên LEO là byte trên mỗi cửa sổ, không phải compute & \key{fedsn} (tiếp xúc $\sim$5 phút), \key{satqfl} (phát biểu về vi phạm giả định FL) \\
+\addlinespace
+II & Related Work & Ba nhánh: FL trên LEO $\cdot$ QFL vệ tinh $\cdot$ KAN và tham số hoá QI. \vn{Mục quan trọng nhất} -- phải tự phân biệt tường minh khỏi HQKAN và sat-QFL & \key{fedgsm} \key{fedsn} \key{dfedsat} \key{sflleo} \key{fedorbit} \key{flspace}; \key{satqfl} \key{orbqfl} \key{sqfl} \key{qflsagin}; \key{kan} \key{hqkan} \key{cgfkan} \key{pikan} \\
+\addlinespace
+III & System Model & Hình học quỹ đạo tất định, cửa sổ visibility, link budget. \vn{Ghi rõ không mô hình fading, nhiễu, hay beam scheduling} & \key{skyfield}; tham số link budget theo 3GPP NTN Rel-17 \key{CẦN VERIFY} \\
+\addlinespace
+IV & Method & IV-A hàm cạnh QI dạng đóng $\cdot$ IV-B bộ lập lịch nén nhận biết cửa sổ (C1) $\cdot$ IV-C tổng hợp nhận biết staleness & \key{kan} \key{hqkan} cho IV-A; đóng góp mới cho IV-B; \key{fedbuff} \key{fedgsm} cho IV-C \\
+\addlinespace
+V & Experimental Setup & EuroSAT, phân hoạch non-IID, baseline, chỉ số, ngân sách seed & \key{eurosat}: 27.000 ảnh, 10 lớp, 13 dải phổ, Sentinel-2, giấy phép MIT \\
+\addlinespace
+VI & Results & Trục đo chính: accuracy theo \emph{byte truyền luỹ kế} và theo \emph{wall-clock quỹ đạo mô phỏng} & Sinh từ E1--E5. Mọi ô số hiện là \key{PLACEHOLDER} \\
+\addlinespace
+VII & Limitations & Chỉ mô phỏng; EuroSAT không phải dữ liệu on-board thật; không mô hình tầng vật lý & \key{flspace} cũng chỉ mô phỏng và tự nêu hạn chế tương tự \\
+\addlinespace
+VIII & Conclusion & & \\
+\bottomrule
+\end{longtable}
+
+\section{Kế hoạch thực nghiệm và chứng minh khả thi}
+
+\subsection{Danh mục thí nghiệm}
+
+\begin{tabularx}{\textwidth}{@{}p{1.1cm}Yp{2.6cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Nội dung} & \textbf{Tài nguyên} \\
+\midrule
+E0 & Harness quỹ đạo: TLE thật từ CelesTrak $+$ chòm Walker tổng hợp, $N$ trạm mặt đất, sinh lịch visibility cho 7--30 ngày mô phỏng & CPU, vài phút \\
+E1 & Họ mô hình ở \textbf{ngân sách tham số khớp nhau}: MLP / KAN thường / KAN quantum-inspired / CNN nhỏ & CPU sau khi cache \\
+E2 & Thuật toán FL: FedAvg, FedProx, FedBuff \key{fedbuff} & CPU \\
+E3 & \textbf{C1}: lập lịch nén nhận biết cửa sổ so với nén cố định và không nén & CPU \\
+E4 & Phân hoạch non-IID: Dirichlet (chuẩn ngành) và theo vệt quỹ đạo & CPU \\
+E5 & \vn{Nhóm control} -- (a) permutation control cho bộ dự báo cửa sổ: đảo lịch, nếu vẫn thắng thì cơ chế vô nghĩa; (b) seed noise floor; (c) matched-parameter control để chặn lập luận ``QI chỉ là thêm tham số'' & CPU \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Vì sao lọt Kaggle free tier}
+
+Dùng lại đúng kỹ thuật đã hiệu quả ở paper \#4: \textbf{đông lạnh backbone $\rightarrow$ forward một lần $\rightarrow$ cache đặc trưng $\rightarrow$ toàn bộ lưới thí nghiệm FL chạy trên CPU}. Chỉ một chặng cần GPU là lần trích đặc trưng duy nhất trên EuroSAT.
+
+Ước lượng: \textbf{dưới 3 GPU-giờ} cho cả bài, so với hạn mức 30 GPU-giờ mỗi tuần của Kaggle. Phần còn lại không cần GPU, nên không vướng giới hạn 12 giờ mỗi phiên.
+
+\subsection{Chuẩn thống kê}
+
+Tối thiểu 5 seed, riêng cặp so sánh quyết định dùng 8 seed -- theo lý do đã ghi ở paper \#4: với Wilcoxon signed-rank $n=5$, giá trị $p$ hai phía nhỏ nhất là $2/2^5 = 0{,}0625$, tức không bao giờ đạt ngưỡng $0{,}05$. Kiểm định: Wilcoxon $+$ hiệu chỉnh Holm, khoảng tin cậy bootstrap.
+
+\subsection{Mã nguồn tái sử dụng}
+
+\begin{description}[leftmargin=0.8em,labelsep=0pt,style=nextline,itemsep=3pt,font=\ttfamily\small]
+\item[4-/archive/ptbxl-fl/src/fed/train.py]
+Ba nhánh local-only / FedAvg / centralized, có \texttt{total\_local\_epochs()} ép ngân sách $E\times R$ bằng nhau giữa các nhánh. \vn{Đây là bản nên port}, không phải \texttt{app.py} của paper \#2.
+\item[4-/archive/ptbxl-fl/scripts/run\_partition\_audit.py]
+Audit phân hoạch dữ liệu, chuyển sang non-IID theo quỹ đạo.
+\item[2-/source/app.py]
+Chỉ lấy phần proximal term của FedProx.
+\item[4-/scripts/build\_kaggle\_script.py]
+Cơ chế đóng gói và đẩy script lên Kaggle, dùng nguyên.
+\item[4-/CLAUDE.md:45]
+\vn{Ràng buộc:} cấm tái sử dụng \emph{con số} của hướng PTB-XL. Mã nguồn thì được, số thì không.
+\end{description}
+
+Thư viện cần thêm: \texttt{skyfield}, \texttt{sgp4}, một triển khai KAN nhanh. \textbf{Không cài Qiskit hay PennyLane} -- toàn bộ phần quantum-inspired mô phỏng được ở dạng đóng, và chính điều đó là luận điểm bán hàng của C2.
+
+\section{Rủi ro và hai câu hỏi cần ý kiến}
+
+\subsection{Bề mặt tấn công của reviewer}
+
+\begin{tabularx}{\textwidth}{@{}p{5.2cm}Y@{}}
+\toprule
+\textbf{Đòn reviewer} & \textbf{Cách chặn} \\
+\midrule
+``Quantum-inspired chỉ là Fourier features trá hình'' & Thừa nhận thẳng trong bài, đưa dạng đóng của hàm cạnh, cộng control E5(c) khớp ngân sách tham số. Trung thực ở đây là điểm cộng \\
+\addlinespace
+``HQKAN đã làm QI-KAN $+$ FL rồi'' & Trích dẫn HQKAN \key{hqkan} nổi bật ngay Related Work; tuyên bố delta là C1 và bối cảnh gián đoạn, không phải kiến trúc \\
+\addlinespace
+\vn{``Mô hình mạng ngây thơ''} -- rủi ro lớn nhất, vì ta chưa từng làm NTN & \textbf{Thu hẹp phạm vi có chủ ý}: chỉ mô hình hình học tất định (SGP4 là vật lý xác định, không phải fading ngẫu nhiên) cộng link budget cố định. Ghi rõ ở Limitations. Đây đúng mức trừu tượng mà \key{flspace} đã dùng với STK và vẫn được chấp nhận \\
+\addlinespace
+``EuroSAT không phải dữ liệu on-board thật'' & Thừa nhận; nêu đây là chuẩn ngành trong dòng FL viễn thám \\
+\addlinespace
+``Chỉ mô phỏng, không bay thật'' & Thừa nhận. \key{flspace} cũng tự liệt ``real on-orbit validation'' vào phần chưa làm được \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Nhất quán với lập trường đã công bố của chính ta}
+
+Tháng 8/2026 ta đã gỡ cụm ``Quantum-Inspired'' khỏi tiêu đề paper \#3, căn cứ Platel và cộng sự \key{platel}: QEA thuộc lớp estimation of distribution algorithms. Kèm theo là quy tắc cấm mọi phát biểu về ưu thế lượng tử, có cổng kiểm tra chuỗi cấm trước khi nộp.
+
+Paper \#5 \textbf{không tái phạm}, vì hai lý do tách bạch:
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+\item Phê phán của Platel nhắm vào \emph{metaheuristic} lượng tử hoá. Ở đây quantum-inspired là \emph{tham số hoá mạng nơ-ron}, một đối tượng khác.
+\item Ta không phát biểu bất kỳ ưu thế lượng tử nào. Luận điểm là \emph{mật độ tham số}, đo bằng byte truyền, kiểm chứng bằng control khớp ngân sách tham số.
+\end{enumerate}
+
+Đây cũng là lý do đề xuất này \vn{loại bỏ toàn bộ nhóm QIPSO / QGA / QHHO} trong CFP, dù ta đã có sẵn thư viện metaheuristic chạy được ở \texttt{3-/src/solvers/metaheuristics/}. Viết một bài QIPSO cho SAGIN sẽ mâu thuẫn trực diện với chính lập luận ta vừa công bố.
+
+\subsection{Hai câu hỏi xin ý kiến}
+
+\noindent\fcolorbox{accent!30}{soft}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule}
+\textbf{Câu hỏi 1 -- đổi lĩnh vực.} Hướng này rời khỏi định hướng trong góp ý ngày 28/3/2026 (video nội soi, nhiễu do chuyển động và ánh sáng, bài toán thời gian thực). Thầy đồng ý đổi lĩnh vực cho paper \#5, hay muốn giữ mạch y tế và tìm conference khác?
+
+\vspace{5pt}
+\textbf{Câu hỏi 2 -- đồng tác giả.} Ta chưa từng làm mạng viễn thông hay NTN. Phạm vi đã thu hẹp chủ động để bù, nhưng nếu có ai trong nhóm làm wireless thì kéo vào sẽ nâng đáng kể xác suất được nhận. Thầy có gợi ý ai không?
+\end{minipage}}
+
+\subsection{Thông tin còn thiếu}
+
+Chưa tra được CFP này công khai trên mạng, nên chưa định cỡ được bài. Cần biết: \textbf{tên conference, hạn nộp, giới hạn số trang}. Nếu là workshop 6 trang thì C3 phải cắt; nếu full paper 8 trang thì giữ được cả ba đóng góp.
+
+\vspace{10pt}
+\noindent\hrulefill
+
+\section*{Phụ lục A -- Tài liệu tham khảo đã kiểm chứng}
+
+\footnotesize
+Kiểm chứng ngày \today\ bằng cách truy cập trực tiếp trang gốc và đọc abstract nguyên văn. Sổ đầy đủ ở \texttt{citations-verified.md}.
+
+\begin{longtable}{@{}p{1.5cm}p{9.2cm}p{4.6cm}@{}}
+\toprule
+\textbf{Khoá} & \textbf{Tài liệu} & \textbf{Nguồn / trạng thái} \\
+\midrule
+\endhead
+satqfl & Gurung D., Pokhrel S. R. \emph{sat-QFL: Secure Quantum Federated Learning for Low Orbit Satellites}, 2025 & arXiv 2509.16504 -- kiểm chứng \\
+orbqfl & Gurung D., Pokhrel S. R. \emph{orb-QFL: Orbital Quantum Federated Learning}, 2025 & arXiv 2509.16505 -- kiểm chứng \\
+hqkan & Lin C.-H. và cộng sự. \emph{Hybrid Quantum-inspired Kolmogorov-Arnold Networks for Privacy-Aware Federated Biosignal Learning}, 2026 & arXiv 2608.13914 -- kiểm chứng \\
+cgfkan & Yu S., Lee Y., Gong J., Kang J. \emph{CG-FKAN: Compressed-Grid Federated Kolmogorov-Arnold Networks for Communication Constrained Environment}, 2025 & arXiv 2511.01433 -- kiểm chứng \\
+flspace & Kim G. R., Svoboda F., Lane N. D. \emph{Bringing Federated Learning to Space}, 2025 & arXiv 2511.14889 -- kiểm chứng \\
+pikan & Tekbıyık K., Karabulut Kurt G., Lesage-Landry A. \emph{PIKAN: Physics-Inspired Kolmogorov-Arnold Networks for Explainable UAV Channel Modelling}, 2025 & arXiv 2510.06355 -- kiểm chứng \\
+fedorbit & Bashir S., Dagiuklas T., Iqbal M. \emph{FedOrbit: Adaptive Personalized Federated Learning for Non-IID LEO Satellite Constellations}, 2026 & arXiv 2608.09687 -- kiểm chứng \\
+fedgsm & Wu L., Zhang J. \emph{FedGSM: Efficient Federated Learning for LEO Constellations with Gradient Staleness Mitigation}, 2023 & arXiv 2304.08537 -- kiểm chứng \\
+fedsn & Lin Z. và cộng sự. \emph{FedSN: A Federated Learning Framework over Heterogeneous LEO Satellite Networks}, 2023--2024 & arXiv 2311.01483 -- kiểm chứng \\
+dfedsat & Yang M., Zhang J., Liu S. \emph{DFedSat: Communication-Efficient and Robust Decentralized Federated Learning for LEO Satellite Constellations}, 2024 & arXiv 2407.05850 -- kiểm chứng \\
+sflleo & Wu J. và cộng sự. \emph{SFL-LEO: Asynchronous Split-Federated Learning Design for LEO Satellite-Ground Network Framework}, 2025 & arXiv 2504.13479 -- kiểm chứng \\
+fedbuff & Nguyen J. và cộng sự. \emph{Federated Learning with Buffered Asynchronous Aggregation}, AISTATS 2022 & arXiv 2106.06639 -- kiểm chứng \\
+kan & Liu Z. và cộng sự. \emph{KAN: Kolmogorov-Arnold Networks}, 2024 & arXiv 2404.19756 -- kiểm chứng \\
+eurosat & Helber P., Bischke B., Dengel A., Borth D. \emph{EuroSAT: A Novel Dataset and Deep Learning Benchmark for Land Use and Land Cover Classification}, 2017--2019 & arXiv 1709.00029; GitHub phelber/EuroSAT, giấy phép MIT -- kiểm chứng \\
+platel & Platel M. D., Schliebs S., Kasabov N. \emph{Quantum-Inspired Evolutionary Algorithm: A Multimodel EDA}, IEEE Trans. Evol. Comput., 13(6):1218--1232, 2009 & kiểm chứng \\
+qflsagin & Quy V. K. và cộng sự. \emph{From Federated Learning to Quantum Federated Learning for Space-Air-Ground Integrated Networks}, 2024 & arXiv 2411.01312 -- kiểm chứng; là survey \\
+skyfield & Rhodes B. \emph{Skyfield: Earth Satellites} (SGP4, TLE từ CelesTrak, hàm \texttt{find\_events()}) & tài liệu chính thức -- kiểm chứng \\
+\midrule
+sqfl & Park S., Jung S., Kim J. \emph{Dynamic Quantum Federated Learning for Satellite-Ground Integrated Systems Using Slimmable Quantum Neural Networks}, IEEE Access, 2024 & \vn{kiểm chứng một phần} -- IEEE Xplore chặn truy cập; metadata lấy gián tiếp, abstract chưa đọc nguyên văn \\
+\bottomrule
+\end{longtable}
+
+\normalsize
+\vspace{4pt}
+\noindent\textbf{Còn phải tra trước khi viết paper thật:} số hiệu TR/TS cụ thể của 3GPP NTN Rel-17 cho tham số link budget; URL chính thức của triển khai KAN nhanh; các harness đối sánh (Hypatia, ns3-leo, StarPerf) nếu muốn đưa vào Related Work.
+
+\end{document}

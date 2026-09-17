@@ -1,0 +1,12 @@
+experiment: e1_models
+# Họ mô hình ở ngân sách tham số khớp nhau, huấn luyện TẬP TRUNG trên cache
+# (ceiling + bảng accuracy-theo-tham-số + bytes fp32). Preregistration H2.
+features: results/features/features_resnet18.npz
+families: [linear, mlp, kan, qikan]
+budgets: [19500, 80000, 320000]     # bội của bước width KAN; sai lệch ≤ 5 % (tests/)
+seeds: [0, 1, 2, 3, 4]
+epochs: 30
+lr: 0.001
+weight_decay: 0.0
+batch_size: 128
+select_on: val      # chọn epoch theo val acc, báo test tại epoch đó

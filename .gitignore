@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# Cache đặc trưng nặng — ở lại Kaggle, chỉ manifest (sha256) về repo
+results/**/*.npz
+results/**/*.pt
+data/eurosat/
+# Skyfield tải ephemeris/timescale về đây
+data/skyfield/
+# LaTeX phụ
+de-xuat/*.aux
+de-xuat/*.log
+de-xuat/*.out
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
