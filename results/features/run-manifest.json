@@ -1,0 +1,62 @@
+{
+  "experiment": "features",
+  "git_commit": "a1e8e93bc29b5a71c54a04945e5a71f764295287",
+  "git_dirty": false,
+  "config_hash": "ccb6cd50963c205a",
+  "seeds": null,
+  "config": {
+    "experiment": "features",
+    "data_root": "/kaggle/input/eurosat-dataset/EuroSAT",
+    "bands_root": "/kaggle/input/eurosat-dataset/EuroSATallBands",
+    "backbone": "resnet18",
+    "img_size": 224,
+    "batch_size": 256,
+    "num_workers": 4,
+    "split_seed": 0,
+    "frac_val": 0.15,
+    "frac_test": 0.15
+  },
+  "timestamp_utc": "2026-09-17T10:51:19.564543+00:00",
+  "lib_versions": {
+    "python": "3.12.13",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "torch": "2.10.0+cu128",
+    "torchvision": "0.25.0+cu128",
+    "scipy": "1.16.3",
+    "skyfield": "not-installed",
+    "sgp4": "not-installed",
+    "tifffile": "2026.4.11",
+    "cuda": "12.8",
+    "gpu": "Tesla T4"
+  },
+  "platform": "Linux-6.12.90+-x86_64-with-glibc2.35",
+  "kaggle_kernel": "Batch",
+  "data_root_resolved": "/kaggle/input/datasets/apollo2506/eurosat-dataset/EuroSAT",
+  "bands_root_resolved": "/kaggle/input/datasets/apollo2506/eurosat-dataset/EuroSATallBands",
+  "features_sha256": "b38b933288920a9c5ead6365270eb5e4b2fe4580a81f0834ffaca3f784701132",
+  "features_bytes": 48181073,
+  "n_rows": 27000,
+  "feat_dim": 512,
+  "classes": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "split_counts": {
+    "train": 18900,
+    "test": 4050,
+    "val": 4050
+  },
+  "feat_seconds": 119.8740222454071,
+  "device": "cuda",
+  "geo_available": true,
+  "geo_rows": 27000
+}
