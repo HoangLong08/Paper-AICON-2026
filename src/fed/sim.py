@@ -161,7 +161,8 @@ def run_simulation(
     summary = {
         "acc_final": float(final.acc), "f1_final": float(final.macro_f1),
         "acc_3d": float(mid.acc),
-        "acc_auc_norm": float(np.trapezoid(curve_df.acc, curve_df.t_s) / max(curve_df.t_s.iloc[-1], 1.0)),
+        "acc_auc_norm": float(getattr(np, "trapezoid", getattr(np, "trapz", None))(curve_df.acc.to_numpy(), curve_df.t_s.to_numpy())
+                              / max(float(curve_df.t_s.iloc[-1]), 1.0)),
         "versions": int(server.version),
         "n_params": int(n), "bytes_fp32": int(payload_bytes(LEVEL_BY_NAME["none"], n)),
         "staleness_mean": float(np.mean(server.staleness_log)) if server.staleness_log else float("nan"),
