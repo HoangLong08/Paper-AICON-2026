@@ -29,7 +29,13 @@
 
 Run thật đầu tiên (local, cấu hình quyết định, seed 0, dùng để đo thời gian, **không phải số báo cáo**): `window_aware` 428 s/run; `none_drop` suy biến (uplink 600 bps, cap median 25,6 KiB < 80 KB ⇒ `up 0/3078`, global không tới vệ tinh). Đây là hệ quả của mô hình liên kết đã preregister, không phải lỗi; ghi trong paper.
 
-## E2 — Thuật toán FL — `[CHƯA CHẠY]`
+**Kiểm lịch pass Kaggle vs local (18/09/2026):** sha256 TLE trên Kaggle `fea7c513faa4…` ≠ local `de36cdd0…` chỉ do CRLF (Windows) vs LF; sha chuẩn hoá LF của file local = `fea7c513faa4`. `passes_planet.csv` do Kaggle tự sinh (tải từ output `p5-e2-algos`) trùng local ở mọi cột dùng trong sim (sat, gs, t_rise, t_set, duration_s: sai lệch 0,0); `max_elev_deg` lệch ≤ 1,5e-13 (không dùng). ⇒ Mọi run FL trên Kaggle dùng đúng lịch E0.
+
+## E2 — Thuật toán FL
+
+| Ngày | Commit | Kaggle | Kết quả (acc@7d %, mean ± std, 5 seed; rate 2,4 kbps, QI-KAN 19,5k, Dirichlet 0,5) | Ghi chú |
+|---|---|---|---|---|
+| 18/09/2026 | `bf3add650f3c` (sạch) | `hlongg28/p5-e2-algos` v1, CPU 4 process × 1 thread, input `p5-features` v2 | window_aware: FedAvg 88,06 ± 0,81 · FedProx (μ=0,01) 88,15 ± 0,78 · FedBuff 87,53 ± 2,04. none_drop: FedAvg 17,76 ± 7,76 · FedProx 17,82 ± 7,74 · FedBuff 14,84 ± 6,12 | none_drop suy biến ở cả ba thuật toán (uplink không lọt). FedBuff đạt 758 phiên bản global so với 81 của FedAvg/FedProx nhưng acc@7d không cao hơn. Trung bình 289 s/run. `results/e2_algos/` |
 
 ## E3 — Scheduler × rate (QUYẾT ĐỊNH, 8 seed) — `[CHƯA CHẠY]`
 
