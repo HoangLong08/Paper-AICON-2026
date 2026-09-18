@@ -53,6 +53,20 @@ def load_exp(name: str) -> pd.DataFrame | None:
     return df
 
 
+def last24h_mean(exp: str) -> pd.DataFrame:
+    """THĂM DÒ (Amendment 3.4): trung bình accuracy trên 24 h mô phỏng cuối.
+    Tính lại từ curves đã có — endpoint một thời điểm dao động mạnh."""
+    rows = []
+    for js in sorted((RES / exp / "curves").glob("*.json")):
+        c = pd.read_csv(js.with_suffix(".csv"))
+        tmax = c.t_s.max()
+        rows.append({"rid": json.loads(js.read_text(encoding="utf-8"))["rid"],
+                     "acc_last24h": float(c[c.t_s >= tmax - 86400].acc.mean()),
+                     "acc_peak": float(c.acc.max()),
+                     "acc_drop_from_peak": float(c.acc.max() - c.acc.iloc[-1])})
+    return pd.DataFrame(rows)
+
+
 def paired_family(df: pd.DataFrame, key: str, ref: str, others: list[str], metric: str) -> dict:
     """Ghép cặp theo seed giữa ref và từng đối thủ; Holm trên cả family."""
     piv = df.pivot_table(index="seed", columns=key, values=metric)
@@ -113,9 +127,12 @@ def main() -> None:
     e3 = load_exp("e3_sched")
     if e3 is not None:
         e3["noise"] = e3.get("duration_noise_s", 0.0)
+        e3 = e3.merge(last24h_mean("e3_sched"), on="rid", how="left")
         s = e3.groupby(["rate_down_bps", "scheduler", "noise"]).agg(
             acc_final_mean=("acc_final", "mean"), acc_final_std=("acc_final", "std"),
             acc_3d_mean=("acc_3d", "mean"), acc_auc_mean=("acc_auc_norm", "mean"),
+            acc_last24h_mean=("acc_last24h", "mean"), acc_last24h_std=("acc_last24h", "std"),
+            acc_peak_mean=("acc_peak", "mean"), acc_drop_mean=("acc_drop_from_peak", "mean"),
             down_ok=("down_ok", "mean"), down_try=("down_try", "mean"), up_ok=("up_ok", "mean"),
             bytes_total_MB=("bytes_total", lambda x: float(np.mean(x)) / 1e6) if "bytes_total" in e3 else ("bytes_down", "mean"),
             versions=("versions", "mean"), n=("seed", "count")).reset_index()
@@ -126,7 +143,7 @@ def main() -> None:
         for rate in sorted(e3.rate_down_bps.unique()):
             sub = e3[(e3.rate_down_bps == rate) & (e3.noise == 0)]
             others = [x for x in sub.scheduler.unique() if x != "window_aware"]
-            for metric in ("acc_final", "acc_3d", "acc_auc_norm"):
+            for metric in ("acc_final", "acc_3d", "acc_auc_norm", "acc_last24h"):
                 fam = paired_family(sub, "scheduler", "window_aware", sorted(others), metric)
                 fam["decisive"] = bool(rate == DECISIVE_RATE and metric == "acc_final")
                 if fam["n_seeds"] < 8 and fam["decisive"]:
