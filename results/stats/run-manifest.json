@@ -1,0 +1,34 @@
+{
+  "experiment": "stats",
+  "git_commit": "35f06a989ae2ea411114247a8b22004743543505",
+  "git_dirty": true,
+  "config_hash": "67157a2c2f75b155",
+  "seeds": null,
+  "config": {
+    "experiment": "stats",
+    "decisive_rate": 2400
+  },
+  "timestamp_utc": "2026-09-18T00:30:48.594354+00:00",
+  "lib_versions": {
+    "python": "3.13.5",
+    "numpy": "2.4.2",
+    "pandas": "3.0.0",
+    "torch": "2.11.0+cpu",
+    "torchvision": "0.26.0+cpu",
+    "scipy": "1.15.3",
+    "skyfield": "1.55",
+    "sgp4": "2.27",
+    "tifffile": "2025.2.18",
+    "cuda": "cpu-only",
+    "gpu": "none"
+  },
+  "platform": "Windows-11-10.0.22621-SP0",
+  "kaggle_kernel": null,
+  "outputs": [
+    "e1_summary.csv",
+    "e1_h2.json",
+    "e2_summary.csv",
+    "e3_summary.csv",
+    "e3_h1.json"
+  ]
+}

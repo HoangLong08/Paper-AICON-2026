@@ -1,7 +1,7 @@
 {
   "experiment": "e0_orbit",
-  "git_commit": "no-git",
-  "git_dirty": true,
+  "git_commit": "bf3add650f3c33f8335cb54e80ea8bab9c59f684",
+  "git_dirty": false,
   "config_hash": "5312630d29247d5a",
   "seeds": null,
   "config": {
@@ -55,23 +55,23 @@
       "overhead_s": 10.0
     }
   },
-  "timestamp_utc": "2026-09-17T08:31:16.066598+00:00",
+  "timestamp_utc": "2026-09-17T16:47:15.961716+00:00",
   "lib_versions": {
-    "python": "3.13.5",
-    "numpy": "2.4.2",
-    "pandas": "3.0.0",
-    "torch": "2.11.0+cpu",
-    "torchvision": "0.26.0+cpu",
-    "scipy": "1.15.3",
+    "python": "3.12.13",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "torch": "2.10.0+cpu",
+    "torchvision": "0.25.0+cpu",
+    "scipy": "1.16.3",
     "skyfield": "1.55",
     "sgp4": "2.27",
-    "tifffile": "2025.2.18",
+    "tifffile": "2026.4.11",
     "cuda": "cpu-only",
     "gpu": "none"
   },
-  "platform": "Windows-11-10.0.22621-SP0",
-  "kaggle_kernel": null,
-  "tle_sha256": "de36cdd0af4afc3db92a3e3af0059e793da9e23ee6a812b687d699f9f66e066f",
+  "platform": "Linux-6.12.90+-x86_64-with-glibc2.35",
+  "kaggle_kernel": "Batch",
+  "tle_sha256": "fea7c513faa4f2d476ada22cc3cdf29e892e05ba98a4b162cc45026a7c23f2cb",
   "tle_file": "data/tle/planet_20260917.txt",
   "sats_real": [
     "FLOCK 4Q-16",
@@ -117,7 +117,7 @@
     60505,
     60509
   ],
-  "walker_tle_sha256": "18148d91178aa14f590756cc9649c16d2816397380537d2a4beae2e751ff7ae8",
+  "walker_tle_sha256": "e372fafc0321a100d78efb6ed1bc0107fa2e6c5723385e372081a6052b903861",
   "pass_stats": [
     {
       "constellation": "planet",
@@ -155,7 +155,6 @@
     "pass_stats.csv",
     "passes_planet.csv",
     "passes_walker.csv",
-    "run-manifest.json",
     "walker_star.tle"
   ]
 }

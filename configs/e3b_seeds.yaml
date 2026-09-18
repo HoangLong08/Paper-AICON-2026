@@ -1,0 +1,43 @@
+experiment: e3_sched
+# E3b — BỔ SUNG SEED 8–15 tại rate quyết định 2,4 kbps (preregistration Amendment 3).
+# Cùng experiment name + cùng cách đặt tag => gộp thẳng vào results/e3_sched.
+# KHÔNG đổi cấu hình nào khác; chỉ mở rộng n từ 8 lên 16 cho family của H1.
+features: results/features/features_resnet18.npz
+passes: results/e0_orbit/passes_planet.csv
+orbit_config: configs/e0_orbit.yaml
+seeds: [8, 9, 10, 11, 12, 13, 14, 15]
+base:
+  n_clients: 20
+  days: 7
+  eval_every_s: 3600
+  passes: results/e0_orbit/passes_planet.csv
+  orbit_config: configs/e0_orbit.yaml
+  family: qikan
+  budget: 19500
+  algo: fedbuff
+  buffer_k: 4
+  server_lr: 1.0
+  sync_min_frac: 0.8
+  prox_mu: 0.0
+  local_epochs: 2
+  lr: 0.001
+  weight_decay: 0.0
+  batch_size: 64
+  partition: dirichlet
+  alpha: 0.5
+  rate_down_bps: 2400
+  rate_up_ratio: 0.25
+  overhead_s: 10.0
+  duration_noise_s: 0.0
+  scheduler: window_aware
+  ladder: prereg
+grid:
+  - {tag: wa_r2400,     scheduler: window_aware,     rate_down_bps: 2400}
+  - {tag: oracle_r2400, scheduler: oracle,           rate_down_bps: 2400}
+  - {tag: perm_r2400,   scheduler: permuted,         rate_down_bps: 2400}
+  - {tag: none_r2400,   scheduler: none_drop,        rate_down_bps: 2400}
+  - {tag: fq8_r2400,    scheduler: fixed_q8,         rate_down_bps: 2400}
+  - {tag: ftk20_r2400,  scheduler: fixed_topk20_q8,  rate_down_bps: 2400}
+  - {tag: ftk10_r2400,  scheduler: fixed_topk10_q4,  rate_down_bps: 2400}
+  - {tag: ftk5_r2400,   scheduler: fixed_topk5_q4,   rate_down_bps: 2400}
+  - {tag: ftk2_r2400,   scheduler: fixed_topk2_q4,   rate_down_bps: 2400}

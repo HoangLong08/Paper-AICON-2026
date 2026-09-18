@@ -80,3 +80,18 @@
 1. **H1–H4 và mọi kết quả E2–E5 giữ nguyên thang preregister** (`none > q8 > topk20_q8 > topk10_q4 > topk5_q4 > topk2_q4`). Không chạy lại, không thay thế.
 2. Thêm **E6, dán nhãn THĂM DÒ (post-hoc, không kiểm định khẳng định)**: thang mở rộng `none > q8 > q4 > q2 > topk20_q8 > topk10_q4 > topk5_q4 > topk2_q4`, so `window_aware` trên thang mở rộng với `window_aware` thang gốc, `fixed_q4`, `fixed_q2`, `permuted`, tại rate 1,2 và 2,4 kbps, 5 seed. Báo cáo là quan sát kèm chú thích "exploratory, chọn sau khi thấy số ở mức codec"; **không** dùng để hậu thuẫn H1.
 3. Viết amendment này **trước khi chạy** E6; kết quả E6 dù tốt hay xấu đều báo cáo.
+
+---
+
+## Amendment 3 — 18/09/2026, sau khi có đủ 8 seed E3. Sửa **lỗi số học của kế hoạch phân tích**, không sửa giả thuyết.
+
+**Sự việc.** Với n = 8 seed, p hai phía nhỏ nhất Wilcoxon signed-rank đạt được là 2/2⁸ = 0,0078. Family Holm của H1 có 7 so sánh (`window_aware` với `oracle`, `permuted`, `none_drop`, `fixed_q8`, `fixed_topk20_q8`, `fixed_topk10_q4`, `fixed_topk5_q4`, `fixed_topk2_q4` — trừ `oracle` trùng khít nên p = NaN, còn 7 kiểm định). Sàn p_Holm = 0,0078 × 7 = **0,0547 > 0,05**: ngưỡng "p_Holm < 0,05" của H1 **bất khả đạt với mọi dữ liệu có thể có**. Đây là lỗi số học lúc viết prereg; sàn này chỉ phụ thuộc n và cỡ family, **không phụ thuộc bất kỳ giá trị quan sát nào**, nên sửa nó không phải là p-hacking.
+
+**Quyết định (viết trước khi chạy bổ sung).**
+1. **Giữ nguyên family 7 so sánh** và ngưỡng p_Holm < 0,05, rank-biserial > 0,5.
+2. **Nâng n từ 8 lên 16 seed** (thêm seed 8–15) **chỉ tại rate quyết định 2,4 kbps**, cho 9 cấu hình của family. Khi đó p_min = 2/2¹⁶ = 3,05e-5, sàn p_Holm = 2,1e-4 < 0,05 ⇒ ngưỡng trở nên đạt được. Báo cáo cả kết quả n = 8 và n = 16.
+3. **Không** đổi metric primary (acc@7d) hay co-primary (AUC chuẩn hoá).
+
+**Ghi nhận trước khi chạy thêm — H1a đã hỏng ở n = 8 vì lý do KHÔNG phải cỡ mẫu.** Co-primary đi ngược primary: `window_aware` − `fixed_q8` = **+0,0281** ở acc@7d nhưng **−0,1700** ở AUC (cả hai rank-biserial ±1,00, 8/8 seed cùng chiều). Đường cong cho thấy `fixed_q8` đạt ~88 % từ ngày 2 rồi tụt còn 84,3 % ở ngày 7, còn `window_aware` lên chậm (50,7 % ngày 1) rồi ổn định 87,1 %. ⇒ Theo đúng luật fallback đã preregister, **C1 không được tuyên bố là thắng nén cố định**; khung bài chuyển sang "harness mở + benchmark + kết quả hỗn hợp", và `window_aware` chỉ được phát biểu ở phạm vi: (i) thắng `permuted` (cổng cơ chế), (ii) thắng `none_drop` áp đảo, (iii) thua `fixed_q8` về AUC. Thêm 8 seed là để **kiểm định được** các phát biểu này, không phải để cứu H1a.
+
+4. **Chỉ số ổn định (THĂM DÒ, dán nhãn rõ):** trung bình accuracy trên 24 giờ mô phỏng cuối, tính lại từ đường cong đã có (không chạy lại). Lý do: endpoint một thời điểm dao động mạnh ở cả hai nhánh. Không dùng để thay primary.
