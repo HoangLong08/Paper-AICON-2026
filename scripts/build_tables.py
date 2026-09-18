@@ -29,6 +29,7 @@ SCHED_LABEL = {
     "fixed_topk10_q4": "Fixed top-10\\% q4", "fixed_topk5_q4": "Fixed top-5\\% q4", "fixed_topk2_q4": "Fixed top-2\\% q4",
 }
 FAM_LABEL = {"linear": "Linear", "mlp": "MLP", "kan": "KAN (B-spline)", "qikan": "QI-KAN (Fourier, learnable $\\omega$)"}
+DECISIVE_RATE = 2400
 
 
 def _pm(m, s, bold=False, pct=True):
@@ -143,6 +144,70 @@ def table_e5c() -> str | None:
     return "\n".join(L)
 
 
+def table_h1() -> str | None:
+    """Bảng kiểm định H1 tại rate quyết định: hiệu, CI bootstrap, p_Holm, effect size,
+    trên CẢ BA chỉ số (primary, co-primary, thăm dò) để không giấu chiều ngược."""
+    p = STATS / "e3_h1.json"
+    if not p.exists():
+        return None
+    h = json.loads(p.read_text(encoding="utf-8"))
+    key = f"rate{DECISIVE_RATE}_acc_final"
+    if key not in h:
+        return None
+    n = h[key]["n_seeds"]
+    floor = 2.0 / (2.0 ** n)
+    n_tests = sum(1 for v in h[key]["vs"].values() if v["p_raw"] == v["p_raw"])
+    holm_floor = min(1.0, floor * n_tests)
+    order = ["oracle", "fixed_q8", "permuted", "fixed_topk10_q4", "fixed_topk5_q4",
+             "fixed_topk2_q4", "none_drop", "fixed_topk20_q8"]
+    L = ["\\begin{table}[t]\\centering",
+         f"\\caption{{H1 at the decisive rate (2.4 kbps), $n={n}$ seeds, paired Wilcoxon signed-rank with "
+         f"Holm correction over the {n_tests} preregistered comparisons. $\\Delta$ = window-aware minus the row, in "
+         f"accuracy points; CI is a 95\\% bootstrap interval on the paired mean difference. The smallest attainable "
+         f"$p_{{\\mathrm{{Holm}}}}$ at this $n$ and family size is {holm_floor:.4f}. "
+         f"acc@7d is the primary endpoint, AUC the co-primary, last-24h an exploratory stability measure.}}",
+         "\\label{tab:h1}", "\\begin{tabular}{lrrrrr}\\toprule",
+         "Compared with & $\\Delta$ acc@7d & 95\\% CI & $p_{\\mathrm{Holm}}$ & $r_{\\mathrm{rb}}$ & $\\Delta$ AUC \\\\ \\midrule"]
+    auc = h.get(f"rate{DECISIVE_RATE}_acc_auc_norm", {}).get("vs", {})
+    for k in order:
+        v = h[key]["vs"].get(k)
+        if not v:
+            continue
+        ci = v["ci95_mean_diff"]
+        ph = "--" if v["p_holm"] != v["p_holm"] else f"{v['p_holm']:.4f}"
+        da = auc.get(k, {}).get("mean_diff")
+        L.append(f"{SCHED_LABEL.get(k, k)} & {v['mean_diff']*100:+.2f} & "
+                 f"[{ci[0]*100:+.2f}, {ci[1]*100:+.2f}] & {ph} & {v['rank_biserial']:+.2f} & "
+                 f"{'--' if da is None else f'{da*100:+.2f}'} \\\\")
+    L += ["\\bottomrule\\end{tabular}\\end{table}"]
+    return "\n".join(L)
+
+
+def table_e4() -> str | None:
+    p = RES / "e4_noniid" / "metrics.csv"
+    if not p.exists():
+        return None
+    d = pd.read_csv(p)
+    d["key"] = d.apply(lambda r: "geo (GeoTIFF k-means)" if r.partition == "geo"
+                       else ("IID" if str(r.alpha) in ("inf", "IID") else f"Dirichlet $\\alpha={r.alpha}$"), axis=1)
+    g = d.groupby(["key", "scheduler"]).acc_final.agg(["mean", "std"]).reset_index()
+    jsd = d.groupby("key").part_jsd_mean.mean()
+    L = ["\\begin{table}[t]\\centering",
+         "\\caption{E4: label-skew sweep (2.4 kbps, FedBuff, QI-KAN). Test accuracy (\\%) after 7 simulated days. "
+         "JSD is the mean Jensen--Shannon divergence between a client's label distribution and the global one. "
+         "The fixed baseline here was preregistered as top-20\\% q8, which E3 later showed to be the weakest level; "
+         "this table therefore shows only that window-aware beats a weak fixed baseline.}",
+         "\\label{tab:e4}", "\\begin{tabular}{lrrrr}\\toprule",
+         "Partition & JSD & No compression & Fixed top-20\\% q8 & Window-aware \\\\ \\midrule"]
+    for k in sorted(g.key.unique(), key=lambda s: ("geo" in s, s)):
+        def cell(sc):
+            r = g[(g.key == k) & (g.scheduler == sc)]
+            return _pm(r["mean"].iloc[0], r["std"].iloc[0]) if len(r) else "--"
+        L.append(f"{k} & {jsd[k]:.3f} & {cell('none_drop')} & {cell('fixed_topk20_q8')} & {cell('window_aware')} \\\\")
+    L += ["\\bottomrule\\end{tabular}\\end{table}"]
+    return "\n".join(L)
+
+
 def table_e6() -> str | None:
     p = STATS / "e6_summary.csv"
     if not p.exists():
@@ -179,7 +244,8 @@ def table_e0() -> str | None:
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, fn in (("e0", table_e0), ("e1", table_e1), ("e3", table_e3), ("e5c", table_e5c), ("e6", table_e6)):
+    for name, fn in (("e0", table_e0), ("e1", table_e1), ("e3", table_e3), ("h1", table_h1),
+                     ("e4", table_e4), ("e5c", table_e5c), ("e6", table_e6)):
         t = fn()
         if t is None:
             print(f"[skip] {name}: chưa có stats")
