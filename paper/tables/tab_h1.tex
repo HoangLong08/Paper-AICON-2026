@@ -1,6 +1,8 @@
 \begin{table}[t]\centering
+\footnotesize\setlength{\tabcolsep}{3.5pt}
 \caption{H1 at the decisive rate (2.4 kbps), $n=16$ seeds, paired Wilcoxon signed-rank with Holm correction over the 7 preregistered comparisons. $\Delta$ = window-aware minus the row, in accuracy points; CI is a 95\% bootstrap interval on the paired mean difference. The smallest attainable $p_{\mathrm{Holm}}$ at this $n$ and family size is 0.0002. acc@7d is the primary endpoint, AUC the co-primary, last-24h an exploratory stability measure.}
 \label{tab:h1}
+\adjustbox{max width=\columnwidth}{%
 \begin{tabular}{lrrrrr}\toprule
 Compared with & $\Delta$ acc@7d & 95\% CI & $p_{\mathrm{Holm}}$ & $r_{\mathrm{rb}}$ & $\Delta$ AUC \\ \midrule
 Oracle (true window) & +0.00 & [+0.00, +0.00] & -- & +0.00 & +0.00 \\
@@ -11,4 +13,4 @@ Fixed top-5\% q4 & +60.69 & [+57.41, +63.69] & 0.0002 & +1.00 & +30.56 \\
 Fixed top-2\% q4 & +68.36 & [+65.61, +70.95] & 0.0002 & +1.00 & +37.57 \\
 No compression & +70.50 & [+66.80, +73.94] & 0.0002 & +1.00 & +48.42 \\
 Fixed top-20\% q8 & +73.71 & [+70.99, +76.42] & 0.0002 & +1.00 & +45.09 \\
-\bottomrule\end{tabular}\end{table}
+\bottomrule\end{tabular}}\end{table}

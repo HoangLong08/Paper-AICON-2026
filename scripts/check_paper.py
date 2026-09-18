@@ -2,8 +2,14 @@
 
     python scripts/check_paper.py [paper/main.tex ...]
 
-Mặc định quét paper/**/*.tex và de-xuat/de-xuat.tex. Comment LaTeX (%...) bị bỏ
-trước khi quét. Thoát mã 1 nếu có vi phạm.
+Mặc định quét paper/**/*.tex (bản nộp). `de-xuat/de-xuat.tex` KHÔNG nằm trong
+tập mặc định: đó là tài liệu lưu trữ, cố ý giữ nguyên `\\key{PLACEHOLDER}` và
+`\\key{CẦN VERIFY}` của bản đề xuất gốc để đối chiếu; quét nó thì cổng không bao
+giờ PASS được. Vẫn kiểm được khi truyền tường minh:
+
+    python scripts/check_paper.py de-xuat/de-xuat.tex
+
+Comment LaTeX (%...) bị bỏ trước khi quét. Thoát mã 1 nếu có vi phạm.
 
 Chuỗi cấm (paper #3/#4 + preregistration §1 H2): mọi phát biểu ưu thế lượng tử,
 "first", "outperforms SOTA", em-dash. `--` (en-dash) được phép.
@@ -35,7 +41,10 @@ def strip_comments(text: str) -> str:
 
 
 def main() -> int:
-    files = [Path(a).resolve() for a in sys.argv[1:]] or [*(ROOT / "paper").rglob("*.tex"), ROOT / "de-xuat" / "de-xuat.tex"]
+    # Console Windows mặc định cp1252 -> print dòng tiếng Việt sẽ ném UnicodeEncodeError
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    files = [Path(a).resolve() for a in sys.argv[1:]] or sorted((ROOT / "paper").rglob("*.tex"))
     n_bad = 0
     for f in files:
         if not f.exists():

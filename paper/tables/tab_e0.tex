@@ -1,8 +1,10 @@
 \begin{table}[t]\centering
+\footnotesize\setlength{\tabcolsep}{3.5pt}
 \caption{E0: visibility statistics over 7 simulated days, 4 ground stations, 10$^\circ$ elevation mask (Skyfield/SGP4). Planet: 20 Flock satellites from a CelesTrak snapshot; Walker: synthetic 4$\times$5 at 550 km.}
 \label{tab:e0}
+\adjustbox{max width=\columnwidth}{%
 \begin{tabular}{lrrrrr}\toprule
 Constellation & Passes & Passes/sat/day & Median (s) & p10--p90 (s) & Contact (\%) \\ \midrule
 planet & 3,105 & 22.2 & 360 & 186--396 & 8.3 \\
 walker & 3,527 & 25.2 & 439 & 217--479 & 11.4 \\
-\bottomrule\end{tabular}\end{table}
+\bottomrule\end{tabular}}\end{table}

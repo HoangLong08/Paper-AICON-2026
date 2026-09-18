@@ -10,13 +10,17 @@ Bốn họ, cùng giao diện `build_head(family, in_dim, n_classes, width, **kw
   qikan   : KAN với hàm cạnh quantum-inspired DẠNG ĐÓNG:
                 φ(x) = Σ_{k=1..K} [ a_k cos(ω_k x) + b_k sin(ω_k x) ]
             với ω_k HỌC ĐƯỢC. Đây là kỳ vọng ⟨Z⟩ của mạch một qubit data
-            re-uploading RY(ω_k x)·RZ(θ) (Schuld, Sweke, Meyer 2021, arXiv
-            2008.08605 [CẦN VERIFY]) — tức "a unitary-structured edge
+            re-uploading RY(ω_k x)·RZ(θ): Schuld, Sweke, Meyer, Phys. Rev. A
+            103, 032430 (2021), arXiv 2008.08605 (VERIFIED 18/09/2026) cho
+            "one can naturally write a quantum model as a partial Fourier
+            series in the data" — tức "a unitary-structured edge
             parameterisation, mathematically a learnable-frequency Fourier
             feature map, simulated in closed form on classical hardware".
             ω chia sẻ theo đầu vào (xem QIKANLinear). K=3 => 2K = 6 tham số /
-            cạnh + K tần số / đầu vào. Gần với FourierKAN (tần số nguyên cố
-            định) [CẦN VERIFY]; khác ở ω học được và ở mô phỏng dạng đóng.
+            cạnh + K tần số / đầu vào. KAN cơ sở Fourier ĐÃ CÓ TRƯỚC (repo
+            GistNoesis/FourierKAN, không paper; dùng trong FourierKAN-GCF,
+            arXiv 2406.01034, CIKM 2025 short, VERIFIED); khác ở ω học được
+            và ở mô phỏng dạng đóng.
 
 Mọi họ nhận đầu vào qua `F.layer_norm` KHÔNG tham số (chuẩn hoá theo mẫu) để
 không cần thống kê toàn cục — tránh rò thống kê giữa client (ngữ nghĩa FL).

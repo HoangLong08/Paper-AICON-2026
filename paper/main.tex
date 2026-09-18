@@ -1,40 +1,184 @@
-% Paper #5 — Window-Aware Quantum-Inspired Federated Learning over LEO
-% KHUNG BÀI: mọi bảng/hình \input từ paper/tables|figures, sinh bởi
-% scripts/build_tables.py và scripts/build_figures.py từ results/.
+% Paper #5 -- Window-Aware Compression for FL over LEO
+% MỌI bảng/hình \input từ paper/tables|figures, sinh bởi scripts/build_tables.py
+% và scripts/build_figures.py từ results/. MỌI số trong văn xuôi đi qua một macro
+% trong tables/macros.tex (cũng sinh tự động).
 % CẤM gõ số bằng tay (docs/preregistration.md, IRON RULE 1 & 3).
 % Build: latexmk -pdf main.tex   Cổng trước khi nộp: python scripts/check_paper.py
 \documentclass[conference]{IEEEtran}
 \usepackage[utf8]{inputenc}
-\usepackage{graphicx,booktabs,amsmath,amssymb,url}
+\usepackage{graphicx,booktabs,amsmath,amssymb,url,adjustbox}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figures/}}
+\input{tables/macros}
 
-\title{Window-Aware Quantum-Inspired Federated Learning\\for Earth Observation over LEO Constellations}
+\title{Window-Aware Compression for Federated Learning over LEO Constellations:\\An Open Harness and a Preregistered Benchmark}
 \author{\IEEEauthorblockN{Nguyen Vo Hoang Long}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-% VIẾT SAU KHI CÓ SỐ (E3 quyết định + E5 sàn nhiễu). Không viết claim trước.
-[TODO abstract]
+Federated learning over low Earth orbit (LEO) constellations is limited less by
+on-board compute than by the number of bytes that fit through one ground-station
+visibility window. We release an open harness that turns public two-line element
+sets into a deterministic pass schedule via SGP4 and drives a federated training
+loop over it, and we use the harness to run a preregistered benchmark of
+compression scheduling on EuroSAT with frozen ResNet18 features. The benchmark
+compares \nSchedulers{} schedulers across four link rates, with
+\nSeedsDecisive{} seeds at the decisive rate, paired Wilcoxon tests with Holm
+correction, and a seed noise floor measured before any comparison. Three results
+follow, and two of them are negative. First, a window-aware scheduler that sizes
+each update to the predicted window beats the best fixed compression level on
+the primary endpoint by \dAccFixedQEight{} accuracy points
+($p_{\mathrm{Holm}}=\pHolmFixedQEight$) but loses on the co-primary
+time-averaged criterion by \dAucFixedQEight{} points
+($p_{\mathrm{Holm}}=\pHolmAucFixedQEight$), and the primary gap is smaller than
+twice the seed noise floor of \seedFloorTwoSigma{} points, so the preregistered
+success criterion is not met. The mechanism itself is real: against a
+schedule-permutation control the same scheduler wins on all three criteria
+(\dAccPermuted{}, \dAucPermuted{}, \dLastDayPermuted{} points). Second, a
+quantum-inspired closed-form edge parameterisation reaches
+\accQikanCentral{}\,\% against \accMlpCentral{}\,\% for a multilayer perceptron
+at a matched parameter budget, a negative result we report as such. Third, and
+most usefully for practice, a linear head of \paramsLinear{} parameters
+(\payloadLinearKB{}\,KB) already fits the median uplink window of
+\capUpMedianKiB{}\,KiB, needs no compression at all, and reaches
+\accLinearWa{}\,\%, above every scheduler and every larger head we tested.
+Shrinking the model to the window beats scheduling compression into it.
 \end{abstract}
 
+\begin{IEEEkeywords}
+federated learning, LEO satellite constellations, model compression, non-terrestrial
+networks, reproducibility, negative results
+\end{IEEEkeywords}
+
 \section{Introduction}
-% Luận điểm: ràng buộc chặn của FL trên LEO là byte trên mỗi cửa sổ, không phải compute.
-% Căn cứ: FedSN (tiếp xúc ~5 phút), sat-QFL (vi phạm giả định FL).
-[TODO]
+
+A satellite in low Earth orbit sees a given ground station for a few minutes at a
+time. FedSN reports contact times on the order of five minutes~\cite{fedsn}, and
+sat-QFL states plainly that such constellations violate the core assumptions of
+standard federated learning: connectivity is intermittent, participation is time
+varying, and latency budgets are strict~\cite{satqfl}. In our own geometry, a
+snapshot of 20 Planet Flock satellites over four ground stations yields
+\nPassPlanet{} passes in seven simulated days, a median pass of
+\passMedianPlanet{}\,s, and a duty cycle of \contactFracPlanet{}\,\%.
+
+The consequence is a design constraint that is easy to state and easy to
+underestimate. If a model update does not fit through the window, the round is
+lost. The binding resource is therefore \emph{bytes per window}, and the
+parameter density of the client model is a first-order design variable rather
+than an optimisation detail. This paper asks what to do about it, and reports
+what happened when we tested the obvious answer.
+
+The obvious answer is to schedule compression against the window: predict the
+next pass duration from the orbit, convert it into a byte budget, and pick the
+highest-fidelity compression level that fits. Orbits are deterministic, so the
+prediction is cheap and accurate. We built that scheduler, preregistered a
+hypothesis about it, and ran the benchmark. It did not pass its own success
+criterion. What did work was cruder: pick a model small enough that its update
+fits the window uncompressed.
+
+We therefore present this work as a harness, a benchmark, and three honest
+verdicts, in that order of contribution.
+
+\begin{itemize}
+\item \textbf{C3, an open harness.} Public two-line element sets from CelesTrak
+are propagated with SGP4 through Skyfield~\cite{skyfield} into a visibility
+schedule, which then drives a federated training loop with a byte-exact codec.
+Everything is open and runs on free-tier CPU hardware after a single
+feature-extraction pass on a GPU. The closest prior system-level study of
+federated learning in space uses commercial orbital software and does not
+release code~\cite{flspace}.
+\item \textbf{C1, a window-aware compression scheduler, evaluated with
+controls.} We report a mixed verdict against a preregistered threshold, with a
+schedule-permutation control that separates ``the window prediction is doing
+work'' from ``any compression at all is doing work''.
+\item \textbf{C2, a negative result on quantum-inspired parameterisation.} A
+closed-form unitary-structured edge function, mathematically a
+learnable-frequency Fourier feature map, underperforms a plain multilayer
+perceptron at matched parameter budgets. We make no claim of any quantum
+benefit, and the closed-form simulation is the point: no quantum hardware is
+involved anywhere.
+\end{itemize}
+
+Hypotheses, decisive configuration, success thresholds and fallback branches
+were written down before any accuracy number existed, and the preregistration is
+released with the code. Three amendments were added during the work, each dated
+and justified; one of them, described in Section~\ref{sec:setup}, corrects an
+arithmetic error that made the original significance threshold unattainable at
+any data. We consider that record part of the contribution, because the paper
+reports a hypothesis that failed and the reader needs to be able to check that
+the failure was not reinterpreted after the fact.
 
 \section{Related Work}
-% Ba nhánh: FL trên LEO (FedGSM, FedSN, DFedSat, SFL-LEO, FedOrbit, FL-in-Space) ·
-% QFL vệ tinh (sat-QFL, orb-QFL, slimmable QFL, survey SAGIN) · KAN và tham số hoá QI
-% (KAN, HQKAN, CG-FKAN, PIKAN). Phải tự phân biệt tường minh khỏi HQKAN và sat-QFL.
-[TODO]
+
+\subsection{Federated learning over LEO constellations}
+FedGSM exploits the deterministic, time-varying orbital topology to offset
+gradient staleness~\cite{fedgsm}; FedSN targets heterogeneous satellite
+hardware and limited uplink~\cite{fedsn}; DFedSat removes the ground server
+entirely~\cite{dfedsat}; SFL-LEO splits the model between satellite and
+ground~\cite{sflleo}; FedOrbit personalises under non-IID
+partitions~\cite{fedorbit}. These are the baselines of the area rather than our
+comparison targets: our variable is the number of bytes pushed per window, and
+the orbital determinism that FedGSM uses for aggregation weights is used here
+for payload sizing instead.
+
+\subsection{Quantum federated learning on satellites}
+sat-QFL schedules sequential, simultaneous or asynchronous edge training aligned
+with visibility windows, integrates quantum key distribution and runs its
+workload on Qiskit~\cite{satqfl}; orb-QFL relies on entanglement and local
+quantum processing for inter-satellite collaboration~\cite{orbqfl}; a slimmable
+quantum neural network has been proposed for satellite-ground
+systems~\cite{sqfl}; a survey places the area in the wider space-air-ground
+context~\cite{qflsagin}. All of these assume quantum resources in orbit. Our
+parameterisation is simulated in closed form on classical hardware, which is a
+difference in kind, not a claim of superiority.
+
+\subsection{Kolmogorov-Arnold networks and quantum-inspired parameterisation}
+KAN replaces fixed activations with learnable edge functions~\cite{kan}; we
+follow the layer formulation of the efficient-kan
+implementation~\cite{efficientkan}. HQKAN combines a quantum-inspired KAN with
+FedAvg on biosignals and reports parameter and transmission
+savings~\cite{hqkan}; CG-FKAN compresses KAN grids under a transmission
+budget~\cite{cgfkan}; PIKAN builds a physics-inspired KAN for UAV channel
+modelling~\cite{pikan}. HQKAN is the closest architecture to ours and we do not
+claim the architecture as a contribution: KAN layers with a Fourier basis
+already exist and have been used elsewhere~\cite{fourierkangcf}. Our edge
+function differs in that the frequencies are learned rather than fixed, and the
+reading of it as a one-qubit data re-uploading circuit follows the analysis of
+Schuld et al., who show that such a model is naturally written as a partial
+Fourier series whose accessible frequencies are set by the encoding
+gates~\cite{schuld}. In any case Section~\ref{sec:c2} reports that this choice
+loses to a multilayer perceptron, so the architectural question is settled
+negatively rather than claimed.
+
+\subsection{LEO simulation harnesses}
+This branch matters most, because the harness is our leading contribution.
+Hypatia builds and visualises LEO network behaviour from public constellation
+designs and releases its code~\cite{hypatia}; StarPerf characterises
+mega-constellation performance and supports constellation scaling~\cite{starperf};
+ns-3-leo adds LEO mobility and link models to ns-3 and evaluates ad hoc routing
+protocols in them~\cite{nsthreeleo}. All three model the \emph{network}: their
+workload is packets and routing, not a training loop. Conversely, ``Bringing
+Federated Learning to Space'' does drive federated algorithms over an orbital
+schedule, but obtains that schedule from commercial orbital software and does
+not release code~\cite{flspace}. The gap we fill is the join: an open,
+free-tier-reproducible path from a public TLE snapshot to a federated learning
+curve, with the per-pass byte accounting exposed rather than abstracted away.
 
 \section{System Model}
-% Hình học tất định (SGP4/Skyfield, ngưỡng 10 độ, 4 trạm), cửa sổ visibility,
-% dung lượng cửa sổ = rate x (duration - overhead); uplink/downlink hai kênh.
-% Ghi rõ: KHÔNG mô hình fading, nhiễu, beam scheduling.
+
+\subsection{Geometry and visibility}
+Satellite positions are propagated with SGP4 from a CelesTrak TLE snapshot using
+Skyfield~\cite{skyfield}, and rise and set events are found against an elevation
+mask of $10^\circ$ at four ground stations at Svalbard, Fairbanks, Punta Arenas
+and Singapore. A \emph{pass} is one contiguous visibility interval between one
+satellite and one station. We use 20 Planet Flock satellites selected
+deterministically by lowest NORAD identifier, and a synthetic Walker-Star
+constellation of four planes by five satellites at 550\,km as a geometric
+reference point. Table~\ref{tab:e0} and Fig.~\ref{fig:e0} give the resulting
+statistics over seven simulated days.
+
 \input{tables/tab_e0}
 \begin{figure}[t]\centering
   \includegraphics[width=\columnwidth]{fig_e0_pass.pdf}
@@ -42,50 +186,392 @@
   \label{fig:e0}
 \end{figure}
 
+\subsection{Link and window capacity}
+Uplink and downlink are two separate channels. A pass of duration $d$ carries
+\begin{equation}
+  C(d) = r \cdot \max(d - o,\ 0) / 8 \quad \text{bytes},
+  \label{eq:cap}
+\end{equation}
+with $o = 10$\,s of acquisition and handshake overhead and $r$ the effective
+rate available to federated traffic. We sweep $r_{\downarrow} \in \{1.2, 2.4,
+9.6, 38.4\}$\,kbps and fix $r_{\uparrow} = r_{\downarrow}/4$. At the decisive
+rate of 2.4\,kbps this gives a median downlink window of
+\capDownMedianKiB{}\,KiB and a median uplink window of \capUpMedianKiB{}\,KiB.
+
+Two points about (\ref{eq:cap}) deserve to be stated rather than buried. The
+rate is a \emph{sweep axis}, not a physical-layer derivation: Earth-observation
+downlinks are fast but dominated by imagery, so the slice left to federated
+traffic has no industry-standard value, while small-satellite uplinks are
+commonly in the kbps range. The 1:4 uplink-to-downlink ratio is an assumption.
+We cite the 3GPP non-terrestrial network study items~\cite{tr38811,tr38821} as
+standardisation context only; no parameter in this paper is taken from them.
+
+We do \emph{not} model fading, interference, beam scheduling, antenna
+contention between satellites at the same station, on-board energy, or
+retransmission. The abstraction level is deterministic geometry plus a fixed
+byte budget, which is the level at which~\cite{flspace} also operates.
+
 \section{Method}
+
 \subsection{Closed-form quantum-inspired edge parameterisation}
-% phi(x) = sum_k [a_k cos(omega_k x) + b_k sin(omega_k x)], omega học được, chia sẻ
-% theo đầu vào. Nói thẳng: tương đương một Fourier feature map tần số học được,
-% mô phỏng dạng đóng trên phần cứng cổ điển. KHÔNG phát biểu ưu thế lượng tử.
-[TODO]
+We replace the B-spline edge function of KAN with
+\begin{equation}
+  \varphi(x) = \sum_{k=1}^{K}\left[a_k \cos(\omega_k x) + b_k \sin(\omega_k x)\right],
+  \label{eq:qi}
+\end{equation}
+where the frequencies $\omega_k$ are learnable and shared across all outputs
+reading the same input, while the coefficients $(a_k, b_k)$ are per edge. With
+$K=3$ this costs $2K$ parameters per edge plus $K$ frequencies per input, and
+the whole layer evaluates as a single matrix product.
+
+Equation (\ref{eq:qi}) is exactly the expectation value of a one-qubit data
+re-uploading circuit in which the input is encoded by $K$ rotations
+$R_Y(\omega_k x)$ and read out with trainable coefficients. Following
+Schuld et al.~\cite{schuld}, such a circuit is a partial Fourier series in the
+data whose accessible frequencies are fixed by the encoding gates. We therefore
+describe (\ref{eq:qi}) as a unitary-structured edge parameterisation that is
+mathematically a learnable-frequency Fourier feature map, simulated in closed
+form on classical hardware. There is no simulator, no Qiskit, no PennyLane, and
+no claim of any quantum benefit anywhere in this paper. The reason to try it at
+all was parameter density under a byte budget, and Section~\ref{sec:c2} reports
+that the attempt failed.
 
 \subsection{Window-aware compression scheduling (C1)}
-% Dự báo độ dài cửa sổ kế tiếp từ SGP4 -> dung lượng -> chọn mức fidelity cao nhất vừa khít.
-% Mức nén không bị thống trị: none > q8 > topk20_q8 > topk10_q4 > topk5_q4 > topk2_q4.
-[TODO]
+\label{sec:c1}
+The compression ladder is a list of levels ordered by decreasing fidelity, each
+with an exact byte cost: dense fp32, dense 8-bit quantisation, then top-$k$
+sparsification at 20\,\% with 8 bits and at 10\,\%, 5\,\% and 2\,\% with 4 bits.
+Payload size counts values, top-$k$ indices and a 12-byte header; quantisation
+and sparsification are performed on the tensor, so the resulting error enters
+the simulation rather than being modelled. Senders keep an error-feedback
+residual, which is standard practice for top-$k$.
+
+Levels that are dominated on both axes are excluded from the ladder before any
+experiment: top-50\,\% with 8 bits costs more bytes than dense 8-bit
+quantisation at strictly lower fidelity, so it can never be the right answer.
+
+Given a pass, the window-aware scheduler predicts its duration from SGP4,
+converts it to a byte budget with (\ref{eq:cap}) under an optional safety margin
+$m$, and selects the highest-fidelity level whose payload fits. Whether the pass
+actually succeeds is always decided by the \emph{true} capacity, so a scheduler
+that guesses too optimistically loses the pass. Three controls share this
+machinery and differ only in the duration they are given:
+\begin{itemize}
+\item \textbf{oracle}: the true duration, with $m=0$. This is an upper bound.
+\item \textbf{permuted}: the duration of a different pass in the same schedule,
+drawn per seed. This is the live-or-die control on the mechanism. If shuffling
+the schedule does not hurt, then predicting the window was never the reason for
+any gain.
+\item \textbf{fixed} and \textbf{none}: one level always, regardless of window.
+\end{itemize}
 
 \subsection{Staleness-aware aggregation}
-% FedAvg / FedProx / FedBuff (trọng số 1/sqrt(1+tau)).
-[TODO]
+Clients train locally and send the compressed delta together with the global
+version they started from. FedAvg and FedProx aggregate deltas whose base
+version matches the current one and advance once a fraction $\alpha_{\min}=0.8$
+of clients has reported, dropping stragglers rather than blocking on a client
+whose link is unavailable. FedBuff~\cite{fedbuff} buffers $K=4$ updates and
+applies $g \leftarrow g + \eta_g K^{-1}\sum_k s(\tau_k)\,\delta_k$ with
+$s(\tau) = 1/\sqrt{1+\tau}$ and staleness $\tau_k$ measured in global versions.
+The server compresses the downstream global delta through the same codec, since
+it knows which version each satellite holds. FedBuff is the default for all
+reported runs.
 
 \section{Experimental Setup}
-% EuroSAT RGB 27.000 ảnh; đặc trưng ResNet18 ImageNet ĐÔNG LẠNH (không fine-tune);
-% Dirichlet alpha và phân hoạch địa lý từ GeoTIFF; 5 seed, 8 seed cho cặp quyết định;
-% Wilcoxon + Holm; preregistration công bố kèm.
+\label{sec:setup}
+
+\textbf{Task and features.} EuroSAT RGB, 27{,}000 Sentinel-2 tiles in ten land
+cover classes, released under the MIT license~\cite{eurosat}. Clients train a
+head on 512-dimensional features from an ImageNet ResNet18 that is
+\emph{frozen}: it is never fine-tuned on EuroSAT, so no centralised signal leaks
+into the federated branch, and the transmitted weights are the head weights.
+The feature cache is produced once on a GPU and reused by every run, which is
+what keeps the whole grid inside a free-tier budget. Its SHA-256 is recorded in
+the released log.
+
+\textbf{Partitions.} Dirichlet label skew with $\alpha \in \{0.1, 0.5, 1.0\}$
+and an IID control, plus a geographic partition obtained by $k$-means on the
+true latitude and longitude read from the GeoTIFF tags of the tiles, which
+reaches a label divergence of \jsdGeo{}, comparable to $\alpha = 0.5$.
+
+\textbf{Decisive configuration.} Fixed before any run: FedBuff with $K=4$,
+QI-KAN at the 19.5k parameter budget, Dirichlet $\alpha = 0.5$, 20 clients,
+2 local epochs per pass, downlink 2.4\,kbps, 7 simulated days.
+
+\textbf{Statistics.} The unit of analysis is the seed, paired across arms.
+Two-sided Wilcoxon signed-rank tests with Holm correction within each family,
+rank-biserial effect size, and bootstrap confidence intervals. The primary
+endpoint is test accuracy after 7 simulated days; the normalised area under the
+accuracy-versus-time curve is co-primary; the mean accuracy over the last 24
+simulated hours is an exploratory stability measure. Every run pins
+PyTorch to one thread per process, because changing thread count changes
+floating-point reduction order and therefore the trajectory.
+
+\textbf{Noise floor.} Before comparing anything, we measured the spread of the
+decisive configuration across \nSeedsFloor{} seeds: standard deviation
+\seedFloorStd{} accuracy points, range \seedFloorMin{} to \seedFloorMax{}. Twice
+that standard deviation, \seedFloorTwoSigma{} points, is the bar that any
+difference must clear before we are willing to call it real, and the table
+generator enforces it mechanically.
+
+\textbf{Preregistration and amendments.} Three amendments were recorded, each
+before the runs it governs. Amendment~1 replaced the original rate grid after
+the orbital geometry showed that an uncompressed payload would always fit,
+which would have made the hypothesis untestable at every cell; this changed link
+parameters only, not hypotheses, metrics or thresholds. Amendment~2 added an
+exploratory extended ladder with dense 4-bit and 2-bit levels, reported
+separately in Section~\ref{sec:e6} and not used to support any confirmatory
+claim. Amendment~3 corrected an arithmetic error: with $n=8$ seeds the smallest
+attainable two-sided Wilcoxon $p$-value is $2/2^8$, so across the
+\nComparisons{} preregistered comparisons the Holm floor was $0.0547$ and the
+declared threshold of $0.05$ was unattainable for \emph{any} possible data. The
+fix was to raise the decisive comparison to \nSeedsDecisive{} seeds, which
+lowers the floor to \holmFloorDecisive{}. That floor depends only on sample size
+and family size, not on any observed value, which is why correcting it is not
+$p$-hacking; and, as Section~\ref{sec:h1} shows, the additional seeds did not
+rescue the hypothesis.
+
+Table~\ref{tab:e1} reports centralised accuracy of the head families at matched
+parameter budgets, which fixes the ceiling that the federated runs work against.
+
 \input{tables/tab_e1}
 
 \section{Results}
+
+\subsection{H1: the window-aware scheduler does not clear its threshold}
+\label{sec:h1}
+
+Table~\ref{tab:e3} sweeps schedulers against rates and Fig.~\ref{fig:e3time}
+shows the corresponding accuracy trajectories. The sweep behaves as the model
+predicts at its endpoints: at 38.4\,kbps every scheduler that transmits anything
+converges to the same place, because nothing is constrained, while at 2.4\,kbps
+the uncompressed payload of \payloadQikanKB{}\,KB cannot pass a median uplink
+window of \capUpMedianKiB{}\,KiB and the no-compression arm collapses to
+\accNoneDropSevend{}\,\%. A Friedman test across the \nSchedulers{} arms at the
+decisive rate gives $\chi^2 = \friedmanChisq$ with Kendall's
+$W = \friedmanW$, so the arms are clearly not interchangeable.
+
 \input{tables/tab_e3}
 \begin{figure*}[t]\centering
   \includegraphics[width=\textwidth]{fig_e3_time.pdf}
-  \caption{[TODO caption sau khi có số]}
+  \caption{Accuracy against simulated time at four downlink rates, mean over seeds with a 6-hour rolling mean drawn over the raw seed mean. The best fixed level is named in each panel. At 2.4 kbps the fixed level climbs faster and holds a higher time-average, while the window-aware arm starts slowly and ends marginally higher; at 38.4 kbps the constraint disappears and the arms coincide. Top-$k$ levels peak and then diverge.}
   \label{fig:e3time}
 \end{figure*}
+
+\input{tables/tab_h1}
+
+Table~\ref{tab:h1} gives the preregistered family at the decisive rate with
+\nSeedsDecisive{} seeds. Against the best fixed level, dense 8-bit
+quantisation, the window-aware scheduler wins the primary endpoint by
+\dAccFixedQEight{} points ($p_{\mathrm{Holm}} = \pHolmFixedQEight$, rank-biserial
+$\rrbFixedQEight$). Two facts overturn that win. The co-primary criterion moves
+the other way and does so decisively: the normalised area under the curve is
+\dAucFixedQEight{} points \emph{worse}
+($p_{\mathrm{Holm}} = \pHolmAucFixedQEight$), as is the exploratory last-24-hour
+stability measure at \dLastDayFixedQEight{} points
+($p_{\mathrm{Holm}} = \pHolmLastDayFixedQEight$). And the primary gap of
+\dAccFixedQEight{} points is smaller than the \seedFloorTwoSigma{}-point noise
+floor we fixed in advance. By the preregistered rule, H1a is
+\textbf{not confirmed}, and we do not claim that window-aware scheduling beats
+well-chosen fixed compression.
+
+Fig.~\ref{fig:e3time} shows why. Dense 8-bit quantisation reaches roughly
+88\,\% by day two and then sags, while the window-aware arm climbs slowly and
+ends flat and slightly higher. A single-timepoint endpoint rewards the slow,
+flat shape; a time-averaged criterion rewards the fast, sagging one. Both
+criteria were declared in advance, which is precisely why the disagreement is
+reportable rather than resolvable by choice.
+
+The oracle arm, which uses the true window instead of the predicted one, differs
+from the window-aware arm by \oracleGap{} points. This is not a measurement of
+SGP4 accuracy. In a simulation whose ground truth about window length \emph{is}
+SGP4, the oracle and the predictor are the same object, so the gap is
+structurally zero and the arm serves only as an internal consistency check.
+
+\subsection{H1b: the mechanism works, it is just not enough}
+
+Because the oracle is degenerate, the live-or-die test of the mechanism is the
+permutation control, and there the scheduler passes on every criterion:
+\dAccPermuted{} points on the primary endpoint
+($p_{\mathrm{Holm}} = \pHolmAccPermuted$), \dAucPermuted{} on the co-primary and
+\dLastDayPermuted{} on the stability measure, with the sign holding in every
+seed. Feeding the scheduler a window length from the wrong pass costs it
+\dAccPermuted{} points, so it is genuinely using the prediction and not merely
+benefiting from compressing at all. The honest summary of C1 is therefore
+narrow and, we think, still worth reporting: predicting the window is doing real
+work, and that work is not enough to beat one fixed quantisation level chosen
+well.
+
+Fig.~\ref{fig:e3bytes} makes the same point on the byte axis, which is the axis
+the design argument is about.
+
 \begin{figure}[t]\centering
   \includegraphics[width=\columnwidth]{fig_e3_bytes.pdf}
-  \caption{[TODO caption sau khi có số]}
+  \caption{Accuracy against cumulative transmitted bytes at the decisive rate of 2.4 kbps, mean over seeds with the seed min-max band shaded. Spending fewer bytes per pass buys more passes, so the arms separate by byte efficiency rather than by wall-clock alone.}
   \label{fig:e3bytes}
 \end{figure}
+
+We also injected Gaussian error into the rise and set times of the true
+schedule while leaving the predicted schedule intact. The scheduler is
+insensitive up to about 30\,s of error (\accWaNoiseZero{}\,\% at $\sigma=0$,
+\accWaNoiseFifteen{}\,\% at 15\,s, \accWaNoiseThirty{}\,\% at 30\,s) and
+degrades at 60\,s (\accWaNoiseSixty{}\,\%). A 10\,\% safety margin on the
+predicted duration recovers most of it, giving \accWaMarginNoiseThirty{}\,\% at
+30\,s and \accWaMarginNoiseSixty{}\,\% at 60\,s. This is a sensitivity analysis
+of the mechanism, not a claim about real TLE accuracy.
+
+\subsection{The strongest result: fit the model to the window}
+\label{sec:e5c}
+
+Table~\ref{tab:e5c} and Fig.~\ref{fig:e5c} report the matched-parameter control,
+which we had preregistered to rule out the objection that a quantum-inspired
+head merely adds parameters. It answered a more useful question instead.
+
 \input{tables/tab_e5c}
+\begin{figure}[t]\centering
+  \includegraphics[width=\columnwidth]{fig_e5c.pdf}
+  \caption{Payload of one model update against accuracy after 7 simulated days at 2.4 kbps. The shaded region is the payload that fits the median uplink window. Exactly one head family lies inside it, and it is also the most accurate; for that family the scheduler has almost nothing left to do.}
+  \label{fig:e5c}
+\end{figure}
+
+A linear head has \paramsLinear{} parameters, so one fp32 update is
+\payloadLinearKB{}\,KB and fits the \capUpMedianKiB{}\,KiB median uplink window
+with room to spare. It reaches \accLinearNone{}\,\% with no compression at all
+and \accLinearWa{}\,\% with the window-aware scheduler: the scheduler has
+essentially nothing to do, and the result is higher than every QI-KAN
+configuration and every scheduler in Table~\ref{tab:e3}. One budget step up, at
+roughly four times the payload, the picture inverts. A 19.5k-parameter
+multilayer perceptron falls from \accMlpFl{}\,\% under window-aware scheduling
+to \accMlpFlNone{}\,\% without it, and every 80k-parameter head collapses
+regardless of scheduling, with the best of them at
+\accMlpEightyWa{}\,\% on a \payloadMlpEightyKB{}\,KB payload.
+
+Read together, these rows say two things. The bytes-per-window constraint is
+real and it is the dominant term: crossing the window capacity line costs far
+more accuracy than any scheduling decision recovers. And compression scheduling
+is a way of coping with a model that is too big, not a substitute for choosing
+one that is not. On this task, in this link regime, the better engineering move
+is to shrink the head until it fits.
+
+\subsection{C2: the quantum-inspired parameterisation is a negative result}
+\label{sec:c2}
+
+Table~\ref{tab:e1} gives the centralised comparison at matched budgets. At the
+19.5k budget the quantum-inspired head reaches \accQikanCentral{}\,\% against
+\accMlpCentral{}\,\% for the multilayer perceptron, a gap of
+\dQikanMlpCentral{} points, far outside the preregistered non-inferiority margin
+of \nonInferiorityMargin{} points; the gap persists at the larger budgets. The
+same ordering holds inside the federated simulation, where the quantum-inspired
+head reaches \accQikanFl{}\,\% against \accMlpFl{}\,\% for the multilayer
+perceptron at a comparable payload.
+
+We report this as the preregistered fallback requires: as a negative finding,
+without rescue. One descriptive observation is worth recording without being
+promoted to a claim: at the smallest budget the Fourier edge function is ahead
+of the B-spline KAN (\accKanCentral{}\,\%), and behind it at larger budgets. The
+practical reading is that parameter density on this task does not come from the
+edge parameterisation, and that the C1 mechanism is independent of which head is
+chosen, which Section~\ref{sec:e5c} confirms directly.
+
+\subsection{Label skew}
+
+Table~\ref{tab:e4} sweeps the partition, including the geographic partition
+built from real tile coordinates. The sign of the window-aware advantage holds
+at all five levels, including the geographic one at \accWaGeo{}\,\%.
+
+\input{tables/tab_e4}
+
+This table carries a limitation that we state rather than hide. Its fixed
+baseline was preregistered as top-20\,\% with 8-bit quantisation, and
+Table~\ref{tab:e3} later showed that level to be the \emph{weakest} in the
+ladder. The comparison therefore establishes only that window-aware scheduling
+beats a weak fixed baseline under label skew. It says nothing about the
+comparison that actually matters, which is against dense 8-bit quantisation, and
+we did not re-run it against a better baseline because choosing the baseline
+after seeing the results is exactly the move the preregistration exists to
+prevent.
+
+\subsection{Exploratory: an extended ladder}
+\label{sec:e6}
+
+Codec-level measurements on real training deltas showed that the updates of
+these small heads are dense and uniform in magnitude, so top-$k$ sparsification
+discards most of the norm, while cheaper dense quantisation levels were missing
+from the preregistered ladder. Amendment~2 therefore added an exploratory
+extended ladder, reported in Table~\ref{tab:e6} and used for no confirmatory
+claim.
+
+\input{tables/tab_e6}
+
+At 2.4\,kbps, dense 4-bit quantisation is both the best and the steadiest level
+(\accFixedQFourExt{}\,\%), and giving the window-aware scheduler the extended
+ladder raises it to \accWaExt{}\,\% while cutting its seed-to-seed variance. At
+1.2\,kbps the ranking inverts and the preregistered ladder does better
+(\accWaExtLowRate{}\,\% for the extended ladder against
+\accFixedQFourLowRate{}\,\% for fixed 4-bit). Two patterns visible in
+Fig.~\ref{fig:e3time} are worth flagging for future work: every top-$k$ level
+peaks in the 76 to 82\,\% range and then diverges towards roughly 20\,\%, a
+late-stage failure that an endpoint-only evaluation would have hidden, and the
+window-aware arm has the smallest drop from its own peak of any arm.
 
 \section{Limitations}
-% Chỉ mô phỏng; EuroSAT không phải dữ liệu on-board thật; không mô hình tầng vật lý;
-% tỉ số uplink/downlink 1:4 là giả định; sự thật cửa sổ là chính SGP4 nên oracle trùng
-% window-aware khi không tiêm nhiễu (dùng permutation control làm cổng sống/chết).
-[TODO]
+
+This is a simulation study. The orbital geometry is real in the sense that it
+comes from a public TLE snapshot propagated with a standard model, but no part
+of this work has flown. EuroSAT is a standard benchmark in the remote-sensing
+federated learning literature and is not on-board data. There is no
+physical-layer model: no fading, no interference, no beam or antenna scheduling,
+no energy budget. The effective rate available to federated traffic is a sweep
+axis rather than a derived quantity, and the 1:4 uplink-to-downlink ratio is an
+assumption that directly determines the position of the window capacity line in
+Fig.~\ref{fig:e5c} and therefore the headline conclusion of
+Section~\ref{sec:e5c}.
+
+Because the simulator's ground truth about window length is SGP4 itself, the
+oracle arm cannot measure prediction error, and the permutation control carries
+the whole weight of establishing that the mechanism does anything. The
+sensitivity analysis injects error into the true schedule to compensate, but
+that is a robustness probe, not a validation against observed pass times.
+
+The conclusions are tied to this regime: small heads on frozen features, a
+kbps-scale uplink, seven simulated days, twenty clients. A larger model, a
+faster uplink or a longer horizon could move the window capacity line past the
+point where model size dominates, and the design advice in
+Section~\ref{sec:e5c} would then not apply.
 
 \section{Conclusion}
-[TODO]
+
+We set out to show that predicting visibility windows is the right way to
+schedule model compression for federated learning over LEO constellations. The
+preregistered benchmark says otherwise: the mechanism is real, beating a
+schedule-permutation control on every criterion, but it does not clear its own
+threshold against a well-chosen fixed compression level, winning the endpoint by
+less than the seed noise floor while losing the time-averaged criterion
+decisively. The quantum-inspired parameterisation lost to a multilayer
+perceptron at matched budgets. What the data does support is simpler and more
+actionable: in this link regime the binding constraint is bytes per window, and
+the most effective response is to choose a model whose update already fits,
+which here means a \paramsLinear{}-parameter linear head at
+\payloadLinearKB{}\,KB reaching \accLinearWa{}\,\%.
+
+What we offer, then, is an open harness that takes a public TLE snapshot to a
+federated learning curve on free-tier hardware, a preregistered benchmark of
+\nSchedulers{} compression schedulers with a measured noise floor and a
+mechanism control, and three verdicts of which two are negative. We think the
+benchmark and the harness outlast the verdicts, and that reporting the verdicts
+as they came out is what makes the benchmark worth reusing.
+
+\section*{Reproducibility}
+
+The harness, configurations, preregistration with all three amendments, and the
+experiment log are released together. Every reported number is generated from
+the result files by the table and figure scripts, and no number in this text is
+typed by hand: the prose reads from a machine-generated macro file, so the paper
+cannot silently disagree with the data behind it. Each experiment records its
+git commit, a content hash of the packaged script, library versions and the
+identifier of the notebook that produced it, and the frozen feature cache is
+pinned by SHA-256. A string gate blocks overclaiming language, including any
+statement of quantum benefit, before submission.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

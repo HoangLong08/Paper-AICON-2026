@@ -20,12 +20,23 @@ Phát hiện phụ có giá trị: top-k sparsification **phân kỳ muộn** (�
 
 `p5-features` (GPU T4, 14 phút) · `p5-e1-models` · `p5-e2-algos` · `p5-e3-s0..s3` · `p5-e3b-seeds` · `p5-e4-noniid` · `p5-e5-s0/s1` · `p5-e6-ladder`. Tổng GPU dùng: ~14 phút trên hạn mức 30 giờ/tuần. Mọi notebook sinh bởi `scripts/build_kaggle_script.py` (nhúng mã + sha12), đẩy bằng `scripts/push_kaggle.py`, tải về bằng `scripts/fetch_kaggle_results.py`.
 
+## Bản thảo paper — ĐÃ VIẾT XONG (18/09/2026)
+
+`paper/main.tex` đầy đủ, build ra **8 trang IEEE conference**, 0 overfull, 0 tham chiếu thiếu, `check_paper.py` **PASS**. Khung đã đảo theo phán quyết: **C3 (harness) → C1 (kết quả hỗn hợp có kiểm soát) → C2 (phát hiện âm)**, cộng mục riêng cho "model-fits-window" (E5c) là kết quả mạnh nhất.
+
+- Tiêu đề đổi thành *Window-Aware Compression for Federated Learning over LEO Constellations: An Open Harness and a Preregistered Benchmark*. **Bỏ "Quantum-Inspired" khỏi tiêu đề** cho khớp tiền lệ paper #3 và cho khớp việc C2 là phát hiện âm. Muốn giữ tiêu đề cũ thì sửa `\title` trong `paper/main.tex`.
+- Dùng đủ 7 bảng + 4 hình (thêm `fig_e5c` mới).
+- 25 tài liệu tham khảo trong `paper/refs.bib`, mỗi cái có dòng VERIFIED/PARTIAL trong `de-xuat/citations-verified.md`.
+- Số trong văn xuôi đi qua `paper/tables/macros.tex` (sinh tự động). **Không gõ số trực tiếp vào `main.tex`.**
+
+Build: `cd paper && latexmk -pdf main.tex`. Sinh lại dẫn xuất: `python scripts/build_tables.py && python scripts/build_figures.py`.
+
 ## Việc kế tiếp
 
-1. **Viết paper theo khung mới** (`paper/main.tex` còn 7 `[TODO]`): harness mở (C3) thành đóng góp chính; C1 thành kết quả hỗn hợp có kiểm soát; C2 thành phát hiện âm; thêm thông điệp "model-fits-window".
-2. Bảng/hình đã sinh sẵn: `paper/tables/tab_{e0,e1,e3,h1,e4,e5c,e6}.tex`, `paper/figures/fig_{e0_pass,e3_time,e3_bytes}.pdf`.
-3. Trước khi nộp: `python scripts/check_paper.py` phải PASS (hiện FAIL đúng vì còn TODO).
-4. Cần tra thêm: số hiệu 3GPP NTN cho link budget; arXiv 2008.08605 (Schuld et al.) cho phát biểu Fourier; các harness đối sánh (Hypatia, ns3-leo, StarPerf).
+1. **Chọn venue và xác nhận giới hạn trang.** Bản hiện tại là 8 trang gồm tài liệu tham khảo. Nếu workshop 6 trang: cắt theo thứ tự E6 (§VI-F) → E4 (§VI-E) → gộp Related Work.
+2. Chạy `/ars-reviewer` nội bộ trên `paper/main.pdf` trước khi nộp.
+3. Rà lại phần "Reproducibility": trước khi nộp phải thay bằng URL repo thật (hiện chỉ nói "released together", chưa có link).
+4. Cân nhắc đọc nguyên văn TR 38.821 nếu reviewer mảng NTN đòi tham số link budget; hiện chỉ trích làm bối cảnh.
 
 ## Quyết định đã chốt (không mở lại nếu không có lý do mới)
 

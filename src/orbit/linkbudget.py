@@ -5,8 +5,10 @@ lưu lượng FL là **trục quét** trong config, vì:
   - EO downlink X-band thực tế rất nhanh nhưng bị dữ liệu ảnh chiếm; phần FL
     được chia chỉ là một lát nhỏ, không có con số chuẩn ngành.
   - Uplink S-band/UHF của small-sat thường ở mức kbps.
-Các con số tham chiếu 3GPP NTN (TR 38.821 / TR 38.811) mang nhãn [CẦN VERIFY]
-cho tới khi tra trực tiếp; code này không phụ thuộc vào chúng.
+Số hiệu 3GPP đã tra 18/09/2026 (de-xuat/citations-verified.md): TR 38.811 thuộc
+**Release 15**, TR 38.821 thuộc **Release 16** (ghi chú "Rel-17" ở đề xuất gốc là
+sai). Nội dung hai TR CHƯA đọc nguyên văn, nên chúng chỉ được trích làm bối cảnh
+chuẩn hoá; không con số link budget nào trong code này lấy từ đó.
 """
 
 from __future__ import annotations

@@ -70,3 +70,18 @@ Quan sát cơ chế (`results/e3_sched/curves`): `fixed_q8` đạt ~88 % từ ng
 | Ngày | Commit | Kaggle | Kết quả acc@7d (%, 5 seed) | Ghi chú |
 |---|---|---|---|---|
 | 18/09/2026 | `35f06a989ae2` | `p5-e6-ladder` (50 run) | rate 2,4 kbps: **fixed_q4 88,75 ± 0,31** · window_aware(ext) 88,69 ± 0,52 · window_aware(prereg) 87,53 ± 2,04 · permuted(ext) 81,17 ± 2,25 · fixed_q2 18,76 ± 6,91. rate 1,2 kbps: window_aware(prereg) 85,64 ± 3,96 · window_aware(ext) 83,85 ± 3,07 · fixed_q4 82,56 ± 3,55 · permuted(ext) 67,45 ± 10,08 · fixed_q2 13,18 ± 10,61 | **Dán nhãn THĂM DÒ**, không dùng cho H1. Lượng tử hoá dày 4-bit là mức tốt nhất và ổn định nhất ở 2,4 kbps; thang mở rộng giúp window-aware bớt dao động (std 2,04 → 0,52). Ở 1,2 kbps thứ hạng đảo lại |
+
+## Bản thảo paper (18/09/2026)
+
+Không có run mới. Mục này ghi provenance của các dẫn xuất dùng trong `paper/main.tex`.
+
+| Dẫn xuất | Provenance |
+|---|---|
+| `paper/tables/macros.tex` (**mới**) | `← results/stats/{e3_h1,e5_floor,e1_h2}.json + {e3,e6}_summary.csv + e5_family.csv + results/e0_orbit/{capacity_table,pass_stats}.csv + results/e4_noniid/metrics.csv ← scripts/build_tables.py:macros() @commit e96ac98` |
+| `paper/figures/fig_e5c.pdf` (**mới**) | `← results/stats/e5_family.csv + results/e0_orbit/capacity_table.csv ← scripts/build_figures.py:fig_e5c() @commit e96ac98` |
+| `paper/tables/tab_{e0,e1,e3,h1,e4,e5c,e6}.tex` | không đổi số; chỉ thêm `\footnotesize` + `adjustbox` (bảng một cột tràn khung IEEEtran) và nhãn đọc được cho E6 thay cho tag thô |
+| `paper/refs.bib` (**mới**) | `← de-xuat/citations-verified.md`, 25 entry, mỗi entry có một dòng VERIFIED/PARTIAL trong sổ |
+
+**Quy tắc mới bắt đầu từ đây:** mọi con số trong **văn xuôi** của paper phải đi qua một macro trong `macros.tex`. Không gõ số trực tiếp vào `main.tex`. Cổng `scripts/check_paper.py` không kiểm được điều này, nên đây là kỷ luật của người viết.
+
+**Verify citation đợt 2 (18/09/2026):** `hypatia`, `starperf`, `nsthreeleo`, `schuld`, `fourierkangcf`, `tr38811`, `tr38821` VERIFIED; `efficientkan` PARTIAL. ⚠️ Phát hiện: **TR 38.821 thuộc Release 16, TR 38.811 thuộc Release 15**; ghi chú "3GPP NTN Rel-17" ở `de-xuat.tex` dòng 164 là sai. Nội dung hai TR chưa đọc nguyên văn nên chỉ trích làm bối cảnh chuẩn hoá, không lấy tham số nào. Xem `de-xuat/citations-verified.md`.

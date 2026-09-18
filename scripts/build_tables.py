@@ -28,7 +28,7 @@ SCHED_LABEL = {
     "none_drop": "No compression", "fixed_q8": "Fixed q8", "fixed_topk20_q8": "Fixed top-20\\% q8",
     "fixed_topk10_q4": "Fixed top-10\\% q4", "fixed_topk5_q4": "Fixed top-5\\% q4", "fixed_topk2_q4": "Fixed top-2\\% q4",
 }
-FAM_LABEL = {"linear": "Linear", "mlp": "MLP", "kan": "KAN (B-spline)", "qikan": "QI-KAN (Fourier, learnable $\\omega$)"}
+FAM_LABEL = {"linear": "Linear", "mlp": "MLP", "kan": "KAN (B-spline)", "qikan": "QI-KAN (Fourier)"}
 DECISIVE_RATE = 2400
 
 
@@ -208,11 +208,18 @@ def table_e4() -> str | None:
     return "\n".join(L)
 
 
+E6_LABEL = {  # tag -> nhãn đọc được (rate đã nằm ở cột riêng); tránh `_` thô trong LaTeX
+    "wa": "Window-aware, preregistered ladder", "waext": "Window-aware, extended ladder",
+    "fq4": "Fixed dense 4-bit", "fq2": "Fixed dense 2-bit", "permext": "Permuted control, extended ladder",
+}
+
+
 def table_e6() -> str | None:
     p = STATS / "e6_summary.csv"
     if not p.exists():
         return None
     s = pd.read_csv(p)
+    s["label"] = s.tag.str.rsplit("_", n=1).str[0].map(E6_LABEL).fillna(s.tag.str.replace("_", r"\_"))
     L = ["\\begin{table}[t]\\centering",
          "\\caption{E6 (\\textbf{exploratory}, preregistration Amendment 2; not used to support H1): extending the "
          "compression ladder with dense 4-bit quantisation. Test accuracy (\\%) after 7 simulated days, mean $\\pm$ std over seeds.}",
@@ -220,7 +227,7 @@ def table_e6() -> str | None:
          "Rate & Configuration & Acc. (\\%) & Drop from peak (pts) \\\\ \\midrule"]
     for r, g in s.groupby("rate_down_bps"):
         for _, row in g.sort_values("acc_final_mean", ascending=False).iterrows():
-            L.append(f"{r/1000:g} kbps & {row.tag} & {_pm(row.acc_final_mean, row.acc_final_std)} & "
+            L.append(f"{r/1000:g} kbps & {row.label} & {_pm(row.acc_final_mean, row.acc_final_std)} & "
                      f"{row.acc_drop_mean*100:.1f} \\\\")
     L += ["\\bottomrule\\end{tabular}\\end{table}"]
     return "\n".join(L)
@@ -242,15 +249,145 @@ def table_e0() -> str | None:
     return "\n".join(L)
 
 
+def macros() -> str | None:
+    """paper/tables/macros.tex -- mọi con số xuất hiện trong VĂN XUÔI của paper.
+
+    Cùng luật với các bảng: đọc từ results/, không gõ tay. Văn xuôi chỉ được gọi
+    macro; nếu một số chưa có macro thì hoặc thêm ở đây, hoặc không viết số đó.
+    Tên macro chỉ gồm chữ cái (hạn chế của \\newcommand), nên số viết bằng chữ:
+    QEight = q8, QFour = q4, Sevend = acc@7d.
+    """
+    h1p = STATS / "e3_h1.json"
+    if not h1p.exists():
+        return None
+    h = json.loads(h1p.read_text(encoding="utf-8"))
+    fin, auc, l24 = (h[f"rate{DECISIVE_RATE}_acc_{m}"] for m in ("final", "auc_norm", "last24h"))
+    fried, verdict = h[f"rate{DECISIVE_RATE}_friedman"], h["verdict_decisive"]
+    floor = json.loads((STATS / "e5_floor.json").read_text(encoding="utf-8"))
+    e1h = json.loads((STATS / "e1_h2.json").read_text(encoding="utf-8"))["19500"]["vs"]
+    e3 = pd.read_csv(STATS / "e3_summary.csv")
+    e5f = pd.read_csv(STATS / "e5_family.csv")
+    e6 = pd.read_csv(STATS / "e6_summary.csv")
+    cap = pd.read_csv(RES / "e0_orbit" / "capacity_table.csv")
+    cap = cap[cap.rate_down_bps == DECISIVE_RATE].iloc[0]
+    pas = pd.read_csv(RES / "e0_orbit" / "pass_stats.csv")
+    pas = pas[pas.constellation == "planet"].iloc[0]
+    e4 = pd.read_csv(RES / "e4_noniid" / "metrics.csv")
+
+    def wa(noise: float, sched: str = "window_aware") -> float:
+        r = e3[(e3.rate_down_bps == DECISIVE_RATE) & (e3.scheduler == sched) & (e3.noise == noise)]
+        return float(r.acc_final_mean.iloc[0]) * 100
+
+    def fam(f: str, budget: int, sched: str) -> pd.Series:
+        return e5f[(e5f.family == f) & (e5f.budget == budget) & (e5f.scheduler == sched)].iloc[0]
+
+    def e6acc(tag: str) -> float:
+        return float(e6[e6.tag == tag].acc_final_mean.iloc[0]) * 100
+
+    lin_n, lin_w = fam("linear", 19500, "none_drop"), fam("linear", 19500, "window_aware")
+    n_tests = sum(1 for v in fin["vs"].values() if v["p_raw"] == v["p_raw"])
+    M: dict[str, str] = {
+        # --- cỡ mẫu và sàn nhiễu (E5b, H3)
+        "nSeedsDecisive": f"{fin['n_seeds']}", "nSeedsFloor": f"{floor['n']}", "nSeedsCentral": "5",
+        "nComparisons": f"{n_tests}", "nSchedulers": f"{fried['k']}",
+        "holmFloorDecisive": f"{min(1.0, 2.0 / 2 ** fin['n_seeds'] * n_tests):.4f}",
+        "seedFloorStd": f"{floor['acc_final_std']*100:.2f}",
+        "seedFloorTwoSigma": f"{floor['bold_threshold_2std']*100:.2f}",
+        "seedFloorMin": f"{floor['acc_final_min']*100:.2f}", "seedFloorMax": f"{floor['acc_final_max']*100:.2f}",
+        # --- E0 hình học
+        "nPassPlanet": f"{int(pas.n_pass):,}".replace(",", "{,}"),
+        "passMedianPlanet": f"{pas.duration_median_s:.0f}",
+        "passPerSatDay": f"{pas.pass_per_sat_per_day:.1f}",
+        "contactFracPlanet": f"{pas.contact_fraction*100:.1f}",
+        "capUpMedianKiB": f"{cap.cap_up_median_B/1024:.1f}", "capDownMedianKiB": f"{cap.cap_down_median_B/1024:.1f}",
+        "capDownPTenKiB": f"{cap.cap_down_p10_B/1024:.1f}",
+        # --- H1 tại rate quyết định
+        "accWaSevend": f"{fin['vs']['fixed_q8']['ref_mean']*100:.2f}",
+        "accFixedQEightSevend": f"{fin['vs']['fixed_q8']['other_mean']*100:.2f}",
+        "accPermutedSevend": f"{fin['vs']['permuted']['other_mean']*100:.2f}",
+        "dAccFixedQEight": f"{fin['vs']['fixed_q8']['mean_diff']*100:+.2f}",
+        "pHolmFixedQEight": f"{fin['vs']['fixed_q8']['p_holm']:.4f}",
+        "rrbFixedQEight": f"{fin['vs']['fixed_q8']['rank_biserial']:+.2f}",
+        "dAucFixedQEight": f"{auc['vs']['fixed_q8']['mean_diff']*100:+.2f}",
+        "pHolmAucFixedQEight": f"{auc['vs']['fixed_q8']['p_holm']:.4f}",
+        "dLastDayFixedQEight": f"{l24['vs']['fixed_q8']['mean_diff']*100:+.2f}",
+        "pHolmLastDayFixedQEight": f"{l24['vs']['fixed_q8']['p_holm']:.4f}",
+        "dAccPermuted": f"{fin['vs']['permuted']['mean_diff']*100:+.2f}",
+        "dAucPermuted": f"{auc['vs']['permuted']['mean_diff']*100:+.2f}",
+        "dLastDayPermuted": f"{l24['vs']['permuted']['mean_diff']*100:+.2f}",
+        "pHolmAccPermuted": f"{fin['vs']['permuted']['p_holm']:.4f}",
+        "dAccNoneDrop": f"{fin['vs']['none_drop']['mean_diff']*100:+.2f}",
+        "accNoneDropSevend": f"{fin['vs']['none_drop']['other_mean']*100:.2f}",
+        "oracleGap": f"{verdict['oracle_gap']*100:.2f}",
+        "friedmanChisq": f"{fried['chi2']:.1f}", "friedmanW": f"{fried['kendall_w']:.2f}",
+        # --- độ nhạy sai số dự báo cửa sổ (Amendment 1.4)
+        "accWaNoiseZero": f"{wa(0.0):.2f}", "accWaNoiseFifteen": f"{wa(15.0):.2f}",
+        "accWaNoiseThirty": f"{wa(30.0):.2f}", "accWaNoiseSixty": f"{wa(60.0):.2f}",
+        "accWaMarginNoiseThirty": f"{wa(30.0, 'window_aware_m10'):.2f}",
+        "accWaMarginNoiseSixty": f"{wa(60.0, 'window_aware_m10'):.2f}",
+        # --- E1 tập trung (H2, phát hiện âm)
+        "accQikanCentral": f"{e1h['mlp']['ref_mean']*100:.2f}",
+        "accMlpCentral": f"{e1h['mlp']['other_mean']*100:.2f}",
+        "accKanCentral": f"{e1h['kan']['other_mean']*100:.2f}",
+        "dQikanMlpCentral": f"{e1h['mlp']['mean_diff']*100:+.2f}",
+        "nonInferiorityMargin": "0.5",
+        # --- E5c khớp tham số (model-fits-window)
+        "paramsLinear": f"{int(lin_n.bytes_fp32/4):,}".replace(",", "{,}"),
+        "payloadLinearKB": f"{lin_n.bytes_fp32/1000:.1f}",
+        "accLinearNone": f"{lin_n.acc_final_mean*100:.2f}", "accLinearWa": f"{lin_w.acc_final_mean*100:.2f}",
+        "payloadQikanKB": f"{fam('qikan', 19500, 'window_aware').bytes_fp32/1000:.1f}",
+        "accQikanFl": f"{fam('qikan', 19500, 'window_aware').acc_final_mean*100:.2f}",
+        "accMlpFl": f"{fam('mlp', 19500, 'window_aware').acc_final_mean*100:.2f}",
+        "accMlpFlNone": f"{fam('mlp', 19500, 'none_drop').acc_final_mean*100:.2f}",
+        "accMlpEightyWa": f"{fam('mlp', 80000, 'window_aware').acc_final_mean*100:.2f}",
+        "payloadMlpEightyKB": f"{fam('mlp', 80000, 'window_aware').bytes_fp32/1000:.0f}",
+        # --- E4 geo, E6 thăm dò
+        "jsdGeo": f"{e4[e4.partition == 'geo'].part_jsd_mean.mean():.3f}",
+        "accWaGeo": f"{e4[(e4.partition == 'geo') & (e4.scheduler == 'window_aware')].acc_final.mean()*100:.2f}",
+        "accFixedQFourExt": f"{e6acc('fq4_r2400'):.2f}", "accWaExt": f"{e6acc('waext_r2400'):.2f}",
+        "accWaExtLowRate": f"{e6acc('waext_r1200'):.2f}", "accFixedQFourLowRate": f"{e6acc('fq4_r1200'):.2f}",
+    }
+    # Số có dấu phải vào math mode, nếu không LaTeX in dấu nối thay vì dấu trừ.
+    body = "\n".join(f"\\newcommand{{\\{k}}}{{{f'\\ensuremath{{{v}}}' if v[:1] in '+-' else v}}}"
+                     for k, v in M.items())
+    return ("% SINH TỰ ĐỘNG bởi scripts/build_tables.py -- KHÔNG sửa tay.\n"
+            "% Mọi con số trong văn xuôi của main.tex phải đi qua một macro ở đây.\n" + body)
+
+
+# Bảng một cột của IEEEtran chỉ rộng ~252pt; ở cỡ chữ mặc định cả sáu bảng đều
+# tràn. Thu cỡ chữ + khoảng cột NGAY TẠI NGUỒN SINH để bản build không cần sửa tay.
+TIGHT = "\\footnotesize\\setlength{\\tabcolsep}{3.5pt}"
+
+
+def _fit_column(tex: str) -> str:
+    """Chỉ áp cho `table` một cột; `table*` (E3) đã đủ rộng nên giữ nguyên.
+
+    `adjustbox` với `max width` chỉ THU khi tràn, không phóng bảng hẹp lên, nên
+    bảng nào vừa cột thì giữ nguyên cỡ chữ footnotesize.
+    """
+    head = "\\begin{table}[t]\\centering"
+    if not tex.startswith(head):
+        return tex
+    tex = tex.replace(head, head + "\n" + TIGHT, 1)
+    tex = tex.replace("\\begin{tabular}", "\\adjustbox{max width=\\columnwidth}{%\n\\begin{tabular}", 1)
+    return tex.replace("\\end{tabular}\\end{table}", "\\end{tabular}}\\end{table}", 1)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    t = macros()
+    if t is None:
+        print("[skip] macros: chưa có stats")
+    else:
+        (OUT / "macros.tex").write_text(t + "\n", encoding="utf-8")
+        print("[ok  ] paper/tables/macros.tex")
     for name, fn in (("e0", table_e0), ("e1", table_e1), ("e3", table_e3), ("h1", table_h1),
                      ("e4", table_e4), ("e5c", table_e5c), ("e6", table_e6)):
         t = fn()
         if t is None:
             print(f"[skip] {name}: chưa có stats")
             continue
-        (OUT / f"tab_{name}.tex").write_text(t + "\n", encoding="utf-8")
+        (OUT / f"tab_{name}.tex").write_text(_fit_column(t) + "\n", encoding="utf-8")
         print(f"[ok  ] paper/tables/tab_{name}.tex")
 
 

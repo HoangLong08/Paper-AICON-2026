@@ -90,16 +90,20 @@ def fig_e3_time(cur: pd.DataFrame) -> None:
                 continue
             label, color = SERIES[role]
             if role == "best_fixed":
-                ax.text(0.03, 0.965, f"best fixed: {sched.removeprefix('fixed_')}", transform=ax.transAxes,
+                nice = sched.removeprefix("fixed_").replace("_", " ")
+                ax.text(0.03, 0.965, f"best fixed: {nice}", transform=ax.transAxes,
                         fontsize=6, color=color, va="top")
             _band(ax, g.assign(t_d=g.t_s / 86400), "t_d", label, color)
         ax.set_title(f"{r/1000:g} kbps downlink", color=INK, fontsize=8)
         ax.set_xlabel("simulated time (days)")
         ax.set_ylim(0, 100)
         ax.set_xticks([0, 2, 4, 6])
-        if i == len(rates) - 1:
-            ax.legend(loc="lower right", fontsize=5.5, labelspacing=0.25, handlelength=1.2)
     axes[0].set_ylabel("test accuracy (%)")
+    # legend chung dưới hàng panel: đặt trong panel nào cũng đè lên đường cong ở
+    # ít nhất một rate, vì bốn panel có hình dạng khác hẳn nhau.
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="upper center", bbox_to_anchor=(0.5, -0.04), ncol=len(l),
+               fontsize=6, handlelength=1.4, columnspacing=1.4)
     fig.subplots_adjust(wspace=0.08)
     fig.savefig(OUT / "fig_e3_time.pdf"); fig.savefig(OUT / "fig_e3_time.png")
     plt.close(fig)
@@ -146,9 +150,56 @@ def fig_e0() -> None:
     plt.close(fig)
 
 
+FAM_LABEL = {"linear": "Linear", "mlp": "MLP", "kan": "KAN", "qikan": "QI-KAN"}
+
+
+def fig_e5c() -> None:
+    """Payload của một bản cập nhật so với dung lượng cửa sổ uplink trung vị.
+
+    Thông điệp "model-fits-window": họ head duy nhất nằm BÊN TRÁI đường cap
+    cũng là họ đạt accuracy cao nhất, và ở đó nén gần như không còn tác dụng.
+    """
+    p, capf = RES / "stats" / "e5_family.csv", RES / "e0_orbit" / "capacity_table.csv"
+    if not (p.exists() and capf.exists()):
+        print("[skip] e5c: thiếu e5_family.csv hoặc capacity_table.csv")
+        return
+    s = pd.read_csv(p)
+    cap_kb = float(pd.read_csv(capf).query("rate_down_bps == 2400").cap_up_median_B.iloc[0]) / 1000
+
+    fig, ax = plt.subplots(figsize=(3.4, 2.5))
+    ax.axvspan(1, cap_kb, color=SERIES["best_fixed"][1], alpha=0.08, linewidth=0)
+    ax.axvline(cap_kb, color=INK2, linestyle="--", linewidth=0.9)
+    ax.text(cap_kb * 0.92, 50, f"median uplink window, {cap_kb:.1f} KB", fontsize=5.5, color=INK2,
+            ha="right", va="center", rotation=90)
+    for sched, marker in (("none_drop", "o"), ("window_aware", "^")):
+        g = s[s.scheduler == sched].sort_values("bytes_fp32")
+        color = SERIES["none_drop" if sched == "none_drop" else "window_aware"][1]
+        ax.errorbar(g.bytes_fp32 / 1000, g.acc_final_mean * 100, yerr=g.acc_final_std * 100,
+                    fmt=marker, color=color, markersize=4, linewidth=0, elinewidth=0.8,
+                    capsize=2, label="No compression" if sched == "none_drop" else "Window-aware (C1)")
+    for _, r in s[s.scheduler == "window_aware"].iterrows():
+        fits = r.bytes_fp32 / 1000 < cap_kb  # nhãn xuống dưới để không đè đường cap
+        ax.annotate(f"{FAM_LABEL.get(r.family, r.family)} {int(r.budget/1000)}k",
+                    (r.bytes_fp32 / 1000, r.acc_final_mean * 100), textcoords="offset points",
+                    xytext=(0, -13) if fits else (5, 2), ha="center" if fits else "left",
+                    fontsize=5.5, color=INK2)
+    ax.set_xscale("log")
+    ax.set_xticks([20, 50, 100, 200, 400])
+    ax.get_xaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
+    ax.set_xlim(13, 600)
+    ax.set_xlabel("fp32 payload of one model update (KB, log scale)")
+    ax.set_ylabel("test accuracy (%)")
+    ax.set_ylim(0, 100)
+    # góc dưới bên phải dải tô: vùng duy nhất không có điểm lẫn nhãn
+    ax.legend(loc="lower left", bbox_to_anchor=(0.17, 0.02), fontsize=6)
+    fig.savefig(OUT / "fig_e5c.pdf"); fig.savefig(OUT / "fig_e5c.png")
+    plt.close(fig)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     fig_e0()
+    fig_e5c()
     cur = load_curves("e3_sched")
     if cur is None:
         print("[skip] e3_sched: chưa có curves")
