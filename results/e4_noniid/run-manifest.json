@@ -1,0 +1,155 @@
+{
+  "experiment": "e4_noniid",
+  "git_commit": "bf3add650f3c33f8335cb54e80ea8bab9c59f684",
+  "git_dirty": false,
+  "config_hash": "a6717d6d27eacafb",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "config": {
+    "experiment": "e4_noniid",
+    "features": "results/features/features_resnet18.npz",
+    "passes": "results/e0_orbit/passes_planet.csv",
+    "orbit_config": "configs/e0_orbit.yaml",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "base": {
+      "n_clients": 20,
+      "days": 7,
+      "eval_every_s": 3600,
+      "passes": "results/e0_orbit/passes_planet.csv",
+      "orbit_config": "configs/e0_orbit.yaml",
+      "family": "qikan",
+      "budget": 19500,
+      "algo": "fedbuff",
+      "buffer_k": 4,
+      "server_lr": 1.0,
+      "sync_min_frac": 0.8,
+      "prox_mu": 0.0,
+      "local_epochs": 2,
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "batch_size": 64,
+      "partition": "dirichlet",
+      "alpha": 0.5,
+      "rate_down_bps": 2400,
+      "rate_up_ratio": 0.25,
+      "overhead_s": 10.0,
+      "duration_noise_s": 0.0,
+      "scheduler": "window_aware"
+    },
+    "grid": [
+      {
+        "tag": "a0.1_wa",
+        "alpha": 0.1,
+        "scheduler": "window_aware"
+      },
+      {
+        "tag": "a0.1_ftk20",
+        "alpha": 0.1,
+        "scheduler": "fixed_topk20_q8"
+      },
+      {
+        "tag": "a0.1_none",
+        "alpha": 0.1,
+        "scheduler": "none_drop"
+      },
+      {
+        "tag": "a0.5_wa",
+        "alpha": 0.5,
+        "scheduler": "window_aware"
+      },
+      {
+        "tag": "a0.5_ftk20",
+        "alpha": 0.5,
+        "scheduler": "fixed_topk20_q8"
+      },
+      {
+        "tag": "a0.5_none",
+        "alpha": 0.5,
+        "scheduler": "none_drop"
+      },
+      {
+        "tag": "a1.0_wa",
+        "alpha": 1.0,
+        "scheduler": "window_aware"
+      },
+      {
+        "tag": "a1.0_ftk20",
+        "alpha": 1.0,
+        "scheduler": "fixed_topk20_q8"
+      },
+      {
+        "tag": "a1.0_none",
+        "alpha": 1.0,
+        "scheduler": "none_drop"
+      },
+      {
+        "tag": "iid_wa",
+        "alpha": "inf",
+        "scheduler": "window_aware"
+      },
+      {
+        "tag": "iid_ftk20",
+        "alpha": "inf",
+        "scheduler": "fixed_topk20_q8"
+      },
+      {
+        "tag": "iid_none",
+        "alpha": "inf",
+        "scheduler": "none_drop"
+      },
+      {
+        "tag": "geo_wa",
+        "partition": "geo",
+        "scheduler": "window_aware"
+      },
+      {
+        "tag": "geo_ftk20",
+        "partition": "geo",
+        "scheduler": "fixed_topk20_q8"
+      },
+      {
+        "tag": "geo_none",
+        "partition": "geo",
+        "scheduler": "none_drop"
+      }
+    ]
+  },
+  "timestamp_utc": "2026-09-17T20:07:13.909915+00:00",
+  "lib_versions": {
+    "python": "3.12.13",
+    "numpy": "2.0.2",
+    "pandas": "2.3.3",
+    "torch": "2.10.0+cpu",
+    "torchvision": "0.25.0+cpu",
+    "scipy": "1.16.3",
+    "skyfield": "1.55",
+    "sgp4": "2.27",
+    "tifffile": "2026.4.11",
+    "cuda": "cpu-only",
+    "gpu": "none"
+  },
+  "platform": "Linux-6.12.90+-x86_64-with-glibc2.35",
+  "kaggle_kernel": "Batch",
+  "synthetic": false,
+  "smoke": false,
+  "shard": null,
+  "features_sha256": "b38b933288920a9c5ead6365270eb5e4b2fe4580a81f0834ffaca3f784701132",
+  "passes_sha256": "272422a97e5c16134537290f8069c386cb226b9f66e26d783a4a0422a513aad1",
+  "orbit_manifest": "fea7c513faa4f2d476ada22cc3cdf29e892e05ba98a4b162cc45026a7c23f2cb",
+  "n_runs": 75,
+  "grid_hash": "5ef302cccd9ddeef",
+  "torch_threads_per_process": 1,
+  "workers": 4,
+  "cpu_count": 4
+}

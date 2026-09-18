@@ -37,8 +37,28 @@ Run thật đầu tiên (local, cấu hình quyết định, seed 0, dùng để
 |---|---|---|---|---|
 | 18/09/2026 | `bf3add650f3c` (sạch) | `hlongg28/p5-e2-algos` v1, CPU 4 process × 1 thread, input `p5-features` v2 | window_aware: FedAvg 88,06 ± 0,81 · FedProx (μ=0,01) 88,15 ± 0,78 · FedBuff 87,53 ± 2,04. none_drop: FedAvg 17,76 ± 7,76 · FedProx 17,82 ± 7,74 · FedBuff 14,84 ± 6,12 | none_drop suy biến ở cả ba thuật toán (uplink không lọt). FedBuff đạt 758 phiên bản global so với 81 của FedAvg/FedProx nhưng acc@7d không cao hơn. Trung bình 289 s/run. `results/e2_algos/` |
 
-## E3 — Scheduler × rate (QUYẾT ĐỊNH, 8 seed) — `[CHƯA CHẠY]`
+## E3 — Scheduler × rate (QUYẾT ĐỊNH)
 
-## E4 — Non-IID — `[CHƯA CHẠY]`
+| Ngày | Commit | Kaggle | Kết quả tại rate quyết định 2,4 kbps (8 seed) | Kết luận |
+|---|---|---|---|---|
+| 18/09/2026 | `bf3add650f3c` | `p5-e3-s0..s3` (4 shard, 240 run) | acc@7d: window_aware 87,06 ± 2,69 · oracle 87,06 (trùng khít, σ=0) · fixed_q8 84,25 ± 1,86 · permuted 80,62 ± 7,70 · fixed_topk10_q4 24,81 · fixed_topk5_q4 24,59 · fixed_topk2_q4 20,81 · none_drop 14,95 · fixed_topk20_q8 12,68. AUC chuẩn hoá: fixed_q8 **0,820** > window_aware 0,650 > permuted 0,610. last-24h: fixed_q8 **84,83** > window_aware 80,64 > permuted 76,84. Friedman χ²=55,9, p≈0, Kendall W=0,87 | **H1a KHÔNG ĐẠT**: thắng endpoint (+2,81 điểm) nhưng thua AUC (−17,0) và last-24h (−4,19); chênh 2,81 < 2σ sàn nhiễu (5,60, xem E5b). **H1b**: dấu dương cả 3 chỉ số, 8/8 seed. Sàn p_Holm 0,0547 với n=8 ⇒ Amendment 3, đang chạy `p5-e3b-seeds` (seed 8–15) |
 
-## E5 — Control — `[CHƯA CHẠY]`
+Quan sát cơ chế (`results/e3_sched/curves`): `fixed_q8` đạt ~88 % từ ngày 2 rồi tụt còn 84,3 % ngày 7 (drop-from-peak 0,048); mọi mức top-k đạt đỉnh 76–82 % rồi **phân kỳ** về ~20 % (drop 0,55–0,64); `window_aware` lên chậm (50,7 % ngày 1) nhưng drop nhỏ nhất (0,022). `none_drop` chết vì payload 81,5 KB không lọt cap uplink median 25,6 KiB.
+
+## E4 — Non-IID
+
+| Ngày | Commit | Kaggle | Kết quả acc@7d (%, 5 seed) | Kết luận |
+|---|---|---|---|---|
+| 18/09/2026 | `bf3add650f3c` | `p5-e4-noniid` (75 run) | Dirichlet α=0,1: wa 82,22 · ftk20 9,76 · none 16,47. α=0,5: 87,53 · 10,93 · 14,84. α=1,0: 88,43 · 10,64 · 16,48. IID: 84,69 · 8,57 · 22,21. **geo (k-means trên lat/lon thật từ GeoTIFF, JSD 0,156 ≈ mức α=0,5)**: 83,93 · 10,59 · 14,20 | H4 giữ dấu 5/5 mức. ⚠️ **Hạn chế phải ghi trong paper**: baseline cố định của E4 được chốt trước là `fixed_topk20_q8`, mà E3 cho thấy đây là mức tệ nhất ⇒ H4 chỉ nói "wa > một baseline yếu", không nói gì về wa vs `fixed_q8` |
+
+## E5 — Control
+
+| Ngày | Commit | Kaggle | Kết quả | Kết luận |
+|---|---|---|---|---|
+| 18/09/2026 | `bf3add650f3c` | `p5-e5-s0/s1` (104 run) | **E5b sàn nhiễu (8 seed, cấu hình quyết định)**: mean 87,28 · std **2,80** · min 81,80 · max 89,60 ⇒ ngưỡng bôi đậm 2σ = **5,60 điểm**. **E5c khớp tham số** (acc@7d %, none_drop → window_aware): linear 5.130 tham số **93,37 → 93,70** · MLP 19,4k 70,09 → 93,08 · KAN 18,8k 33,19 → 79,36 · QI-KAN 20,4k (E3) 14,95 → 87,06 · MLP 80k 9,76 → 37,09 · KAN 79,9k 12,85 → 27,01 · QI-KAN 79,9k 10,11 → 43,49 | **Kết quả mạnh nhất của cả bài**: head `linear` 20,5 KB fp32 **lọt thẳng** cap uplink 25,6 KiB nên không cần nén và đạt 93,7 % — cao hơn mọi cấu hình QI-KAN. ⇒ Ở chế độ liên kết này, **thu nhỏ mô hình cho vừa cửa sổ hiệu quả hơn lập lịch nén**. Mọi head 80k đều sụp, xác nhận ràng buộc chặn là byte/cửa sổ |
+
+## E6 — Thang nén mở rộng (THĂM DÒ, Amendment 2)
+
+| Ngày | Commit | Kaggle | Kết quả acc@7d (%, 5 seed) | Ghi chú |
+|---|---|---|---|---|
+| 18/09/2026 | `35f06a989ae2` | `p5-e6-ladder` (50 run) | rate 2,4 kbps: **fixed_q4 88,75 ± 0,31** · window_aware(ext) 88,69 ± 0,52 · window_aware(prereg) 87,53 ± 2,04 · permuted(ext) 81,17 ± 2,25 · fixed_q2 18,76 ± 6,91. rate 1,2 kbps: window_aware(prereg) 85,64 ± 3,96 · window_aware(ext) 83,85 ± 3,07 · fixed_q4 82,56 ± 3,55 · permuted(ext) 67,45 ± 10,08 · fixed_q2 13,18 ± 10,61 | **Dán nhãn THĂM DÒ**, không dùng cho H1. Lượng tử hoá dày 4-bit là mức tốt nhất và ổn định nhất ở 2,4 kbps; thang mở rộng giúp window-aware bớt dao động (std 2,04 → 0,52). Ở 1,2 kbps thứ hạng đảo lại |

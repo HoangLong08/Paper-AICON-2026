@@ -201,6 +201,19 @@ def main() -> None:
         written.append("e5_family.csv")
         print(s.round(4).to_string())
 
+    # ---------------- E6 (THĂM DÒ, Amendment 2) — không kiểm định khẳng định
+    e6 = load_exp("e6_ladder")
+    if e6 is not None:
+        e6 = e6.merge(last24h_mean("e6_ladder"), on="rid", how="left")
+        s = e6.groupby(["rate_down_bps", "tag", "scheduler", "ladder"]).agg(
+            acc_final_mean=("acc_final", "mean"), acc_final_std=("acc_final", "std"),
+            acc_last24h_mean=("acc_last24h", "mean"), acc_auc_mean=("acc_auc_norm", "mean"),
+            acc_drop_mean=("acc_drop_from_peak", "mean"), n=("seed", "count")).reset_index()
+        s.insert(0, "label", "EXPLORATORY (Amendment 2)")
+        s.to_csv(OUT / "e6_summary.csv", index=False)
+        written.append("e6_summary.csv")
+        print(s.round(4).to_string())
+
     write_manifest(OUT, "stats", {"experiment": "stats", "decisive_rate": DECISIVE_RATE}, extra={"outputs": written})
 
 
