@@ -1,28 +1,40 @@
 # STATE.md — Mất ngữ cảnh? Đọc file này trước
 
-**Cập nhật: 17/09/2026.**
+**Cập nhật: 18/09/2026. Toàn bộ thực nghiệm E0–E6 ĐÃ CHẠY XONG trên Kaggle.**
 
-## Đang ở đâu
-- Đề xuất: `de-xuat/de-xuat.tex` (đã chốt 3 đóng góp C1/C2/C3, 17 trích dẫn kiểm chứng).
-- Preregistration: `docs/preregistration.md` (bản gốc + Amendment 1 sau E0). **Không sửa, chỉ append.**
-- Kế hoạch triển khai: `C:\Users\Admin\.claude\plans\de-xuat-de-xuat-pdf-hi-n-t-i-t-i-bright-balloon.md`.
-- Mã: `src/` (orbit, data, models, compress, fed, eval), `scripts/` (run_orbit, run_features, run_models, run_fl, build_kaggle_script), `tests/` (24 test, pass).
-- E0 đã chạy local: `results/e0_orbit/` (passes_planet.csv, pass_stats.csv, capacity_table.csv, manifest).
+## Kết quả một dòng
 
-## Việc kế tiếp (theo thứ tự)
-1. Kaggle: `/mcp → kaggle → Authenticate`; `get_accelerator_quota`.
-2. Push `notebooks/kaggle_features.py` (GPU, Internet On, dataset `apollo2506/eurosat-dataset`) → tải `run-manifest.json` về `results/features/`.
-3. Push E1 (CPU, kernelDataSources = notebook features) → `results/e1_models/metrics.csv`.
-4. Push E2/E3/E4/E5 (CPU, chia shard) → gộp `metrics_shard*.csv`.
-5. `scripts/run_stats.py`, `scripts/build_tables.py`, `scripts/check_paper.py`.
+Ràng buộc chặn đúng như đề xuất (byte trên mỗi cửa sổ), **nhưng** lời giải tốt nhất là **thu nhỏ mô hình cho vừa cửa sổ**, không phải lập lịch nén: head tuyến tính 5.130 tham số (20,5 KB < cap uplink 25,6 KiB) đạt 93,7 %, cao hơn mọi scheduler và mọi head lớn hơn.
+
+| Giả thuyết | Phán quyết | Số quyết định |
+|---|---|---|
+| H1a — C1 > nén cố định tốt nhất | **KHÔNG XÁC NHẬN** | +1,52 điểm acc@7d (p_Holm 0,044) nhưng −5,39 last-24h và −18,11 AUC (p_Holm 0,0002); < 2σ sàn nhiễu 5,60 |
+| H1b — C1 > đối chứng hoán vị lịch | **XÁC NHẬN** (cả 3 chỉ số) | +9,67 / +2,72 / +3,29 điểm |
+| H2 — QI-KAN không thua MLP | **THẤT BẠI** | 89,4 vs 95,1 (tập trung); 87,3 vs 93,1 (FL) |
+| H3 — sàn nhiễu seed | Đo được | std 2,80 điểm ⇒ ngưỡng bôi đậm 5,60 |
+| H4 — dấu giữ qua non-IID | Giữ 5/5 mức | nhưng baseline cố định của E4 là mức tệ nhất ⇒ yếu |
+
+Phát hiện phụ có giá trị: top-k sparsification **phân kỳ muộn** (đỉnh 76–82 % rồi sụp ~20 %); lượng tử hoá dày ổn định, 4-bit là mức tốt nhất (88,75 ± 0,31, E6 thăm dò).
+
+## Notebook Kaggle (tất cả private, owner `hlongg28`)
+
+`p5-features` (GPU T4, 14 phút) · `p5-e1-models` · `p5-e2-algos` · `p5-e3-s0..s3` · `p5-e3b-seeds` · `p5-e4-noniid` · `p5-e5-s0/s1` · `p5-e6-ladder`. Tổng GPU dùng: ~14 phút trên hạn mức 30 giờ/tuần. Mọi notebook sinh bởi `scripts/build_kaggle_script.py` (nhúng mã + sha12), đẩy bằng `scripts/push_kaggle.py`, tải về bằng `scripts/fetch_kaggle_results.py`.
+
+## Việc kế tiếp
+
+1. **Viết paper theo khung mới** (`paper/main.tex` còn 7 `[TODO]`): harness mở (C3) thành đóng góp chính; C1 thành kết quả hỗn hợp có kiểm soát; C2 thành phát hiện âm; thêm thông điệp "model-fits-window".
+2. Bảng/hình đã sinh sẵn: `paper/tables/tab_{e0,e1,e3,h1,e4,e5c,e6}.tex`, `paper/figures/fig_{e0_pass,e3_time,e3_bytes}.pdf`.
+3. Trước khi nộp: `python scripts/check_paper.py` phải PASS (hiện FAIL đúng vì còn TODO).
+4. Cần tra thêm: số hiệu 3GPP NTN cho link budget; arXiv 2008.08605 (Schuld et al.) cho phát biểu Fourier; các harness đối sánh (Hypatia, ns3-leo, StarPerf).
 
 ## Quyết định đã chốt (không mở lại nếu không có lý do mới)
-- Backbone ResNet18 ImageNet đông lạnh, **không fine-tune** (tránh rò tín hiệu tập trung).
-- Họ head: linear / mlp / kan (B-spline, 9 tham số/cạnh) / qikan (Fourier ω học được, chia sẻ theo đầu vào, 6/cạnh + K/đầu vào). Không CNN.
-- Ngân sách {19,5k; 80k; 320k} — bội của bước width KAN, sai lệch ≤ 5 %.
-- Mức nén không bị thống trị: none > q8 > topk20_q8 > topk10_q4 > topk5_q4 > topk2_q4.
-- Rate downlink {1,2; 2,4; 9,6; 38,4} kbps; uplink = 1/4; quyết định = 2,4 kbps (Amendment 1).
-- Sự thật cửa sổ = SGP4; oracle ≡ window_aware(σ=0); sống/chết của C1 = permuted.
 
-## Chuỗi cấm (cổng check_paper.py)
+- Backbone ResNet18 ImageNet đông lạnh, không fine-tune. Đặc trưng sha256 `b38b933288920a9c5ead6365270eb5e4b2fe4580a81f0834ffaca3f784701132`.
+- Lịch pass: TLE Planet snapshot 17/09/2026 (sha LF `fea7c513faa4`), 20 Flock, 4 trạm, ngưỡng 10°, 7 ngày. Kaggle sinh lại trùng khít local.
+- Mọi run FL: **1 thread torch/process** (đổi số thread là đổi số).
+- Rate quyết định 2,4 kbps; uplink = 1/4 downlink.
+- Thang nén preregister giữ cho E2–E5; thang Pareto mở rộng chỉ dùng ở E6 (thăm dò).
+
+## Chuỗi cấm (cổng `check_paper.py`)
+
 "quantum advantage", "quantum speedup", "quantum supremacy", "first", "outperforms SOTA", "state-of-the-art performance", em-dash `—`.

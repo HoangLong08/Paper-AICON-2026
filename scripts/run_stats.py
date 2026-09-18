@@ -152,16 +152,32 @@ def main() -> None:
             fr = friedman({k: g.sort_values("seed").acc_final.to_numpy() for k, g in sub.groupby("scheduler")
                            if len(g) == sub.seed.nunique()})
             h1[f"rate{int(rate)}_friedman"] = fr
-        # verdict H1 tại rate quyết định
+        # verdict H1 tại rate quyết định — xét ĐỦ ba tiêu chí của prereg §1:
+        # primary (acc@7d) + co-primary (AUC) + phải vượt sàn nhiễu seed 2σ (H3).
         d = h1.get(f"rate{DECISIVE_RATE}_acc_final", {}).get("vs", {})
+        dauc = h1.get(f"rate{DECISIVE_RATE}_acc_auc_norm", {}).get("vs", {})
+        floor_path = OUT / "e5_floor.json"
+        floor2s = json.loads(floor_path.read_text(encoding="utf-8"))["bold_threshold_2std"] if floor_path.exists() else None
         fixed = {k: v for k, v in d.items() if k.startswith("fixed_") or k == "none_drop"}
         best_fixed = max(fixed, key=lambda k: fixed[k]["other_mean"]) if fixed else None
+        bf = fixed.get(best_fixed, {}) if best_fixed else {}
+        prim_ok = bool(bf and bf["mean_diff"] > 0 and bf["p_holm"] < 0.05 and bf["rank_biserial"] > 0.5)
+        coprim_ok = bool(best_fixed and dauc.get(best_fixed, {}).get("mean_diff", 0) > 0)
+        floor_ok = bool(floor2s is not None and bf and abs(bf["mean_diff"]) > floor2s)
         verdict = {
             "best_fixed": best_fixed,
-            "H1a_wa_beats_best_fixed": bool(best_fixed and fixed[best_fixed]["mean_diff"] > 0
-                                            and fixed[best_fixed]["p_holm"] < 0.05 and fixed[best_fixed]["rank_biserial"] > 0.5),
+            "H1a_primary_acc7d": prim_ok,
+            "H1a_coprimary_auc": coprim_ok,
+            "H1a_exceeds_2sigma_noise_floor": floor_ok,
+            "H1a_CONFIRMED": bool(prim_ok and coprim_ok and floor_ok),
+            "delta_acc7d": bf.get("mean_diff"), "delta_auc": dauc.get(best_fixed, {}).get("mean_diff"),
+            "noise_floor_2sigma": floor2s,
             "H1b_wa_beats_permuted": bool("permuted" in d and d["permuted"]["mean_diff"] > 0 and d["permuted"]["p_holm"] < 0.05),
+            "H1b_permuted_all_metrics_positive": bool(
+                d.get("permuted", {}).get("mean_diff", 0) > 0 and dauc.get("permuted", {}).get("mean_diff", 0) > 0
+                and h1.get(f"rate{DECISIVE_RATE}_acc_last24h", {}).get("vs", {}).get("permuted", {}).get("mean_diff", 0) > 0),
             "oracle_gap": d.get("oracle", {}).get("mean_diff"),
+            "n_seeds": h1.get(f"rate{DECISIVE_RATE}_acc_final", {}).get("n_seeds"),
         }
         h1["verdict_decisive"] = verdict
         (OUT / "e3_h1.json").write_text(json.dumps(h1, indent=2, default=float), encoding="utf-8")

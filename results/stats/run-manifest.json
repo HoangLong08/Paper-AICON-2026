@@ -1,6 +1,6 @@
 {
   "experiment": "stats",
-  "git_commit": "b355d0f3d1ced8128d76d3e2242d81e71b2c95ba",
+  "git_commit": "e96ac98b191ecb76008a2ca1188abd7fbb6548fc",
   "git_dirty": true,
   "config_hash": "67157a2c2f75b155",
   "seeds": null,
@@ -8,7 +8,7 @@
     "experiment": "stats",
     "decisive_rate": 2400
   },
-  "timestamp_utc": "2026-09-18T00:51:57.915485+00:00",
+  "timestamp_utc": "2026-09-18T03:23:30.380139+00:00",
   "lib_versions": {
     "python": "3.13.5",
     "numpy": "2.4.2",

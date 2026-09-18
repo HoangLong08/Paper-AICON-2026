@@ -1,17 +1,17 @@
 {
   "experiment": "e3_sched",
-  "git_commit": "bf3add650f3c33f8335cb54e80ea8bab9c59f684",
+  "git_commit": "4aa29fd46986a6b5df7c11cf5622d1d78fdaf8b9",
   "git_dirty": false,
-  "config_hash": "67b90a97711c2beb",
+  "config_hash": "5533dad25ac821d6",
   "seeds": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
   ],
   "config": {
     "experiment": "e3_sched",
@@ -19,14 +19,14 @@
     "passes": "results/e0_orbit/passes_planet.csv",
     "orbit_config": "configs/e0_orbit.yaml",
     "seeds": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
     ],
     "base": {
       "n_clients": 20,
@@ -51,7 +51,8 @@
       "rate_up_ratio": 0.25,
       "overhead_s": 10.0,
       "duration_noise_s": 0.0,
-      "scheduler": "window_aware"
+      "scheduler": "window_aware",
+      "ladder": "prereg"
     },
     "grid": [
       {
@@ -98,120 +99,10 @@
         "tag": "ftk2_r2400",
         "scheduler": "fixed_topk2_q4",
         "rate_down_bps": 2400
-      },
-      {
-        "tag": "wa_r1200",
-        "scheduler": "window_aware",
-        "rate_down_bps": 1200
-      },
-      {
-        "tag": "perm_r1200",
-        "scheduler": "permuted",
-        "rate_down_bps": 1200
-      },
-      {
-        "tag": "none_r1200",
-        "scheduler": "none_drop",
-        "rate_down_bps": 1200
-      },
-      {
-        "tag": "ftk20_r1200",
-        "scheduler": "fixed_topk20_q8",
-        "rate_down_bps": 1200
-      },
-      {
-        "tag": "ftk5_r1200",
-        "scheduler": "fixed_topk5_q4",
-        "rate_down_bps": 1200
-      },
-      {
-        "tag": "ftk2_r1200",
-        "scheduler": "fixed_topk2_q4",
-        "rate_down_bps": 1200
-      },
-      {
-        "tag": "wa_r9600",
-        "scheduler": "window_aware",
-        "rate_down_bps": 9600
-      },
-      {
-        "tag": "perm_r9600",
-        "scheduler": "permuted",
-        "rate_down_bps": 9600
-      },
-      {
-        "tag": "none_r9600",
-        "scheduler": "none_drop",
-        "rate_down_bps": 9600
-      },
-      {
-        "tag": "fq8_r9600",
-        "scheduler": "fixed_q8",
-        "rate_down_bps": 9600
-      },
-      {
-        "tag": "ftk20_r9600",
-        "scheduler": "fixed_topk20_q8",
-        "rate_down_bps": 9600
-      },
-      {
-        "tag": "ftk5_r9600",
-        "scheduler": "fixed_topk5_q4",
-        "rate_down_bps": 9600
-      },
-      {
-        "tag": "wa_r38400",
-        "scheduler": "window_aware",
-        "rate_down_bps": 38400
-      },
-      {
-        "tag": "perm_r38400",
-        "scheduler": "permuted",
-        "rate_down_bps": 38400
-      },
-      {
-        "tag": "none_r38400",
-        "scheduler": "none_drop",
-        "rate_down_bps": 38400
-      },
-      {
-        "tag": "ftk20_r38400",
-        "scheduler": "fixed_topk20_q8",
-        "rate_down_bps": 38400
-      },
-      {
-        "tag": "wa_r2400_n15",
-        "scheduler": "window_aware",
-        "rate_down_bps": 2400,
-        "duration_noise_s": 15
-      },
-      {
-        "tag": "wa_r2400_n30",
-        "scheduler": "window_aware",
-        "rate_down_bps": 2400,
-        "duration_noise_s": 30
-      },
-      {
-        "tag": "wa_r2400_n60",
-        "scheduler": "window_aware",
-        "rate_down_bps": 2400,
-        "duration_noise_s": 60
-      },
-      {
-        "tag": "wam10_r2400_n30",
-        "scheduler": "window_aware_m10",
-        "rate_down_bps": 2400,
-        "duration_noise_s": 30
-      },
-      {
-        "tag": "wam10_r2400_n60",
-        "scheduler": "window_aware_m10",
-        "rate_down_bps": 2400,
-        "duration_noise_s": 60
       }
     ]
   },
-  "timestamp_utc": "2026-09-17T19:29:43.317497+00:00",
+  "timestamp_utc": "2026-09-18T03:13:51.760454+00:00",
   "lib_versions": {
     "python": "3.12.13",
     "numpy": "2.0.2",
@@ -229,12 +120,12 @@
   "kaggle_kernel": "Batch",
   "synthetic": false,
   "smoke": false,
-  "shard": "2/4",
+  "shard": null,
   "features_sha256": "b38b933288920a9c5ead6365270eb5e4b2fe4580a81f0834ffaca3f784701132",
   "passes_sha256": "272422a97e5c16134537290f8069c386cb226b9f66e26d783a4a0422a513aad1",
   "orbit_manifest": "fea7c513faa4f2d476ada22cc3cdf29e892e05ba98a4b162cc45026a7c23f2cb",
-  "n_runs": 60,
-  "grid_hash": "cb21de3ec1ee3ab0",
+  "n_runs": 72,
+  "grid_hash": "b3c1aff2ca193cb1",
   "torch_threads_per_process": 1,
   "workers": 4,
   "cpu_count": 4

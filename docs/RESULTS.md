@@ -43,6 +43,14 @@ Run thật đầu tiên (local, cấu hình quyết định, seed 0, dùng để
 |---|---|---|---|---|
 | 18/09/2026 | `bf3add650f3c` | `p5-e3-s0..s3` (4 shard, 240 run) | acc@7d: window_aware 87,06 ± 2,69 · oracle 87,06 (trùng khít, σ=0) · fixed_q8 84,25 ± 1,86 · permuted 80,62 ± 7,70 · fixed_topk10_q4 24,81 · fixed_topk5_q4 24,59 · fixed_topk2_q4 20,81 · none_drop 14,95 · fixed_topk20_q8 12,68. AUC chuẩn hoá: fixed_q8 **0,820** > window_aware 0,650 > permuted 0,610. last-24h: fixed_q8 **84,83** > window_aware 80,64 > permuted 76,84. Friedman χ²=55,9, p≈0, Kendall W=0,87 | **H1a KHÔNG ĐẠT**: thắng endpoint (+2,81 điểm) nhưng thua AUC (−17,0) và last-24h (−4,19); chênh 2,81 < 2σ sàn nhiễu (5,60, xem E5b). **H1b**: dấu dương cả 3 chỉ số, 8/8 seed. Sàn p_Holm 0,0547 với n=8 ⇒ Amendment 3, đang chạy `p5-e3b-seeds` (seed 8–15) |
 
+### E3b — bổ sung seed 8–15 (Amendment 3), **n = 16, phán quyết cuối của H1**
+
+| Ngày | Commit | Kaggle | Kết quả tại 2,4 kbps, n = 16 seed | Phán quyết |
+|---|---|---|---|---|
+| 18/09/2026 | `4aa29fd46986` (sạch) | `p5-e3b-seeds` (72 run) | acc@7d: window_aware 86,42 ± 2,28 · fixed_q8 84,91 ± 2,18 · permuted 76,75 ± 8,05 · fixed_topk5_q4 25,73 · fixed_topk10_q4 22,39 · fixed_topk2_q4 18,07 · none_drop 15,93 · fixed_topk20_q8 12,72. **wa − fixed_q8**: acc@7d **+1,52** (p_Holm 0,0437, r_rb +0,57) · last-24h **−5,39** (p_Holm 0,0002) · AUC **−18,11** (p_Holm 0,0002). **wa − permuted**: +9,67 / +2,72 / +3,29, p_Holm 0,0002 / 0,0052 / 0,0002 | **H1a KHÔNG XÁC NHẬN.** Đạt ngưỡng ở primary nhưng (i) co-primary AUC và chỉ số ổn định đều **ngược chiều và có ý nghĩa**, (ii) chênh +1,52 điểm < 2σ sàn nhiễu 5,60. **H1b XÁC NHẬN** trên cả ba chỉ số ⇒ cơ chế dự báo cửa sổ có tác dụng thật, nhưng không đủ để vượt một mức lượng tử hoá cố định chọn đúng. Verdict máy: `results/stats/e3_h1.json → verdict_decisive` |
+
+Độ nhạy sai số dự báo cửa sổ (σ giây, 8 seed): σ=0 → 86,4 · σ=15 → 87,1 · σ=30 → 86,3 · σ=60 → 80,8; thêm biên an toàn 10 % phục hồi: σ=30 → 87,3 · σ=60 → 85,9. Cơ chế chịu được sai số tới ~30 s; ở 60 s cần biên an toàn.
+
 Quan sát cơ chế (`results/e3_sched/curves`): `fixed_q8` đạt ~88 % từ ngày 2 rồi tụt còn 84,3 % ngày 7 (drop-from-peak 0,048); mọi mức top-k đạt đỉnh 76–82 % rồi **phân kỳ** về ~20 % (drop 0,55–0,64); `window_aware` lên chậm (50,7 % ngày 1) nhưng drop nhỏ nhất (0,022). `none_drop` chết vì payload 81,5 KB không lọt cap uplink median 25,6 KiB.
 
 ## E4 — Non-IID

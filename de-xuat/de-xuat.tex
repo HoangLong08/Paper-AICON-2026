@@ -47,7 +47,7 @@
 \textbf{\vn{CẬP NHẬT 18/09/2026 -- đã chạy thực nghiệm, ba luận điểm chính của đề xuất này bị dữ liệu bác bỏ.}}
 Toàn bộ E0--E6 đã chạy trên Kaggle (commit + sha256 trong \texttt{docs/RESULTS.md}). Tóm tắt phán quyết:
 \begin{enumerate}[leftmargin=1.4em,itemsep=1pt,topsep=3pt]
-\item \textbf{C1 (lập lịch nén nhận biết cửa sổ) không thắng nén cố định.} Thắng ở accuracy cuối 7 ngày ($+2{,}8$ điểm) nhưng thua ở AUC theo thời gian ($0{,}65$ so với $0{,}82$) và ở trung bình 24 giờ cuối ($80{,}6$ so với $84{,}8$); chênh lệch $2{,}8$ điểm còn nhỏ hơn hai lần sàn nhiễu seed ($5{,}6$ điểm). C1 \emph{có} thắng đối chứng hoán vị lịch, tức cơ chế dự báo cửa sổ không vô nghĩa.
+\item \textbf{C1 (lập lịch nén nhận biết cửa sổ) không thắng nén cố định.} Với 16 seed: thắng ở accuracy cuối 7 ngày ($+1{,}52$ điểm, $p_{\mathrm{Holm}}=0{,}044$) nhưng thua \emph{có ý nghĩa} ở trung bình 24 giờ cuối ($-5{,}39$ điểm) và ở AUC theo thời gian ($-18{,}11$ điểm), cả hai $p_{\mathrm{Holm}}=0{,}0002$; chênh $+1{,}52$ còn nhỏ hơn hai lần sàn nhiễu seed ($5{,}60$ điểm). C1 \emph{có} thắng đối chứng hoán vị lịch trên cả ba chỉ số ($+9{,}67$, $+2{,}72$, $+3{,}29$), tức cơ chế dự báo cửa sổ không vô nghĩa, chỉ là không đủ để vượt một mức lượng tử hoá cố định chọn đúng.
 \item \textbf{C2 (tham số hoá quantum-inspired) cho kết quả âm.} Ở ngân sách tham số khớp nhau, QI-KAN đạt $89{,}4\%$ so với MLP $95{,}1\%$ (tập trung) và $87{,}3\%$ so với $93{,}1\%$ (trong FL).
 \item \textbf{Lời giải hiệu quả nhất lại là thu nhỏ mô hình, không phải lập lịch nén.} Head tuyến tính 5.130 tham số ($20{,}5$ KB) lọt thẳng cửa sổ uplink trung vị ($25{,}6$ KiB) nên không cần nén, và đạt $93{,}7\%$ -- cao hơn mọi cấu hình QI-KAN và mọi scheduler.
 \end{enumerate}

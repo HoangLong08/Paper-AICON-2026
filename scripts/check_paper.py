@@ -35,7 +35,7 @@ def strip_comments(text: str) -> str:
 
 
 def main() -> int:
-    files = [Path(a) for a in sys.argv[1:]] or [*(ROOT / "paper").rglob("*.tex"), ROOT / "de-xuat" / "de-xuat.tex"]
+    files = [Path(a).resolve() for a in sys.argv[1:]] or [*(ROOT / "paper").rglob("*.tex"), ROOT / "de-xuat" / "de-xuat.tex"]
     n_bad = 0
     for f in files:
         if not f.exists():
@@ -45,7 +45,8 @@ def main() -> int:
             for pat, why in FORBIDDEN:
                 if re.search(pat, ln, flags=re.IGNORECASE):
                     n_bad += 1
-                    print(f"{f.relative_to(ROOT)}:{i}: [{why}] {ln.strip()[:100]}")
+                    rel = f.relative_to(ROOT) if f.is_relative_to(ROOT) else f
+                    print(f"{rel}:{i}: [{why}] {ln.strip()[:100]}")
     print(f"{'PASS' if n_bad == 0 else 'FAIL'}: {n_bad} vi phạm trong {len(files)} file")
     return 1 if n_bad else 0
 
