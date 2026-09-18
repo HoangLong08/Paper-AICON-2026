@@ -19,6 +19,10 @@ from pathlib import Path
 
 import matplotlib
 
+# matplotlib nhúng CreationDate vào PDF -> sinh lại cùng dữ liệu vẫn ra file khác
+# byte, làm `git status` bẩn và không kiểm được tính tái lập. Ghim mốc thời gian.
+os.environ.setdefault("SOURCE_DATE_EPOCH", "0")
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
