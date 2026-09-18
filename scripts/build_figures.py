@@ -64,20 +64,23 @@ def best_fixed(cur: pd.DataFrame) -> str | None:
     return fx.idxmax() if len(fx) else None
 
 
-def _band(ax, g: pd.DataFrame, x: str, label: str, color: str, xscale=1.0):
+def _band(ax, g: pd.DataFrame, x: str, label: str, color: str, xscale=1.0, smooth_h: int = 6):
+    """Nền mờ = trung bình theo seed ở từng mốc giờ; đường đậm = trung bình trượt
+    `smooth_h` giờ của chính chuỗi đó (chỉ để đọc được, không thay số)."""
     piv = g.pivot_table(index=x, columns="seed", values="acc")
     xs = piv.index.to_numpy() * xscale
-    ax.fill_between(xs, piv.min(1) * 100, piv.max(1) * 100, color=color, alpha=0.15, linewidth=0)
-    ax.plot(xs, piv.mean(1) * 100, color=color, label=label)
-    return xs[-1], float(piv.mean(1).iloc[-1] * 100)
+    mean = piv.mean(1) * 100
+    ax.plot(xs, mean, color=color, linewidth=0.5, alpha=0.30)
+    ax.plot(xs, mean.rolling(smooth_h, center=True, min_periods=1).mean(), color=color, label=label)
+    return xs[-1], float(mean.iloc[-1])
 
 
 def fig_e3_time(cur: pd.DataFrame) -> None:
     cur = cur[cur.duration_noise_s.fillna(0) == 0]
     rates = sorted(cur.rate_down_bps.unique())
-    fig, axes = plt.subplots(1, len(rates), figsize=(7.0, 2.2), sharey=True)
+    fig, axes = plt.subplots(1, len(rates), figsize=(7.16, 2.1), sharey=True)
     axes = np.atleast_1d(axes)
-    for ax, r in zip(axes, rates):
+    for i, (ax, r) in enumerate(zip(axes, rates)):
         sub = cur[cur.rate_down_bps == r]
         bf = best_fixed(sub)
         for role in ("none_drop", "best_fixed", "permuted", "window_aware"):
@@ -87,14 +90,17 @@ def fig_e3_time(cur: pd.DataFrame) -> None:
                 continue
             label, color = SERIES[role]
             if role == "best_fixed":
-                label = f"Best fixed ({sched.removeprefix('fixed_')})"
+                ax.text(0.03, 0.965, f"best fixed: {sched.removeprefix('fixed_')}", transform=ax.transAxes,
+                        fontsize=6, color=color, va="top")
             _band(ax, g.assign(t_d=g.t_s / 86400), "t_d", label, color)
-        ax.set_title(f"downlink {r/1000:g} kbps", color=INK, fontsize=8)
+        ax.set_title(f"{r/1000:g} kbps downlink", color=INK, fontsize=8)
         ax.set_xlabel("simulated time (days)")
-        ax.legend(loc="lower right", fontsize=6)
+        ax.set_ylim(0, 100)
+        ax.set_xticks([0, 2, 4, 6])
+        if i == len(rates) - 1:
+            ax.legend(loc="lower right", fontsize=5.5, labelspacing=0.25, handlelength=1.2)
     axes[0].set_ylabel("test accuracy (%)")
-    synth = " [PLACEHOLDER: synthetic]" if cur.synthetic.any() else ""
-    fig.suptitle(f"E3: global-model accuracy vs. simulated time (mean, band = min–max over seeds){synth}", fontsize=8, color=INK)
+    fig.subplots_adjust(wspace=0.08)
     fig.savefig(OUT / "fig_e3_time.pdf"); fig.savefig(OUT / "fig_e3_time.png")
     plt.close(fig)
 

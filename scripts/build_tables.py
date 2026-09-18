@@ -104,14 +104,59 @@ def table_e5c() -> str | None:
         return None
     s = pd.read_csv(p)
     ph = " [PLACEHOLDER: synthetic]" if _is_synthetic("e5_controls") else ""
+    cap_up = None
+    capf = RES / "e0_orbit" / "capacity_table.csv"
+    if capf.exists():
+        c = pd.read_csv(capf)
+        row = c[c.rate_down_bps == 2400]
+        if len(row):
+            cap_up = int(row.cap_up_median_B.iloc[0])
+    capnote = (f" The median uplink window at this rate carries {cap_up/1024:.1f}\\,KiB, so a payload below that line "
+               f"needs no compression at all.") if cap_up else ""
     L = ["\\begin{table}[t]\\centering", f"\\caption{{E5c: matched-parameter control inside the FL simulation "
-         f"(2.4 kbps, FedBuff, Dirichlet 0.5): test accuracy (\\%) after 7 days.{ph}}}", "\\label{tab:e5c}",
-         "\\begin{tabular}{llrr}\\toprule", "Family & Budget & No compression & Window-aware \\\\ \\midrule"]
-    for (fam, b), g in s.groupby(["family", "budget"]):
+         f"(2.4 kbps, FedBuff, Dirichlet 0.5): test accuracy (\\%) after 7 simulated days, and the fp32 payload of one "
+         f"model update.{capnote}{ph}}}", "\\label{tab:e5c}",
+         "\\begin{tabular}{llrrr}\\toprule",
+         "Family & Params & Payload (KB) & No compression & Window-aware \\\\ \\midrule"]
+    # Cấu hình mặc định (QI-KAN 19,5k) chạy ở E3 chứ không ở lưới E5 -> lấy sang cho đủ bảng
+    e3 = pd.read_csv(STATS / "e3_summary.csv") if (STATS / "e3_summary.csv").exists() else None
+
+    def _from_e3(sched):
+        if e3 is None:
+            return None
+        r = e3[(e3.rate_down_bps == 2400) & (e3.noise == 0) & (e3.scheduler == sched)]
+        return (float(r.acc_final_mean.iloc[0]), float(r.acc_final_std.iloc[0])) if len(r) else None
+
+    for (fam, b), g in sorted(s.groupby(["family", "budget"]), key=lambda kv: kv[0][1]):
         def cell(sc):
             r = g[g.scheduler == sc]
-            return _pm(r.acc_final_mean.iloc[0], r.acc_final_std.iloc[0]) if len(r) else "--"
-        L.append(f"{FAM_LABEL.get(fam, fam)} & {int(b/1000)}k & {cell('none_drop')} & {cell('window_aware')} \\\\")
+            if len(r):
+                return _pm(r.acc_final_mean.iloc[0], r.acc_final_std.iloc[0])
+            if fam == "qikan" and b == 19500:
+                v = _from_e3(sc)
+                if v:
+                    return _pm(*v)
+            return "--"
+        by = float(g.bytes_fp32.iloc[0])
+        L.append(f"{FAM_LABEL.get(fam, fam)} & {int(by/4):,} & {by/1000:.1f} & {cell('none_drop')} & {cell('window_aware')} \\\\")
+    L += ["\\bottomrule\\end{tabular}\\end{table}"]
+    return "\n".join(L)
+
+
+def table_e6() -> str | None:
+    p = STATS / "e6_summary.csv"
+    if not p.exists():
+        return None
+    s = pd.read_csv(p)
+    L = ["\\begin{table}[t]\\centering",
+         "\\caption{E6 (\\textbf{exploratory}, preregistration Amendment 2; not used to support H1): extending the "
+         "compression ladder with dense 4-bit quantisation. Test accuracy (\\%) after 7 simulated days, mean $\\pm$ std over seeds.}",
+         "\\label{tab:e6}", "\\begin{tabular}{llrr}\\toprule",
+         "Rate & Configuration & Acc. (\\%) & Drop from peak (pts) \\\\ \\midrule"]
+    for r, g in s.groupby("rate_down_bps"):
+        for _, row in g.sort_values("acc_final_mean", ascending=False).iterrows():
+            L.append(f"{r/1000:g} kbps & {row.tag} & {_pm(row.acc_final_mean, row.acc_final_std)} & "
+                     f"{row.acc_drop_mean*100:.1f} \\\\")
     L += ["\\bottomrule\\end{tabular}\\end{table}"]
     return "\n".join(L)
 
@@ -134,7 +179,7 @@ def table_e0() -> str | None:
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, fn in (("e0", table_e0), ("e1", table_e1), ("e3", table_e3), ("e5c", table_e5c)):
+    for name, fn in (("e0", table_e0), ("e1", table_e1), ("e3", table_e3), ("e5c", table_e5c), ("e6", table_e6)):
         t = fn()
         if t is None:
             print(f"[skip] {name}: chưa có stats")
