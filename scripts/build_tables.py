@@ -73,7 +73,7 @@ def table_e3() -> str | None:
     ph = " [PLACEHOLDER: synthetic]" if _is_synthetic("e3_sched") else ""
     why = "" if can_bold else " No cell is bolded: the seed noise floor (E5b) or the Holm-corrected tests (E3) are not yet available."
     rates = sorted(s.rate_down_bps.unique())
-    L = ["\\begin{table*}[t]\\centering",
+    L = ["\\begin{table}[t]\\centering",
          f"\\caption{{E3: test accuracy (\\%) of the global model after 7 simulated days, mean $\\pm$ std over seeds, "
          f"by compression scheduler and downlink rate (uplink = 1/4). Bold: window-aware differs from the row by more than "
          f"$2\\sigma$ of the seed noise floor and $p_{{\\mathrm{{Holm}}}}<0.05$.{why}{ph}}}", "\\label{tab:e3}",
@@ -95,7 +95,7 @@ def table_e3() -> str | None:
                     bold = abs(t["mean_diff"]) > floor["bold_threshold_2std"] and t["p_holm"] < 0.05 and t["mean_diff"] > 0
             cells.append(_pm(m, sd, bold))
         L.append(f"{SCHED_LABEL.get(sc, sc)} & " + " & ".join(cells) + " \\\\")
-    L += ["\\bottomrule\\end{tabular}\\end{table*}"]
+    L += ["\\bottomrule\\end{tabular}\\end{table}"]
     return "\n".join(L)
 
 
@@ -169,6 +169,10 @@ def table_h1() -> str | None:
          "\\label{tab:h1}", "\\begin{tabular}{lrrrrr}\\toprule",
          "Compared with & $\\Delta$ acc@7d & 95\\% CI & $p_{\\mathrm{Holm}}$ & $r_{\\mathrm{rb}}$ & $\\Delta$ AUC \\\\ \\midrule"]
     auc = h.get(f"rate{DECISIVE_RATE}_acc_auc_norm", {}).get("vs", {})
+
+    def sg(x: float) -> str:  # số có dấu vào math mode, nếu không "-" in thành dấu nối
+        return f"${x:+.2f}$"
+
     for k in order:
         v = h[key]["vs"].get(k)
         if not v:
@@ -176,9 +180,9 @@ def table_h1() -> str | None:
         ci = v["ci95_mean_diff"]
         ph = "--" if v["p_holm"] != v["p_holm"] else f"{v['p_holm']:.4f}"
         da = auc.get(k, {}).get("mean_diff")
-        L.append(f"{SCHED_LABEL.get(k, k)} & {v['mean_diff']*100:+.2f} & "
-                 f"[{ci[0]*100:+.2f}, {ci[1]*100:+.2f}] & {ph} & {v['rank_biserial']:+.2f} & "
-                 f"{'--' if da is None else f'{da*100:+.2f}'} \\\\")
+        L.append(f"{SCHED_LABEL.get(k, k)} & {sg(v['mean_diff']*100)} & "
+                 f"[{sg(ci[0]*100)}, {sg(ci[1]*100)}] & {ph} & {sg(v['rank_biserial'])} & "
+                 f"{'--' if da is None else sg(da*100)} \\\\")
     L += ["\\bottomrule\\end{tabular}\\end{table}"]
     return "\n".join(L)
 
@@ -354,22 +358,24 @@ def macros() -> str | None:
             "% Mọi con số trong văn xuôi của main.tex phải đi qua một macro ở đây.\n" + body)
 
 
-# Bảng một cột của IEEEtran chỉ rộng ~252pt; ở cỡ chữ mặc định cả sáu bảng đều
-# tràn. Thu cỡ chữ + khoảng cột NGAY TẠI NGUỒN SINH để bản build không cần sửa tay.
-TIGHT = "\\footnotesize\\setlength{\\tabcolsep}{3.5pt}"
+# Springer LNCS (llncs) một cột, khối chữ rộng 12,2 cm (~347pt). Bảng đặt cỡ
+# \small (9pt, bằng cỡ caption) như bản in LNCS; bảng rộng nhất (H1, E4) vẫn tràn
+# ở khoảng cột mặc định nên thu khoảng cột NGAY TẠI NGUỒN SINH để bản build không
+# cần sửa tay.
+TIGHT = "\\small\\setlength{\\tabcolsep}{4pt}"
 
 
 def _fit_column(tex: str) -> str:
-    """Chỉ áp cho `table` một cột; `table*` (E3) đã đủ rộng nên giữ nguyên.
+    """Áp cho mọi bảng: LNCS không có `table*`, mọi bảng rộng bằng khối chữ.
 
     `adjustbox` với `max width` chỉ THU khi tràn, không phóng bảng hẹp lên, nên
-    bảng nào vừa cột thì giữ nguyên cỡ chữ footnotesize.
+    bảng nào vừa khối chữ thì giữ nguyên cỡ \\small.
     """
     head = "\\begin{table}[t]\\centering"
     if not tex.startswith(head):
         return tex
     tex = tex.replace(head, head + "\n" + TIGHT, 1)
-    tex = tex.replace("\\begin{tabular}", "\\adjustbox{max width=\\columnwidth}{%\n\\begin{tabular}", 1)
+    tex = tex.replace("\\begin{tabular}", "\\adjustbox{max width=\\textwidth}{%\n\\begin{tabular}", 1)
     return tex.replace("\\end{tabular}\\end{table}", "\\end{tabular}}\\end{table}", 1)
 
 

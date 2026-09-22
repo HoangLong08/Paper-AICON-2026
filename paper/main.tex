@@ -4,15 +4,43 @@
 % trong tables/macros.tex (cũng sinh tự động).
 % CẤM gõ số bằng tay (docs/preregistration.md, IRON RULE 1 & 3).
 % Build: latexmk -pdf main.tex   Cổng trước khi nộp: python scripts/check_paper.py
-\documentclass[conference]{IEEEtran}
+% Định dạng: Springer LNCS (llncs v2.26 + splncs04, kèm sẵn trong paper/), theo
+% bản mẫu nhận được (main.pdf ở gốc repo): runningheads.
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{graphicx,booktabs,amsmath,amssymb,url,adjustbox}
+% Khối chữ LNCS hẹp: không có microtype thì ba đoạn tràn lề 1--4pt.
+\usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figures/}}
 \input{tables/macros}
 
-\title{Window-Aware Compression for Federated Learning over LEO Constellations:\\An Open Harness and a Preregistered Benchmark}
-\author{\IEEEauthorblockN{Nguyen Vo Hoang Long}}
+% Hiện tên tác giả. Nếu venue bình duyệt kín hai chiều (double-blind, như bản
+% mẫu "Anonymous Submission") thì đổi thành \anonymoustrue trước khi nộp.
+\newif\ifanonymous
+\anonymousfalse
+
+\title{Window-Aware Compression for Federated Learning over LEO Constellations: An Open Harness and a Preregistered Benchmark}
+\titlerunning{Window-Aware Compression for FL over LEO Constellations}
+\ifanonymous
+  \author{Anonymous Submission}
+  \authorrunning{Anonymous Submission}
+  \institute{Paper ID (to be assigned)}
+\else
+  % Thứ tự tác giả và email khớp bản thông tin tác giả nhận ngày 21/09/2026.
+  % Họ đặt sau tên: Nguyen / Do / Nguyen là họ.
+  \author{Vo Hoang Long Nguyen\inst{1} \and
+    Phuc Hao Do\inst{1} \and
+    Nang Hung Van Nguyen\inst{2}}
+  % LNCS: viết tắt tên riêng ở running head, quá hai tác giả thì dùng "et al."
+  \authorrunning{V.H.L. Nguyen et al.}
+  \institute{Danang Architecture University, Da Nang, Vietnam\\
+    \email{longnguyen.080400@gmail.com}, \email{haodp.ai@gmail.com}
+    \and
+    University of Science and Technology, Da Nang, Vietnam\\
+    \email{nguyenvan@dut.udn.vn}}
+\fi
 
 \begin{document}
 \maketitle
@@ -22,35 +50,32 @@ Federated learning over low Earth orbit (LEO) constellations is limited less by
 on-board compute than by the number of bytes that fit through one ground-station
 visibility window. We release an open harness that turns public two-line element
 sets into a deterministic pass schedule via SGP4 and drives a federated training
-loop over it, and we use the harness to run a preregistered benchmark of
-compression scheduling on EuroSAT with frozen ResNet18 features. The benchmark
-compares \nSchedulers{} schedulers across four link rates, with
-\nSeedsDecisive{} seeds at the decisive rate, paired Wilcoxon tests with Holm
-correction, and a seed noise floor measured before any comparison. Three results
-follow, and two of them are negative. First, a window-aware scheduler that sizes
-each update to the predicted window beats the best fixed compression level on
-the primary endpoint by \dAccFixedQEight{} accuracy points
-($p_{\mathrm{Holm}}=\pHolmFixedQEight$) but loses on the co-primary
-time-averaged criterion by \dAucFixedQEight{} points
-($p_{\mathrm{Holm}}=\pHolmAucFixedQEight$), and the primary gap is smaller than
-twice the seed noise floor of \seedFloorTwoSigma{} points, so the preregistered
-success criterion is not met. The mechanism itself is real: against a
-schedule-permutation control the same scheduler wins on all three criteria
+loop over it, and use it to run a preregistered benchmark of compression
+scheduling on EuroSAT with frozen ResNet18 features: \nSchedulers{} schedulers,
+four link rates, \nSeedsDecisive{} seeds at the decisive rate, Holm-corrected
+paired Wilcoxon tests, and a seed noise floor measured before any comparison.
+Two of the three results are negative. First, a window-aware scheduler that
+sizes each update to the predicted window beats the best fixed compression level
+on the primary endpoint by \dAccFixedQEight{} accuracy points
+($p_{\mathrm{Holm}}=\pHolmFixedQEight$) but loses the co-primary time-averaged
+criterion by \dAucFixedQEight{} points
+($p_{\mathrm{Holm}}=\pHolmAucFixedQEight$), and the primary gap is below the
+\seedFloorTwoSigma{}-point seed noise floor, so the preregistered success
+criterion is not met. The mechanism itself is real: against a
+schedule-permutation control the scheduler wins on all three criteria
 (\dAccPermuted{}, \dAucPermuted{}, \dLastDayPermuted{} points). Second, a
 quantum-inspired closed-form edge parameterisation reaches
 \accQikanCentral{}\,\% against \accMlpCentral{}\,\% for a multilayer perceptron
-at a matched parameter budget, a negative result we report as such. Third, and
-most usefully for practice, a linear head of \paramsLinear{} parameters
-(\payloadLinearKB{}\,KB) already fits the median uplink window of
-\capUpMedianKiB{}\,KiB, needs no compression at all, and reaches
+at a matched parameter budget. Third, and most useful in practice, a linear head
+of \paramsLinear{} parameters (\payloadLinearKB{}\,KB) fits the
+\capUpMedianKiB{}\,KiB median uplink window uncompressed and reaches
 \accLinearWa{}\,\%, above every scheduler and every larger head we tested.
 Shrinking the model to the window beats scheduling compression into it.
-\end{abstract}
 
-\begin{IEEEkeywords}
-federated learning, LEO satellite constellations, model compression, non-terrestrial
-networks, reproducibility, negative results
-\end{IEEEkeywords}
+\keywords{Federated learning \and LEO satellite constellations \and Model
+compression \and Non-terrestrial networks \and Reproducibility \and Negative
+results.}
+\end{abstract}
 
 \section{Introduction}
 
@@ -181,7 +206,7 @@ statistics over seven simulated days.
 
 \input{tables/tab_e0}
 \begin{figure}[t]\centering
-  \includegraphics[width=\columnwidth]{fig_e0_pass.pdf}
+  \includegraphics[width=0.7\textwidth]{fig_e0_pass.pdf}
   \caption{Pass-duration distribution over 7 simulated days (elevation mask $10^\circ$, 4 ground stations), for the real Planet snapshot and the synthetic Walker-Star constellation.}
   \label{fig:e0}
 \end{figure}
@@ -352,11 +377,11 @@ decisive rate gives $\chi^2 = \friedmanChisq$ with Kendall's
 $W = \friedmanW$, so the arms are clearly not interchangeable.
 
 \input{tables/tab_e3}
-\begin{figure*}[t]\centering
+\begin{figure}[t]\centering
   \includegraphics[width=\textwidth]{fig_e3_time.pdf}
   \caption{Accuracy against simulated time at four downlink rates, mean over seeds with a 6-hour rolling mean drawn over the raw seed mean. The best fixed level is named in each panel. At 2.4 kbps the fixed level climbs faster and holds a higher time-average, while the window-aware arm starts slowly and ends marginally higher; at 38.4 kbps the constraint disappears and the arms coincide. Top-$k$ levels peak and then diverge.}
   \label{fig:e3time}
-\end{figure*}
+\end{figure}
 
 \input{tables/tab_h1}
 
@@ -406,7 +431,7 @@ Fig.~\ref{fig:e3bytes} makes the same point on the byte axis, which is the axis
 the design argument is about.
 
 \begin{figure}[t]\centering
-  \includegraphics[width=\columnwidth]{fig_e3_bytes.pdf}
+  \includegraphics[width=0.7\textwidth]{fig_e3_bytes.pdf}
   \caption{Accuracy against cumulative transmitted bytes at the decisive rate of 2.4 kbps, mean over seeds with the seed min-max band shaded. Spending fewer bytes per pass buys more passes, so the arms separate by byte efficiency rather than by wall-clock alone.}
   \label{fig:e3bytes}
 \end{figure}
@@ -429,7 +454,7 @@ head merely adds parameters. It answered a more useful question instead.
 
 \input{tables/tab_e5c}
 \begin{figure}[t]\centering
-  \includegraphics[width=\columnwidth]{fig_e5c.pdf}
+  \includegraphics[width=0.7\textwidth]{fig_e5c.pdf}
   \caption{Payload of one model update against accuracy after 7 simulated days at 2.4 kbps. The shaded region is the payload that fits the median uplink window. Exactly one head family lies inside it, and it is also the most accurate; for that family the scheduler has almost nothing left to do.}
   \label{fig:e5c}
 \end{figure}
@@ -561,8 +586,7 @@ mechanism control, and three verdicts of which two are negative. We think the
 benchmark and the harness outlast the verdicts, and that reporting the verdicts
 as they came out is what makes the benchmark worth reusing.
 
-\section*{Reproducibility}
-
+\subsubsection*{Reproducibility.}
 The harness, configurations, preregistration with all three amendments, and the
 experiment log are released together. Every reported number is generated from
 the result files by the table and figure scripts, and no number in this text is
@@ -573,6 +597,6 @@ identifier of the notebook that produced it, and the frozen feature cache is
 pinned by SHA-256. A string gate blocks overclaiming language, including any
 statement of quantum benefit, before submission.
 
-\bibliographystyle{IEEEtran}
+\bibliographystyle{splncs04}
 \bibliography{refs}
 \end{document}

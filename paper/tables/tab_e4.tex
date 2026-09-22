@@ -1,8 +1,8 @@
 \begin{table}[t]\centering
-\footnotesize\setlength{\tabcolsep}{3.5pt}
+\small\setlength{\tabcolsep}{4pt}
 \caption{E4: label-skew sweep (2.4 kbps, FedBuff, QI-KAN). Test accuracy (\%) after 7 simulated days. JSD is the mean Jensen--Shannon divergence between a client's label distribution and the global one. The fixed baseline here was preregistered as top-20\% q8, which E3 later showed to be the weakest level; this table therefore shows only that window-aware beats a weak fixed baseline.}
 \label{tab:e4}
-\adjustbox{max width=\columnwidth}{%
+\adjustbox{max width=\textwidth}{%
 \begin{tabular}{lrrrr}\toprule
 Partition & JSD & No compression & Fixed top-20\% q8 & Window-aware \\ \midrule
 Dirichlet $\alpha=0.1$ & 0.357 & 16.47 $\pm$ 3.72 & 9.76 $\pm$ 5.42 & 82.22 $\pm$ 5.79 \\

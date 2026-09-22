@@ -32,6 +32,10 @@ ROOT = Path(__file__).resolve().parents[1]
 RES = Path(os.environ.get("P5_RESULTS", ROOT / "results"))
 OUT = Path(os.environ.get("P5_FIGURES", ROOT / "paper" / "figures"))
 
+# Khối chữ Springer LNCS (llncs) rộng 12,2 cm. Hình nhiều panel vẽ đúng bề rộng
+# này để chèn tỉ lệ 1:1; hình đơn giữ 3,4 in và chèn ở 0,7\textwidth (~1:1).
+LNCS_TEXTWIDTH_IN = 12.2 / 2.54
+
 INK, INK2, GRID = "#0b0b0b", "#52514e", "#e6e5e0"
 SERIES = {  # vai trò -> (nhãn, màu). Thứ tự slot cố định: blue, orange, aqua
     "window_aware": ("Window-aware (C1)", "#2a78d6"),
@@ -82,7 +86,7 @@ def _band(ax, g: pd.DataFrame, x: str, label: str, color: str, xscale=1.0, smoot
 def fig_e3_time(cur: pd.DataFrame) -> None:
     cur = cur[cur.duration_noise_s.fillna(0) == 0]
     rates = sorted(cur.rate_down_bps.unique())
-    fig, axes = plt.subplots(1, len(rates), figsize=(7.16, 2.1), sharey=True)
+    fig, axes = plt.subplots(1, len(rates), figsize=(LNCS_TEXTWIDTH_IN, 2.0), sharey=True)
     axes = np.atleast_1d(axes)
     for i, (ax, r) in enumerate(zip(axes, rates)):
         sub = cur[cur.rate_down_bps == r]
@@ -98,15 +102,17 @@ def fig_e3_time(cur: pd.DataFrame) -> None:
                 ax.text(0.03, 0.965, f"best fixed: {nice}", transform=ax.transAxes,
                         fontsize=6, color=color, va="top")
             _band(ax, g.assign(t_d=g.t_s / 86400), "t_d", label, color)
-        ax.set_title(f"{r/1000:g} kbps downlink", color=INK, fontsize=8)
-        ax.set_xlabel("simulated time (days)")
+        # panel chỉ rộng ~1,1 in ở khổ LNCS: nhãn dài chồng lên panel bên cạnh,
+        # nên tiêu đề chỉ ghi rate (caption nói rõ là downlink, thời gian mô phỏng)
+        ax.set_title(f"{r/1000:g} kbps", color=INK, fontsize=8)
+        ax.set_xlabel("time (days)")
         ax.set_ylim(0, 100)
         ax.set_xticks([0, 2, 4, 6])
     axes[0].set_ylabel("test accuracy (%)")
     # legend chung dưới hàng panel: đặt trong panel nào cũng đè lên đường cong ở
     # ít nhất một rate, vì bốn panel có hình dạng khác hẳn nhau.
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", bbox_to_anchor=(0.5, -0.04), ncol=len(l),
+    fig.legend(h, l, loc="upper center", bbox_to_anchor=(0.5, -0.08), ncol=len(l),
                fontsize=6, handlelength=1.4, columnspacing=1.4)
     fig.subplots_adjust(wspace=0.08)
     fig.savefig(OUT / "fig_e3_time.pdf"); fig.savefig(OUT / "fig_e3_time.png")

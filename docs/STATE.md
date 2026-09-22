@@ -22,7 +22,7 @@ Phát hiện phụ có giá trị: top-k sparsification **phân kỳ muộn** (�
 
 ## Bản thảo paper — ĐÃ VIẾT XONG (18/09/2026)
 
-`paper/main.tex` đầy đủ, build ra **8 trang IEEE conference**, 0 overfull, 0 tham chiếu thiếu, `check_paper.py` **PASS**. Khung đã đảo theo phán quyết: **C3 (harness) → C1 (kết quả hỗn hợp có kiểm soát) → C2 (phát hiện âm)**, cộng mục riêng cho "model-fits-window" (E5c) là kết quả mạnh nhất.
+`paper/main.tex` đầy đủ, **đã chuyển sang Springer LNCS (21/09/2026)** theo bản mẫu nhận được (`main.pdf` ở gốc repo): `llncs` [runningheads] + `splncs04`, hiện tên 3 tác giả (Vo Hoang Long Nguyen, Phuc Hao Do — Danang Architecture University; Nang Hung Van Nguyen — University of Science and Technology; nộp double-blind thì đổi `\anonymoustrue`), abstract rút còn 248 từ (giới hạn LNCS 150–250). Build ra **16 trang LNCS** (bản IEEE cũ: 8 trang hai cột), 0 overfull, 0 tham chiếu thiếu, `check_paper.py` **PASS**. `llncs.cls` v2.26 và `splncs04.bst` nằm sẵn trong `paper/`. Khung đã đảo theo phán quyết: **C3 (harness) → C1 (kết quả hỗn hợp có kiểm soát) → C2 (phát hiện âm)**, cộng mục riêng cho "model-fits-window" (E5c) là kết quả mạnh nhất.
 
 - Tiêu đề đổi thành *Window-Aware Compression for Federated Learning over LEO Constellations: An Open Harness and a Preregistered Benchmark*. **Bỏ "Quantum-Inspired" khỏi tiêu đề** cho khớp tiền lệ paper #3 và cho khớp việc C2 là phát hiện âm. Muốn giữ tiêu đề cũ thì sửa `\title` trong `paper/main.tex`.
 - Dùng đủ 7 bảng + 4 hình (thêm `fig_e5c` mới).
@@ -33,7 +33,7 @@ Build: `cd paper && latexmk -pdf main.tex`. Sinh lại dẫn xuất: `python scr
 
 ## Việc kế tiếp
 
-1. **Chọn venue và xác nhận giới hạn trang.** Bản hiện tại là 8 trang gồm tài liệu tham khảo. Nếu workshop 6 trang: cắt theo thứ tự E6 (§VI-F) → E4 (§VI-E) → gộp Related Work.
+1. **Xác nhận giới hạn trang của venue (LNCS).** Bản hiện tại là 16 trang LNCS gồm tài liệu tham khảo; bản mẫu nhận được dài 12 trang. Nếu giới hạn 12 trang: cắt theo thứ tự E6 (§6.6) → E4 (§6.5) → gộp Related Work.
 2. Chạy `/ars-reviewer` nội bộ trên `paper/main.pdf` trước khi nộp.
 3. Rà lại phần "Reproducibility": trước khi nộp phải thay bằng URL repo thật (hiện chỉ nói "released together", chưa có link).
 4. Cân nhắc đọc nguyên văn TR 38.821 nếu reviewer mảng NTN đòi tham số link budget; hiện chỉ trích làm bối cảnh.

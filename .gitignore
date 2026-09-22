@@ -25,3 +25,6 @@ notebooks/
 results/_smoke*/
 
 results/_local*
+
+# Goi nguon gui Overleaf: sinh lai bang scripts/make_overleaf_zip.py
+paper-overleaf.zip
