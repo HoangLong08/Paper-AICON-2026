@@ -182,4 +182,39 @@ def test_run_job_same_sha_alone_or_after_other_job(tmp_path):
         after = pool.apply(_child, ([b, a],))[1]
     assert alone == after
     row = json.loads((tmp_path / "curves" / "window_aware_s1.json").read_text(encoding="utf-8"))
-    assert row["fp_env_MKL_CBWR"] == "AVX2,STRICT" and row["curve_sha256"] == alone
+    assert row["fp_env_MKL_CBWR"] == "COMPATIBLE,STRICT" and row["curve_sha256"] == alone
+
+
+def _mini_plan(tmp_path, ref_sha):
+    job = _job(tmp_path, "window_aware", 1)
+    run = dict(job["run"], orbit_config="configs/e0_orbit.yaml")
+    plan = {"out": str(tmp_path / "out"), "canary": ["c_s1"], "canary_ref": {"c_s1": ref_sha},
+            "cfgs": {"c": run}, "jobs": {"c_s1": {"rid": "c_s1", "cfg_hash": "c", "seed": 1, "tags": ["canary"],
+                                                    "est_s": 10.0},
+                                         "x_s0": {"rid": "x_s0", "cfg_hash": "c", "seed": 0, "tags": ["x"], "est_s": 10.0}},
+            "shards": {"t0": {"jobs": ["x_s0"]}}}
+    p = tmp_path / "plan.json"
+    p.write_text(json.dumps(plan), encoding="utf-8")
+    return p
+
+
+@pytest.mark.parametrize("match", [True, False])
+def test_canary_reference_gate(tmp_path, match):
+    import subprocess
+    import sys
+    # sha thật của canary: chạy một lần để lấy
+    ctx = mp.get_context("spawn")
+    with ctx.Pool(1, maxtasksperchild=1) as pool:
+        sha = pool.apply(_child, ([_job(tmp_path, "window_aware", 1)],))[0]
+    p = _mini_plan(tmp_path, sha if match else "0" * 64)
+    out = tmp_path / "out"
+    r = subprocess.run([sys.executable, "-W", "ignore", str(ROOT / "scripts" / "run_fl.py"), "--plan", str(p),
+                        "--shard", "t0", "--synthetic", "600", "--workers", "1", "--out", str(out)],
+                       cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if match:
+        assert r.returncode == 0, r.stdout[-2000:] + r.stderr[-2000:]
+        assert (out / "curves" / "x_s0.json").exists() and (out / "metrics_t0.csv").exists()
+    else:
+        assert r.returncode == 3, r.stdout[-2000:] + r.stderr[-2000:]
+        assert (out / "CANARY_MISMATCH_t0.json").exists()
+        assert not list((out / "curves").glob("*.json"))

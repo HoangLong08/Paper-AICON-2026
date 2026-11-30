@@ -42,6 +42,14 @@ def main() -> None:
         if not src.is_dir():
             print(f"[warn] {slug_dir.name}: không có results/j/runs")
             continue
+        if list(src.glob("CANARY_MISMATCH_*.json")):
+            print(f"[SKIP] {slug_dir.name}: canary lệch tham chiếu -> không dùng dữ liệu")
+            continue
+        bad_ref = [js.stem for js in (src / "curves").glob("*.json") if js.stem in plan.get("canary_ref", {})
+                   and json.loads(js.read_text(encoding="utf-8"))["curve_sha256"] != plan["canary_ref"][js.stem]]
+        if bad_ref:
+            print(f"[SKIP] {slug_dir.name}: canary {bad_ref} khác sha tham chiếu -> không dùng dữ liệu")
+            continue
         for m in src.glob("run-manifest_*.json"):
             shutil.copy2(m, RUNS / "manifests" / f"{slug_dir.name}__{m.name}")
         for js in sorted((src / "curves").glob("*.json")):

@@ -346,8 +346,10 @@ def build(cfg_dir: Path, workers: int, target_h: float) -> dict:
     for w in sorted({j["wave"] for j in jobs.values()}):
         keys = [r for r, j in jobs.items() if j["wave"] == w and r not in canary and r not in rep_keys]
         shards.update(pack(keys, cost, workers, target_h * 3600, f"w{w}"))
+    ref_file = cfg_dir / "canary_ref.json"   # sha tham chiếu đo ở cổng W0 (nấc đã chốt)
+    canary_ref = json.loads(ref_file.read_text(encoding="utf-8")) if ref_file.exists() else {}
     return {"version": 1, "created": date.today().isoformat(), "out": "results/j/runs",
-            "workers": workers, "target_h": target_h, "canary": canary,
+            "workers": workers, "target_h": target_h, "canary": canary, "canary_ref": canary_ref,
             "cfgs": cfgs, "jobs": jobs, "groups": groups, "shards": shards}
 
 

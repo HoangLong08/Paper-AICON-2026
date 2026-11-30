@@ -212,6 +212,7 @@ def main() -> None:
         out = Path(args.out) if args.out else ROOT / "results" / cfg["experiment"]
         jobs = jobs_from_config(cfg, args.smoke, args.shard)
         canary: set = set()
+        canary_ref: dict = {}
         label = Path(args.config).stem + (f"_shard{args.shard.split('/')[0]}" if args.shard else "")
         experiment, man_cfg = cfg["experiment"], cfg
     else:
@@ -220,6 +221,7 @@ def main() -> None:
         out = Path(args.out) if args.out else ROOT / plan["out"]
         jobs = jobs_from_plan(plan, args.shard, args.smoke)
         canary = set(plan.get("canary", []))
+        canary_ref = dict(plan.get("canary_ref", {}))
         label = args.shard
         experiment = "journal"
         man_cfg = {"plan": args.plan, "plan_sha256": sha256_file(plan_path), "shard": args.shard,
@@ -248,11 +250,12 @@ def main() -> None:
     budget_s = args.time_budget_h * 3600.0
     t0 = time.time()
     deferred: list[str] = []
+    mismatch: dict = {}
     ctx = mp.get_context("spawn")
     with ctx.Pool(workers, maxtasksperchild=1) as pool:
         pending: list = []
         queue = list(todo)
-        while queue or pending:
+        while (queue or pending) and not mismatch:
             while queue and len(pending) < workers:
                 j = queue.pop(0)
                 elapsed = time.time() - t0
@@ -274,6 +277,18 @@ def main() -> None:
                     continue
                 if row is None:
                     continue
+                ref = canary_ref.get(row["rid"]) if not args.smoke else None
+                if ref and row["curve_sha256"] != ref:
+                    # máy này không tái tạo nhánh số học tham chiếu -> huỷ shard TRƯỚC khi sinh dữ liệu
+                    mismatch = {"rid": row["rid"], "got": row["curve_sha256"], "ref": ref,
+                                "fp_cpu": row.get("fp_cpu"), "fingerprint": {k: v for k, v in row.items()
+                                                                            if k.startswith("fp_")}}
+                    print(f"[ABRT] canary {row['rid']} sha {row['curve_sha256'][:12]} != tham chiếu {ref[:12]} "
+                          f"trên {row.get('fp_cpu')} -> huỷ shard", flush=True)
+                    pool.terminate()
+                    break
+                if ref:
+                    print(f"[CANY] {row['rid']} khớp tham chiếu trên {row.get('fp_cpu')}", flush=True)
                 rows.append(row)
                 pd.DataFrame(rows).to_csv(metrics, index=False)
                 k = len(rows)
@@ -283,6 +298,13 @@ def main() -> None:
                       f"t={(time.time()-t0)/3600:.2f}h", flush=True)
             pending = still
 
+    if mismatch:
+        (out / f"CANARY_MISMATCH_{label}.json").write_text(json.dumps(mismatch, indent=1), encoding="utf-8")
+        for rid in [r["rid"] for r in rows] + [mismatch["rid"]]:   # không để lại kết quả nào của máy lệch
+            for ext in (".csv", ".json"):
+                (out / "curves" / f"{rid}{ext}").unlink(missing_ok=True)
+        metrics.unlink(missing_ok=True)
+        raise SystemExit(3)
     df = pd.DataFrame(rows)
     df.to_csv(metrics, index=False)
     extra = {"synthetic": bool(args.synthetic), "smoke": args.smoke, "shard": label,
@@ -295,9 +317,9 @@ def main() -> None:
         extra.update(features_sha256=sha256_file(ROOT / cfg["features"]) if not args.synthetic else None,
                      passes_sha256=sha256_file(p) if p.exists() else None, grid_hash=config_hash(cfg["grid"]))
     else:
-        extra.update(inputs_sha256={f: sha256_file(ROOT / f) for f in sorted(
-            {j["run"]["features"] for j in jobs} | {j["run"]["passes"] for j in jobs if "passes" in j["run"]})
-            if (ROOT / f).exists()})
+        inputs = {j["run"].get("features") for j in jobs} | {j["run"].get("passes") for j in jobs}
+        extra.update(inputs_sha256={f: sha256_file(ROOT / f) for f in sorted(x for x in inputs if x)
+                                    if (ROOT / f).exists()})
     man = write_manifest(out, experiment, man_cfg, extra=extra)
     man.replace(out / f"run-manifest_{label}.json")
     print(f"[end ] {len(df)} dòng -> {metrics.name}; deferred {len(deferred)}: {deferred[:10]}", flush=True)

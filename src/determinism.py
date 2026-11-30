@@ -8,9 +8,17 @@ chiếu chéo các notebook chia đúng hai nhóm máy ⇒ nguyên nhân là kh�
 (AVX2 vs AVX-512): ATen chọn kernel vector theo CPU, MKL/oneDNN cũng vậy, và
 huấn luyện khuếch đại sai khác làm tròn.
 
-Cách ghim: buộc cả ba thư viện dùng nhánh AVX2 (mọi máy Kaggle đều có AVX2).
+Cách ghim: ATen dùng nhánh AVX2 (mọi máy Kaggle đều có), MKL ở chế độ CNR
+COMPATIBLE (nhánh SSE2, thiết kế cho tái lập chéo hãng CPU), tắt mkldnn, 1 thread.
 PHẢI gọi `pin_numerics()` TRƯỚC khi import torch, ở mọi process (worker spawn
 kế thừa os.environ của process cha).
+
+Lịch sử cổng W0 (docs/RESULTS.md, Journal): nấc 0 (MKL_CBWR=AVX2) Intel ≠ AMD;
+nấc 1 (tắt mkldnn) không đổi gì; nấc 2 (MKL_CBWR=COMPATIBLE,STRICT) 8/8 notebook
+Intel trùng sha từng byte, thời gian như nấc 0 ⇒ nấc 2 là MẶC ĐỊNH từ đây. Kaggle
+không cấp máy AMD trong 9 notebook nấc 2 nên tính tất định chéo hãng được thi hành
+bằng canary tham chiếu (plan["canary_ref"]): notebook nào không tái tạo đúng sha
+canary thì tự huỷ trước khi sinh dữ liệu (scripts/run_fl.py).
 """
 
 from __future__ import annotations
@@ -20,7 +28,7 @@ import os
 import platform
 
 PINNED_ENV = {
-    "MKL_CBWR": "AVX2,STRICT",          # MKL Conditional Numerical Reproducibility
+    "MKL_CBWR": "COMPATIBLE,STRICT",    # MKL CNR: nhánh SSE2 chung cho mọi hãng CPU (nấc 2)
     "ATEN_CPU_CAPABILITY": "avx2",      # kernel vector của ATen
     "ONEDNN_MAX_CPU_ISA": "AVX2",       # oneDNN (mkldnn)
     "DNNL_MAX_CPU_ISA": "AVX2",         # tên cũ của biến trên
@@ -51,8 +59,8 @@ def configure_torch() -> None:
 
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
-    if os.environ.get("P5_MKLDNN_OFF") == "1":   # nấc leo thang 1 (plan Bước 0)
-        torch.backends.mkldnn.enabled = False
+    # nấc 1: tắt mkldnn (mặc định từ khi chốt nấc 2); P5_MKLDNN_OFF=0 để bật lại khi chẩn đoán
+    torch.backends.mkldnn.enabled = os.environ.get("P5_MKLDNN_OFF", "1") != "1"
 
 
 def cpu_model() -> str:
