@@ -33,10 +33,13 @@ PINNED_ENV = {
 def pin_numerics() -> dict[str, str]:
     """Đặt (ghi đè) biến môi trường ghim — Kaggle có thể đặt sẵn OMP_NUM_THREADS
     khác nên không dùng setdefault. Leo thang thủ công (plan Bước 0) qua
-    P5_PIN_OVERRIDE="MKL_CBWR=COMPATIBLE;ATEN_CPU_CAPABILITY=default"."""
+    P5_PIN_OVERRIDE="MKL_CBWR=COMPATIBLE|ATEN_CPU_CAPABILITY=default" (phân cách ; hoặc |).
+
+    Đo W0 30/11/2026 (nấc 0): Intel Xeon @2.20GHz × 2 notebook trùng sha từng byte,
+    AMD EPYC 7B12 lệch — nhánh AVX2 của MKL khác nhau giữa hai hãng ⇒ leo thang."""
     for k, v in PINNED_ENV.items():
         os.environ[k] = v
-    for kv in filter(None, os.environ.get("P5_PIN_OVERRIDE", "").split(";")):
+    for kv in filter(None, os.environ.get("P5_PIN_OVERRIDE", "").replace("|", ";").split(";")):
         k, v = kv.split("=", 1)
         os.environ[k.strip()] = v.strip()
     return {k: os.environ.get(k, "") for k in PINNED_ENV}
@@ -74,7 +77,7 @@ def fingerprint() -> dict[str, str]:
         "fp_platform": platform.platform(),
         "fp_mkldnn": str(torch.backends.mkldnn.enabled),
     }
-    for k in PINNED_ENV:
+    for k in list(PINNED_ENV) + ["P5_PIN_OVERRIDE", "P5_MKLDNN_OFF"]:
         fp[f"fp_env_{k}"] = os.environ.get(k, "")
     return fp
 

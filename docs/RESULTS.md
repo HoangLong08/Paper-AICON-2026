@@ -85,3 +85,21 @@ Không có run mới. Mục này ghi provenance của các dẫn xuất dùng tr
 **Quy tắc mới bắt đầu từ đây:** mọi con số trong **văn xuôi** của paper phải đi qua một macro trong `macros.tex`. Không gõ số trực tiếp vào `main.tex`. Cổng `scripts/check_paper.py` không kiểm được điều này, nên đây là kỷ luật của người viết.
 
 **Verify citation đợt 2 (18/09/2026):** `hypatia`, `starperf`, `nsthreeleo`, `schuld`, `fourierkangcf`, `tr38811`, `tr38821` VERIFIED; `efficientkan` PARTIAL. ⚠️ Phát hiện: **TR 38.821 thuộc Release 16, TR 38.811 thuộc Release 15**; ghi chú "3GPP NTN Rel-17" ở `de-xuat.tex` dòng 164 là sai. Nội dung hai TR chưa đọc nguyên văn nên chỉ trích làm bối cảnh chuẩn hoá, không lấy tham số nào. Xem `de-xuat/citations-verified.md`.
+
+---
+
+# Journal (preregistration Amendment 4) — harness tất định, n = 16, ablation A–D
+
+> Mọi số journal ở `results/j/` (gộp bằng `scripts/merge_journal.py`). Số hội nghị phía trên GIỮ NGUYÊN, không trộn.
+> Plan: `configs/journal/_plan.json` (19 nhóm, 292 cfg, 4.630 job). Notebook `p5-j-<shard>`, owner `hlongg28`.
+
+## Chẩn đoán không tất định (30/11/2026, local, trước khi sửa)
+
+Trùng lặp cấu hình quyết định `wa_r2400` giữa các notebook hội nghị (acc@7d): seed 0, 2, 4 khớp ở cả E3/E5/E6; seed 1: E3 0,8696 = E6 0,8696 ≠ E5-s1 0,8738; seed 5: E3 0,8802 ≠ E5-s1 0,8936; seed 3: E3 0,8790 = E5-s1 0,8790 ≠ E6 0,8815. Probe local (`MKL` mặc định, 1 ngày mô phỏng): cùng job chạy một mình / sau 1 job khác / sau 2 job khác → cùng sha `1d0eb3b13a65` ⇒ không do lịch sử process. Nhóm máy suy ra: {E3-s0, E3-s1, E3-s2, E5-s0, E6} vs {E3-s3, E5-s1} ⇒ khác ISA CPU. Sửa: `src/determinism.py` (Amendment 4).
+
+## Lần đẩy
+
+| Ngày | Commit | Plan sha12 | Notebook | Nội dung | Kết quả |
+|---|---|---|---|---|---|
+| 30/11/2026 | `1be38e624126` (sạch) | `49cf681a074c` | `p5-j-w0s0/1/2` v1, CPU, input `p5-features` | Cổng W0 nấc 0 (MKL_CBWR=AVX2,STRICT + ATEN avx2 + oneDNN AVX2): 8 job × 3 notebook | **KHÔNG QUA.** w0s0, w0s1 = Intel Xeon @2.20GHz: 8/8 job trùng sha từng byte. w0s2 = AMD EPYC 7B12: 8/8 lệch (vd. wa 7 ngày seed 1: Intel 0,8802 vs AMD 0,8738; seed 5: 0,8914 vs 0,8936). AMD tái tạo đúng số hội nghị E5-s1 (0,8738/0,8936) ⇒ ghim không đổi gì trên AMD; Intel đổi 0,8696→0,8802 ⇒ ghim AVX2 có tác dụng nhưng MKL đi nhánh AVX2 khác nhau giữa hai hãng. Leo thang theo Amendment 4 (W0b). Thời gian 1 run 7 ngày: Intel ~530 s, AMD ~365 s |
+| 30/11/2026 | `1be38e624126` (sạch) | — | `p5-feat-resisc45` v1, GPU, dataset `punfake/resisc45` | Đặc trưng ResNet18 đông lạnh RESISC45 | (chờ) |

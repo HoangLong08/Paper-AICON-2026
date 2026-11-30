@@ -1,0 +1,9 @@
+rid,tag,n_copies,identical,slugs,cpus,acc
+2585fe85fcd8_s1,wa_d1,3,False,p5-j-w0s0 p5-j-w0s1 p5-j-w0s2,AMD EPYC 7B12 | Intel(R) Xeon(R) CPU @ 2.20GHz,0.3995 0.3995 0.4000
+2585fe85fcd8_s5,wa_d1,3,False,p5-j-w0s0 p5-j-w0s1 p5-j-w0s2,AMD EPYC 7B12 | Intel(R) Xeon(R) CPU @ 2.20GHz,0.5580 0.5580 0.5768
+696282b8df3b_s1,tk5_d1,3,False,p5-j-w0s0 p5-j-w0s1 p5-j-w0s2,AMD EPYC 7B12 | Intel(R) Xeon(R) CPU @ 2.20GHz,0.6042 0.6042 0.6178
+696282b8df3b_s5,tk5_d1,3,False,p5-j-w0s0 p5-j-w0s1 p5-j-w0s2,AMD EPYC 7B12 | Intel(R) Xeon(R) CPU @ 2.20GHz,0.5457 0.5457 0.5573
+93798b6bd35a_s1,q8_d1,3,False,p5-j-w0s0 p5-j-w0s1 p5-j-w0s2,AMD EPYC 7B12 | Intel(R) Xeon(R) CPU @ 2.20GHz,0.8516 0.8516 0.8528
+93798b6bd35a_s5,q8_d1,3,False,p5-j-w0s0 p5-j-w0s1 p5-j-w0s2,AMD EPYC 7B12 | Intel(R) Xeon(R) CPU @ 2.20GHz,0.8706 0.8706 0.8714
+f37270ac20c0_s1,r2400_wa,3,False,p5-j-w0s0 p5-j-w0s1 p5-j-w0s2,AMD EPYC 7B12 | Intel(R) Xeon(R) CPU @ 2.20GHz,0.8802 0.8802 0.8738
+f37270ac20c0_s5,r2400_wa,3,False,p5-j-w0s0 p5-j-w0s1 p5-j-w0s2,AMD EPYC 7B12 | Intel(R) Xeon(R) CPU @ 2.20GHz,0.8914 0.8914 0.8936

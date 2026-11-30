@@ -1,0 +1,129 @@
+% Results book — bản journal của paper #5 (nội bộ, gửi thầy). SINH HÌNH/BẢNG bằng:
+%   python scripts/run_stats_journal.py && python scripts/build_tables_journal.py && python scripts/build_figures_journal.py
+% rồi: cd journal && latexmk -pdf results_book.tex
+% Caption là bản nháp viết sẵn cho bài journal (tiếng Anh); số liệu đi qua tables/macros.tex.
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,booktabs,amsmath,xcolor,adjustbox,hyperref}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\graphicspath{{figures/}}
+\input{tables/macros}
+\newcommand{\figfile}[2][\linewidth]{\IfFileExists{figures/#2.pdf}{\includegraphics[width=#1]{#2}}{\fbox{\parbox{#1}{\centering pending: #2}}}}
+\newcommand{\tabfile}[1]{\IfFileExists{tables/#1.tex}{\input{tables/#1}}{}}
+
+\begin{document}
+\title{Window-Aware Compression for Federated Learning over LEO Constellations:\\ Journal-Extension Results Book}
+\author{Internal document for the authors. Every number is generated from \texttt{results/j/} (deterministic harness,
+16 seeds per cell) by the scripts named in the header of this file.}
+\maketitle
+
+\begin{abstract}
+This book collects every table and figure of the journal extension, with draft captions. The confirmatory tests
+(R1 replication of H1, R2 second-dataset mechanism gate, H5 Pareto ladder, H7 model-fits-window under the uplink
+assumption) were fixed in preregistration Amendment~4 before any run; all other material is exploratory and is
+labelled as such.
+\end{abstract}
+
+\section{Confirmatory results}
+\tabfile{tab_confirmatory}
+\tabfile{tab_R1}
+
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig03_time_by_rate}
+\caption{Test accuracy of the global model over simulated time at four downlink rates (uplink = rate/4), QI-KAN
+19.5k, FedBuff $K{=}4$, Dirichlet $\alpha{=}0.5$. Lines: mean over 16 seeds after a 6-h centred moving average
+(display only); bands: 95\% confidence interval of the mean. The best fixed level is chosen per rate by mean
+accuracy at day 7 and always drawn in the same colour.}
+\label{fig:time}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig04_forest_R1}
+\caption{Replication R1: paired differences between window-aware scheduling and each arm of the preregistered
+family at 2.4\,kbps, for accuracy at day 7, the normalised area under the accuracy curve and the mean accuracy of
+the last 24\,h.}
+\label{fig:forest}
+\end{figure*}
+
+\section{Why window-aware scheduling behaves as it does (A1--A3)}
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig05_mechanism}
+\caption{Mechanism ablations at 2.4\,kbps unless noted, $n=16$. (a) Composition of the compression ladder
+(filled: 2.4\,kbps, open: 1.2\,kbps; bars: 95\% CI). (b) Share of transmissions sent at each compression level,
+by direction. (c) Error feedback switched off for the top-20\% level and for window-aware scheduling.}
+\label{fig:mech}
+\end{figure*}
+\tabfile{tab_A1}
+\tabfile{tab_A2}
+\tabfile{tab_A3}
+
+\section{Link regime (B1--B3)}
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig06_regime_map}
+\caption{(a) Accuracy at day 7 of each policy as the downlink rate sweeps from 1.2 to 9.6\,kbps. (b) The same at
+2.4\,kbps as the uplink/downlink ratio changes from 1/8 to 1, including the small linear head. Bands: 95\% CI, $n=16$.}
+\label{fig:regime}
+\end{figure*}
+\tabfile{tab_B1}
+\tabfile{tab_B2}
+\tabfile{tab_B3}
+
+\section{Fitting the model to the window}
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig07_model_fits_window}
+\caption{Accuracy at day 7 against the fp32 size of one model update, per head family and size, without compression
+(crosses) and with window-aware scheduling (circles: preregistered ladder; diamonds: Pareto ladder). Vertical line:
+median uplink window capacity at 2.4\,kbps downlink and a 1:4 uplink ratio. (a) EuroSAT, (b) RESISC45.}
+\label{fig:fits}
+\end{figure*}
+\tabfile{tab_E5c}
+
+\section{Robustness (C1--C4, E4)}
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig08_robustness}
+\caption{Exploratory robustness checks, $n=16$: (a) prediction error of the window length versus safety margin;
+(b) label skew, with fixed 8-bit added as a baseline; (c) constellation and ground-station geometry; (d) FedBuff
+buffer size and staleness weighting.}
+\label{fig:robust}
+\end{figure*}
+\begin{figure}[t]
+\centering\figfile{fig09_horizon_14d}
+\caption{Fourteen-day horizon (pass schedule regenerated for 14 days from the same TLE snapshot), $n=16$. The
+vertical line marks day 7, the horizon of the main experiments.}
+\label{fig:horizon}
+\end{figure}
+\tabfile{tab_C}
+\tabfile{tab_C3}
+\tabfile{tab_E4}
+\tabfile{tab_E2}
+
+\section{Head families (negative result for the quantum-inspired head)}
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig10_centralised_heads}
+\caption{Centralised accuracy of the four head families at matched parameter budgets on (a) EuroSAT and
+(b) RESISC45, and (c) a learning-rate sweep at the 19.5k budget, $n=16$, bars: 95\% CI.}
+\label{fig:central}
+\end{figure*}
+\tabfile{tab_E1}
+\tabfile{tab_E1b}
+
+\section{Second dataset}
+\tabfile{tab_D}
+
+\section{Setting and reproducibility}
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig02_geometry}
+\caption{(a) Distribution of pass durations for the real Planet constellation and a Walker 4$\times$5 shell, four
+ground stations, 10$^\circ$ elevation mask, 7 days. (b) Empirical CDF of the uplink capacity of one pass at three
+rates, against the size of one QI-KAN update at three precisions.}
+\label{fig:geom}
+\end{figure*}
+\begin{figure}[t]
+\centering\figfile{fig11_seed_spread}
+\caption{Accuracy at day 7 of each seed (dots) and the mean (bar) for five policies at 2.4\,kbps. The harness is
+checked for cross-machine reproducibility with canary runs repeated on every notebook
+(\texttt{results/j/stats/determinism.json}).}
+\label{fig:seeds}
+\end{figure}
+
+\end{document}
