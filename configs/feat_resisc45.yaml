@@ -1,0 +1,13 @@
+experiment: features_resisc45
+# Bản journal (Amendment 4, ablation D): dataset thứ hai, CÙNG backbone ResNet18
+# ImageNet đông lạnh, cùng tiền xử lý (resize 224, chuẩn hoá ImageNet), cùng split
+# stratified 70/15/15 seed 0. Kaggle dataset `punfake/resisc45` (Apache-2.0).
+dataset: resisc45
+data_root: /kaggle/input/resisc45/NWPU-RESISC45
+backbone: resnet18
+img_size: 224
+batch_size: 256
+num_workers: 4
+split_seed: 0
+frac_val: 0.15
+frac_test: 0.15

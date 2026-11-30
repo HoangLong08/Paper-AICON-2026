@@ -1,0 +1,8 @@
+group: E3
+wave: 1
+note: >
+  Replication R1 (H1a/H1b) ở 2,4 kbps + quét 4 rate với lưới scheduler ĐỦ Ô.
+  oracle chỉ ở 2,4 kbps (trùng khít window_aware khi σ=0 — kiểm cấu trúc, bỏ khỏi family Holm).
+cells:
+  - product: {arm: [wa, perm, none, q8, tk20, tk10, tk5, tk2], rate_down_bps: [1200, 2400, 9600, 38400]}
+  - {tag: oracle_r2400, arm: oracle, rate_down_bps: 2400}

@@ -1,0 +1,7 @@
+group: E1
+wave: 1
+note: Tập trung, EuroSAT, 4 họ × 3 ngân sách (linear một lần), 30 epoch, chọn theo val.
+base: {kind: central}
+cells:
+  - product: {family: [mlp, kan, qikan], budget: [19500, 80000, 320000]}
+  - {tag: linear, family: linear}

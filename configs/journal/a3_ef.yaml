@@ -1,0 +1,6 @@
+group: A3
+wave: 2
+note: THĂM DÒ. Error feedback bật/tắt (cả hai phía, chỉ client, chỉ server) — chẩn đoán phân kỳ muộn của top-k.
+cells:
+  - product: {ef: [both, none], arm: [wa, wa_ext, q8, tk20, tk5]}
+  - product: {ef: [client, server], arm: [wa, tk20]}

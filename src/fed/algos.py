@@ -10,6 +10,7 @@ global mà client đã train từ đó, và `n_k` = số mẫu client.
      liên kết sẽ khoá cả hệ thống — chuẩn "straggler drop".
   FedBuff: buffer K; khi đủ K: g += η_g · (1/K) Σ s(τ_k) δ_k, τ_k = version −
      base_version, s(τ) = 1/√(1+τ) (tuỳ chọn polynomial của bài gốc), version += 1.
+     `staleness_weight: none` (ablation journal C2) đặt s(τ) = 1.
 """
 
 from __future__ import annotations
@@ -50,7 +51,13 @@ class Server:
             self.buffer.append((delta, base_version, n_k))
             if len(self.buffer) >= self.cfg["buffer_k"]:
                 K = len(self.buffer)
-                agg = sum(d / math.sqrt(1.0 + (self.version - bv)) for d, bv, _ in self.buffer) / K
+                sw = self.cfg.get("staleness_weight", "sqrt")   # ablation C2 (journal)
+                if sw == "sqrt":
+                    agg = sum(d / math.sqrt(1.0 + (self.version - bv)) for d, bv, _ in self.buffer) / K
+                elif sw == "none":
+                    agg = sum(d for d, _, _ in self.buffer) / K
+                else:
+                    raise ValueError(f"staleness_weight {sw!r}")
                 self.g += self.cfg["server_lr"] * agg
                 self._bump()
                 return True

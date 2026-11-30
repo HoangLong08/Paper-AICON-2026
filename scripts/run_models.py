@@ -49,10 +49,10 @@ def main() -> None:
     rows = []
     for fam in cfg["families"]:
         for budget in cfg["budgets"]:
-            m = match(fam, budget)
+            m = match(fam, budget, n_classes=int(feat["y"].max()) + 1)
             for seed in seeds:
                 set_seed(seed)
-                net = build_head(fam, 512, 10, m["width"])
+                net = build_head(fam, 512, int(feat["y"].max()) + 1, m["width"])
                 n = count_params(net)
                 best, best_state, t_ep = (-1.0, -1), None, []
                 for ep in range(epochs):

@@ -1,0 +1,7 @@
+group: E2
+wave: 1
+note: Thuật toán FL × chính sách nén, 2,4 kbps.
+cells:
+  - product: {algo: [fedavg, fedbuff], arm: [none, wa, wa_ext, q8]}
+  - product: {algo: [fedprox], arm: [none, wa, wa_ext, q8]}
+    prox_mu: 0.01

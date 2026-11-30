@@ -1,0 +1,8 @@
+group: E4
+wave: 1
+note: >
+  Non-IID: 4 mức Dirichlet + geo. Thêm fixed_q8 (mức cố định tốt nhất của E3) làm
+  baseline — vá hạn chế của E4 hội nghị (baseline prereg tk20 là mức tệ nhất).
+cells:
+  - product: {alpha: [0.1, 0.5, 1.0, inf], arm: [wa, wa_ext, tk20, q8, none]}
+  - product: {partition: [geo], arm: [wa, wa_ext, tk20, q8, none]}

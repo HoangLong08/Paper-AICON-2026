@@ -1,0 +1,185 @@
+"""Bản journal (Amendment 4): knob ablation mới, planner, tất định của run_job."""
+
+import importlib.util
+import json
+import multiprocessing as mp
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+import torch
+
+from src.compress.codec import LADDERS, ErrorFeedback, encode_decode, payload_bytes, LEVEL_BY_NAME
+from src.compress.scheduler import build_scheduler
+from src.models.budget import match
+from src.models.heads import build_head, count_params
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _load(name):
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+# ----------------------------------------------------------------------------- codec / scheduler
+
+@pytest.mark.parametrize("ladder", ["dense", "skip_q4", "skip_q8", "prereg", "ext"])
+def test_ladders_strictly_decreasing_bytes(ladder):
+    # prereg ở n > 65.536 (chỉ số 32 bit): topk20_q8 = q8 về byte — tính chất của thang
+    # đã preregister, không sửa; chỉ kiểm prereg ở n ≤ 65.536.
+    for n in ((5_130, 20_362) if ladder == "prereg" else (5_130, 20_362, 80_000)):
+        b = [payload_bytes(lv, n) for lv in LADDERS[ladder]]
+        assert all(x > y for x, y in zip(b, b[1:])), (ladder, b)
+        assert LADDERS[ladder][0].name == "none"
+
+
+def test_dense_ladder_has_no_topk():
+    assert all(lv.is_dense for lv in LADDERS["dense"])
+    assert [lv.name for lv in LADDERS["skip_q8"]] == ["none", "q8"]
+
+
+def test_error_feedback_disabled_sends_plain_codec_and_keeps_no_residual():
+    torch.manual_seed(0)
+    d = torch.randn(1000)
+    lv = LEVEL_BY_NAME["topk10_q4"]
+    ef = ErrorFeedback(1000, enabled=False)
+    sent = ef.compress(d, lv)
+    assert torch.equal(sent, encode_decode(d, lv))
+    assert torch.count_nonzero(ef.residual) == 0
+    ef_on = ErrorFeedback(1000)
+    ef_on.compress(d, lv)
+    assert torch.count_nonzero(ef_on.residual) > 0
+
+
+def test_margin_float_equals_suffix():
+    a, b = build_scheduler("window_aware", "prereg", 0.1), build_scheduler("window_aware_m10")
+    assert a.margin == b.margin == 0.1 and a.name == b.name
+    with pytest.raises(ValueError):
+        build_scheduler("window_aware_m10", "prereg", 0.2)
+    with pytest.raises(ValueError):
+        build_scheduler("window_aware", "nope")
+
+
+# ----------------------------------------------------------------------------- sim knobs
+
+from tests.test_sim import _run  # noqa: E402
+
+
+def test_defaults_are_backward_compatible():
+    a = _run("window_aware")["curve"]
+    b = _run("window_aware", ef="both", scheduler_up="window_aware", ladder="prereg", margin=0.0,
+             staleness_weight="sqrt")["curve"]
+    assert a.equals(b)
+
+
+@pytest.mark.parametrize("kw", [dict(ef="none"), dict(ef="client"), dict(ef="server"),
+                                dict(scheduler_up="fixed_q8"), dict(staleness_weight="none"),
+                                dict(ladder="dense"), dict(ladder="skip_q8")])
+def test_knobs_run_and_report_direction_hist(kw):
+    s = _run("window_aware", **kw)["summary"]
+    assert s["down_ok"] + s["up_ok"] > 0
+    assert sum(s["level_hist_down"].values()) == s["down_ok"]
+    assert sum(s["level_hist_up"].values()) == s["up_ok"]
+    if kw.get("scheduler_up") == "fixed_q8":
+        assert set(s["level_hist_up"]) <= {"q8"}
+    if kw.get("ladder") == "skip_q8":
+        assert set(s["level_hist"]) <= {"none", "q8"}
+
+
+def test_ef_off_changes_topk_trajectory():
+    a = _run("fixed_topk10_q4")["curve"]
+    b = _run("fixed_topk10_q4", ef="none")["curve"]
+    assert not a.acc.equals(b.acc)
+
+
+def test_head_45_classes_param_formula():
+    for fam, budget in (("linear", 25000), ("mlp", 25000), ("kan", 25000), ("qikan", 25000)):
+        m = match(fam, budget, n_classes=45)
+        net = build_head(fam, 512, 45, m["width"])
+        assert count_params(net) == m["params"]
+    assert match("linear", 25000, n_classes=45)["params"] == 512 * 45 + 45
+
+
+# ----------------------------------------------------------------------------- planner
+
+PJ = _load("plan_journal")
+
+
+def test_canonical_hash_ignores_irrelevant_keys():
+    h = lambda **kw: PJ.cfg_hash(PJ.resolve({}, kw))  # noqa: E731
+    assert h(arm="q8") == h(scheduler="fixed_q8", ladder="ext")          # thang vô nghĩa với mức cố định
+    assert h(arm="q8") == h(arm="q8", margin=0.2)                       # margin chỉ cho window_aware
+    assert h(arm="wa") != h(arm="wa_ext")
+    assert h(arm="wa") == h(arm="wa", scheduler_up="window_aware", ladder_up="prereg")
+    assert h(arm="wa", algo="fedavg") == h(arm="wa", algo="fedavg", buffer_k=8)
+    assert h(family="linear", arm="none") == h(family="linear", arm="none", budget=80000)
+    assert h(arm="wa", alpha="inf") == h(arm="wa", alpha="iid")
+    with pytest.raises(SystemExit):
+        PJ.resolve({}, {"bogus": 1})
+
+
+def test_plan_dedupes_and_packs_every_job_once(tmp_path):
+    (tmp_path / "a.yaml").write_text(
+        "group: GA\nwave: 1\nseeds: [0, 1]\ncells:\n"
+        "  - product: {arm: [wa, q8], rate_down_bps: [1200, 2400]}\n", encoding="utf-8")
+    (tmp_path / "b.yaml").write_text(
+        "group: GB\nwave: 2\nseeds: [0, 1, 2]\ncells:\n"
+        "  - {tag: wa, arm: wa}\n  - {tag: q8x, scheduler: fixed_q8, ladder: ext}\n"
+        "  - {tag: k8, arm: wa, buffer_k: 8}\n", encoding="utf-8")
+    plan = PJ.build(tmp_path, workers=4, target_h=0.5)
+    # GA: 4 cell × 2 seed; GB: wa và q8x trùng GA ở seed 0,1 (+ seed 2 mới), k8 mới
+    ga = {f"{c['cfg_hash']}_s{s}" for c in plan["groups"]["GA"]["cells"] for s in c["seeds"]}
+    assert len(ga) == 8
+    assert plan["jobs"][f"{PJ.cfg_hash(PJ.resolve({}, {'arm': 'wa'}))}_s0"]["wave"] == 1
+    assert plan["jobs"][f"{PJ.cfg_hash(PJ.resolve({}, {'arm': 'wa'}))}_s2"]["wave"] == 2
+    assigned = [r for s, d in plan["shards"].items() if not s.startswith("w0") for r in d["jobs"]]
+    non_canary = [r for r in plan["jobs"] if r not in plan["canary"]]
+    assert sorted(assigned) == sorted(non_canary)
+    assert len(plan["jobs"]) == 8 + 2 + 3 + len(plan["canary"])
+
+
+def test_real_journal_plan_builds_without_duplicate_tags():
+    plan = PJ.build(ROOT / "configs" / "journal", workers=4, target_h=10.0)
+    assert len(plan["canary"]) == 2
+    for s, d in plan["shards"].items():
+        assert d["est_makespan_h"] <= 10.0 + 1e-6, s
+    assert {"E3", "A1", "B2", "D", "W0"} <= set(plan["groups"])
+
+
+# ----------------------------------------------------------------------------- tất định của run_job
+
+def _job(tmp_path, scheduler, seed):
+    rng = np.random.default_rng(0)
+    rows, t = [], 0.0
+    for k in range(40):
+        t += rng.uniform(600, 1800)
+        d = rng.uniform(60, 420)
+        rows.append({"sat": f"S{k % 4}", "gs": "g", "t_rise": t, "t_set": t + d, "duration_s": d, "max_elev_deg": 40})
+    p = tmp_path / "passes.csv"
+    pd.DataFrame(rows).to_csv(p, index=False)
+    run = {**PJ.DEFAULTS_FL, "features": None, "passes": str(p), "n_clients": 4, "days": 0.4, "family": "mlp",
+           "budget": 4000, "scheduler": scheduler, "local_epochs": 1}
+    (tmp_path / "curves").mkdir(exist_ok=True)
+    return {"rid": f"{scheduler}_s{seed}", "tag": scheduler, "seed": seed, "cfg_hash": "x", "run": run,
+            "out": str(tmp_path), "synthetic": 600}
+
+
+def _child(jobs):
+    rf = _load("run_fl")
+    return [rf.run_job(j)["curve_sha256"] for j in jobs]
+
+
+def test_run_job_same_sha_alone_or_after_other_job(tmp_path):
+    a, b = _job(tmp_path, "window_aware", 1), _job(tmp_path, "fixed_topk5_q4", 0)
+    ctx = mp.get_context("spawn")
+    with ctx.Pool(1, maxtasksperchild=1) as pool:
+        alone = pool.apply(_child, ([a],))[0]
+    with ctx.Pool(1, maxtasksperchild=1) as pool:
+        after = pool.apply(_child, ([b, a],))[1]
+    assert alone == after
+    row = json.loads((tmp_path / "curves" / "window_aware_s1.json").read_text(encoding="utf-8"))
+    assert row["fp_env_MKL_CBWR"] == "AVX2,STRICT" and row["curve_sha256"] == alone

@@ -1,0 +1,5 @@
+group: B1
+wave: 3
+note: THĂM DÒ. Bản đồ chế độ — quét rate mịn × chính sách, để thấy vùng nén thích nghi có giá trị.
+cells:
+  - product: {rate_down_bps: [1200, 1800, 2400, 3600, 4800, 9600], arm: [wa, wa_ext, perm_ext, q8, q4, q2, none]}

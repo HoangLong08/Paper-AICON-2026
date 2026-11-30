@@ -28,7 +28,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def repo_files() -> list[str]:
     out = [p.relative_to(ROOT).as_posix() for p in (ROOT / "src").rglob("*.py") if "__pycache__" not in p.parts]
-    out += [p.relative_to(ROOT).as_posix() for p in (ROOT / "configs").glob("*.yaml")]
+    out += [p.relative_to(ROOT).as_posix() for p in (ROOT / "configs").rglob("*.yaml")]
+    if (ROOT / "configs" / "journal" / "_plan.json").exists():   # plan journal (Amendment 4)
+        out += ["configs/journal/_plan.json"]
     out += [p.relative_to(ROOT).as_posix() for p in (ROOT / "data" / "tle").glob("*") if p.suffix in (".txt", ".json")]
     out += ["scripts/run_orbit.py"]  # run_fl.py gọi nó khi thiếu lịch pass
     return sorted(set(out))

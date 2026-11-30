@@ -1,0 +1,10 @@
+group: D
+wave: 2
+note: >
+  RESISC45 FL. R2 (khẳng định): wa > perm (cổng cơ chế H1b) trên dataset thứ hai.
+  Linear 45 lớp = 92 KB fp32, KHÔNG lọt cửa sổ uplink median 25,6 KiB ⇒ kiểm model-fits-window ở chỗ nó phải gãy.
+base: {features: results/features_resisc45/features_resnet18.npz, budget: 25000}
+cells:
+  - product: {family: [linear, mlp], arm: [none, wa_ext, q8, q4]}
+  - product: {family: [qikan], arm: [none, wa, wa_ext, perm, perm_ext, q8, q4]}
+  - product: {rate_down_bps: [9600], family: [linear, mlp, qikan], arm: [none, wa_ext, q8]}

@@ -1,0 +1,7 @@
+group: A1
+wave: 2
+note: >
+  Cơ chế C1 — thành phần thang nén. H5 (khẳng định, seed 5–15): wa_ext − wa > 0 về AUC
+  ở 2,4 kbps. Còn lại THĂM DÒ: dense (chỉ lượng tử hoá), skip_q8/skip_q4 (send-or-skip).
+cells:
+  - product: {rate_down_bps: [1200, 2400], arm: [wa, wa_ext, wa_dense, wa_skip8, wa_skip4, perm, perm_ext, perm_dense, q8, q4, q2]}

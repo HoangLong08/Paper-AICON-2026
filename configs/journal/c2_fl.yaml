@@ -1,0 +1,6 @@
+group: C2
+wave: 4
+note: THĂM DÒ. FedBuff K ∈ {2, 4, 8} và trọng số staleness s(τ)=1/√(1+τ) vs 1.
+cells:
+  - product: {buffer_k: [2, 4, 8], arm: [wa, wa_ext, q8]}
+  - product: {staleness_weight: [none], arm: [wa, wa_ext, q8]}

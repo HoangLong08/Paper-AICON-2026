@@ -1,0 +1,11 @@
+group: A2
+wave: 2
+note: THĂM DÒ. Window-aware chỉ một chiều; chiều kia cố định q8. Tham chiếu wa / wa_ext / q8 dùng chung E3.
+cells:
+  - {tag: wa, arm: wa}
+  - {tag: wa_ext, arm: wa_ext}
+  - {tag: q8, arm: q8}
+  - {tag: wa_down_q8_up, arm: wa, arm_up: q8}
+  - {tag: q8_down_wa_up, arm: q8, arm_up: wa}
+  - {tag: waext_down_q8_up, arm: wa_ext, arm_up: q8}
+  - {tag: q8_down_waext_up, arm: q8, arm_up: wa_ext}

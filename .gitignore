@@ -32,3 +32,8 @@ paper-overleaf.zip
 # Slide: node_modules cai bang npm install trong slides/
 slides/node_modules/
 slides/package-lock.json
+
+# Journal: output tho tung notebook va curve tung run (da gop vao results/j/runs/{metrics.csv,curves.csv.gz})
+results/j/_raw/
+results/j/runs/curves/
+journal-results-pack.zip

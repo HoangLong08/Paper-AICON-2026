@@ -95,3 +95,35 @@
 **Ghi nhận trước khi chạy thêm — H1a đã hỏng ở n = 8 vì lý do KHÔNG phải cỡ mẫu.** Co-primary đi ngược primary: `window_aware` − `fixed_q8` = **+0,0281** ở acc@7d nhưng **−0,1700** ở AUC (cả hai rank-biserial ±1,00, 8/8 seed cùng chiều). Đường cong cho thấy `fixed_q8` đạt ~88 % từ ngày 2 rồi tụt còn 84,3 % ở ngày 7, còn `window_aware` lên chậm (50,7 % ngày 1) rồi ổn định 87,1 %. ⇒ Theo đúng luật fallback đã preregister, **C1 không được tuyên bố là thắng nén cố định**; khung bài chuyển sang "harness mở + benchmark + kết quả hỗn hợp", và `window_aware` chỉ được phát biểu ở phạm vi: (i) thắng `permuted` (cổng cơ chế), (ii) thắng `none_drop` áp đảo, (iii) thua `fixed_q8` về AUC. Thêm 8 seed là để **kiểm định được** các phát biểu này, không phải để cứu H1a.
 
 4. **Chỉ số ổn định (THĂM DÒ, dán nhãn rõ):** trung bình accuracy trên 24 giờ mô phỏng cuối, tính lại từ đường cong đã có (không chạy lại). Lý do: endpoint một thời điểm dao động mạnh ở cả hai nhánh. Không dùng để thay primary.
+
+---
+
+## Amendment 4 — 30/11/2026, bản journal. Viết và commit TRƯỚC mọi run journal (kể cả cổng W0).
+
+**Lý do.** (1) Mở rộng lên journal cần số seed đồng đều (hội nghị lẫn 5/8/16 seed) và ablation giải thích kết quả hỗn hợp của H1. (2) **Harness hội nghị không tất định xuyên máy**: cùng commit, config, seed mà acc@7d của cấu hình quyết định lệch giữa các notebook Kaggle (seed 1: 0,8696 vs 0,8738; seed 5: 0,8802 vs 0,8936; seed 3: 0,8790 vs 0,8815). Probe local 30/11/2026: cùng job chạy một mình hay sau job khác cho cùng sha đường cong ⇒ không do lịch sử process; đối chiếu chéo các notebook chia đúng hai nhóm máy ⇒ do khác ISA CPU (kernel AVX2 vs AVX-512 của ATen/MKL/oneDNN). Vì vậy số hội nghị **giữ nguyên làm bản ghi của bài hội nghị**, còn bản journal **chạy lại toàn bộ** trên harness đã ghim số học. Đây là quyết định về độ tin cậy đo đạc, viết trước khi có bất kỳ số journal nào.
+
+**Thay đổi harness (không đổi mô hình mô phỏng).** `src/determinism.py`: ghim `MKL_CBWR=AVX2,STRICT`, `ATEN_CPU_CAPABILITY=avx2`, `ONEDNN_MAX_CPU_ISA=AVX2`, 1 thread; mỗi run một process mới; mỗi dòng ghi model CPU + `curve_sha256`. Knob mới chỉ dùng cho ablation, mặc định giữ hành vi cũ (test `tests/test_journal.py::test_defaults_are_backward_compatible`).
+
+**Cổng W0 (bắt buộc trước W1).** 8 job (seed 1 và 5; 6 job 1 ngày + 2 job 7 ngày của cấu hình quyết định) chạy ở 3 notebook độc lập. Qua khi mọi `curve_sha256` trùng nhau. Không qua → leo thang lần lượt: tắt mkldnn → `MKL_CBWR=COMPATIBLE` → `ATEN_CPU_CAPABILITY=default`, mỗi nấc chạy lại W0. Hết nấc mà vẫn lệch → fallback: mọi arm của cùng một seed chạy trong CÙNG notebook (ghép cặp cùng máy) và báo phương sai do phần cứng như một thành phần của sàn nhiễu. Canary 1 ngày chạy ở mọi notebook suốt chiến dịch; mọi canary lệch đều được báo.
+
+**Thiết kế.** Seed 0–15 cho MỌI cell (n = 16; p_min Wilcoxon hai phía 3,05e-5). Base = cấu hình quyết định (QI-KAN 19,5k, FedBuff K=4, Dirichlet 0,5, 2,4 kbps, uplink 1/4). Lưới đầy đủ: `configs/journal/*.yaml` → `configs/journal/_plan.json` (cfg_hash chuẩn hoá, sha của plan ghi trong manifest mỗi shard). Cell cùng cấu hình ở nhiều nhóm chạy một lần và dùng chung.
+
+### Kiểm định KHẲNG ĐỊNH (chỉ bốn mục này)
+
+Thống kê: Wilcoxon signed-rank hai phía ghép cặp theo seed, Holm trong family, rank-biserial, bootstrap percentile 95 % (2.000 lần). Ngưỡng chung: Δ theo chiều dự đoán, p_Holm < 0,05 và |r_rb| > 0,5.
+
+- **R1 — Replication H1 (seed 0–15, 2,4 kbps).** Family 7 so sánh: `window_aware` với `permuted`, `none_drop`, `fixed_q8`, `fixed_topk20_q8`, `fixed_topk10_q4`, `fixed_topk5_q4`, `fixed_topk2_q4` (oracle trùng cấu trúc, báo riêng, ngoài family). Primary acc@7d, co-primary AUC chuẩn hoá, ổn định last-24h. `best_fixed` = mức cố định có mean acc@7d cao nhất. **R1a (≡ H1a) xác nhận** khi và chỉ khi: wa − best_fixed đạt ngưỡng ở acc@7d, **và** AUC không ngược chiều có ý nghĩa (p_Holm < 0,05), **và** Δ acc@7d > 2σ sàn nhiễu (σ = std qua 16 seed của `window_aware`). **R1b (≡ H1b)**: wa − permuted đạt ngưỡng ở acc@7d. Kết quả R1 được báo cạnh phán quyết hội nghị, dù cùng hay khác.
+- **R2 — Cổng cơ chế trên dataset thứ hai (RESISC45, seed 0–15, 2,4 kbps, QI-KAN ~25k).** Family 2: `window_aware` − `permuted` (thang prereg) và `window_aware[ext]` − `permuted[ext]`, acc@7d.
+- **H5 — Thang Pareto (2,4 kbps).** `window_aware[ext]` − `window_aware[prereg]` > 0 về **AUC chuẩn hoá** (primary), acc@7d và last-24h báo kèm (Holm qua 3 chỉ số). Giả thuyết sinh từ E6 hội nghị (seed 0–4) ⇒ **kiểm định trên seed 5–15** (n = 11, p_min 9,8e-4); báo thêm n = 16 như mô tả.
+- **H7 — Model-fits-window theo tỉ số uplink.** Ở mỗi tỉ số `rate_up_ratio` ∈ {1/8, 1/4, 1/2, 1} (downlink 2,4 kbps): head **linear tốt nhất** trong {none_drop, window_aware[ext]} > **QI-KAN 19,5k nén tốt nhất** trong {window_aware, window_aware[ext], fixed_q8, fixed_q4}, acc@7d. Chọn "tốt nhất" bằng mean trên seed 0–7, **kiểm định trên seed 8–15** (n = 8; giả thuyết sinh từ E5c hội nghị seed 0–7). Family Holm 4 tỉ số (sàn p_Holm 0,031 < 0,05). Dự đoán ghi trước: ở 1/8 linear fp32 (20,5 KB) không còn lọt cửa sổ uplink median (12,8 KiB) nên arm linear tốt nhất phải là bản nén; điểm giao cắt (tỉ số nhỏ nhất mà QI-KAN nén vượt linear) báo mô tả.
+
+### THĂM DÒ (mô tả bằng mean ± bootstrap 95 % CI, kiểm định chỉ để tham khảo, không bôi đậm, mọi bảng/hình dán nhãn)
+
+E1/E1b (tập trung; quét lr và n_freq — công bằng của phát hiện âm H2), E2 (FedAvg/FedProx/FedBuff), E3 ngoài 2,4 kbps, E4 (non-IID, thêm `fixed_q8` làm baseline), E5c, A1 (thang dense / skip_q8 / skip_q4), A2 (window-aware một chiều), A3 (error feedback both/client/server/none), B1 (rate 1,2–9,6 kbps), B3 (head × rate), C1 (Walker 4×5, 1/2/4 trạm), C2 (K ∈ {2, 4, 8}, trọng số staleness), C3 (margin × σ), C4 (14 ngày), D ngoài R2.
+
+### Không được làm
+
+1. Không thêm/bớt cell, seed, mức nén hay chỉ số sau khi thấy số journal (chạy bù job thiếu do timeout là được, không phải thay đổi thiết kế).
+2. Không chọn lại `best_fixed`/"tốt nhất" của H7 bằng seed kiểm định.
+3. Không đổi ngưỡng; không gộp số hội nghị với số journal trong cùng một kiểm định.
+4. Mọi lần chạy, kể cả thất bại hoặc bị cắt giờ, ghi vào `docs/RESULTS.md` mục "Journal".

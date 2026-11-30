@@ -80,7 +80,7 @@ class WindowAware(Scheduler):
     def __init__(self, margin: float = 0.0, ladder: str = "prereg"):
         self.margin, self.ladder = margin, ladder
         if margin:
-            self.name = f"window_aware_m{int(margin*100):02d}"
+            self.name = f"window_aware_m{int(round(margin*100)):02d}"
 
     def choose(self, n_params, ctx):
         cap = _cap(ctx.link, ctx.duration_pred_s * (1.0 - self.margin), ctx.direction)
@@ -107,15 +107,21 @@ class Permuted(Scheduler):
         return _best_fitting(n_params, _cap(ctx.link, ctx.duration_perm_s, ctx.direction), self.ladder)
 
 
-def build_scheduler(name: str, ladder: str = "prereg") -> Scheduler:
-    """`ladder`: 'prereg' (E2–E5, thang đã preregister) hoặc 'ext' (E6 thăm dò,
-    Amendment 2 — thêm q4/q2 dày). Mức cố định không phụ thuộc thang."""
+def build_scheduler(name: str, ladder: str = "prereg", margin: float | None = None) -> Scheduler:
+    """`ladder`: khoá của `LADDERS` ('prereg' E2–E5; 'ext' E6 thăm dò; 'dense',
+    'skip_q4', 'skip_q8' ablation journal). Mức cố định không phụ thuộc thang.
+    `margin` (journal, float): biên an toàn của window_aware; hậu tố `_mNN` cũ
+    vẫn đọc được. Hai cách cùng lúc thì lỗi (tránh mơ hồ)."""
+    if ladder not in LADDERS:
+        raise ValueError(f"ladder {ladder!r} không có; có: {sorted(LADDERS)}")
     if name == "none_drop":
         return NoneDrop()
     if name.startswith("fixed_"):
         return Fixed(name[len("fixed_"):])
     if name == "window_aware":
-        return WindowAware(ladder=ladder)
+        return WindowAware(margin=float(margin or 0.0), ladder=ladder)
+    if margin:
+        raise ValueError(f"margin chỉ áp cho window_aware, không cho {name!r}")
     if name.startswith("window_aware_m"):
         return WindowAware(margin=int(name[len("window_aware_m"):]) / 100, ladder=ladder)
     if name == "oracle":

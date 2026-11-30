@@ -1,0 +1,8 @@
+group: B2
+wave: 3
+note: >
+  Tỉ số uplink/downlink (giả định 1:4 của bài hội nghị). H7 (khẳng định, seed 8–15):
+  linear-none ≥ QI-KAN nén tốt nhất ở mọi tỉ số ≤ 1/4; báo điểm giao cắt.
+cells:
+  - product: {rate_up_ratio: [0.125, 0.25, 0.5, 1.0], arm: [wa, wa_ext, q8, q4, none]}
+  - product: {rate_up_ratio: [0.125, 0.25, 0.5, 1.0], family: [linear, mlp], arm: [none, wa_ext]}

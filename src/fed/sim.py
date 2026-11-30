@@ -21,6 +21,12 @@ accuracy-theo-thời-gian; cùng lúc ghi byte luỹ kế → accuracy-theo-byte
 
 Tiêm nhiễu độ nhạy (Amendment 1): d_true = d_sgp4 + ε, ε ~ N(0, σ), clip ≥ 30 s;
 d_pred = d_sgp4 luôn. σ = 0 mặc định (oracle ≡ window_aware margin 0).
+
+Knob ablation của bản journal (Amendment 4; mặc định = hành vi hội nghị):
+  ef            both | client | server | none — error feedback ở phía nào
+  scheduler_up  scheduler cho chiều UP (global → vệ tinh); mặc định = `scheduler`
+  ladder_up     thang cho chiều UP; mặc định = `ladder`
+  margin        biên an toàn (float) của window_aware
 """
 
 from __future__ import annotations
@@ -39,15 +45,18 @@ from src.fed.train import evaluate, get_vec, set_seed, set_vec, train_epochs
 from src.orbit.linkbudget import Link
 
 
+EF_MODES = {"both": (True, True), "client": (True, False), "server": (False, True), "none": (False, False)}
+
+
 class Satellite:
-    def __init__(self, name: str, X: torch.Tensor, y: torch.Tensor, g0: torch.Tensor):
+    def __init__(self, name: str, X: torch.Tensor, y: torch.Tensor, g0: torch.Tensor, ef: bool = True):
         self.name = name
         self.X, self.y = X, y
         self.held = g0.clone()
         self.held_version = 0
         self.pending: torch.Tensor | None = None
         self.pending_base = 0
-        self.ef = ErrorFeedback(g0.numel())
+        self.ef = ErrorFeedback(g0.numel(), enabled=ef)
         self.n_trained = 0
 
 
@@ -78,12 +87,18 @@ def run_simulation(
     g0 = get_vec(model)
     n = g0.numel()
     names = list(sats_data)
-    sats = {s: Satellite(s, X, y, g0) for s, (X, y) in sats_data.items()}
+    ef_client, ef_srv = EF_MODES[cfg.get("ef", "both")]
+    sats = {s: Satellite(s, X, y, g0, ef=ef_client) for s, (X, y) in sats_data.items()}
     server = Server(g0, len(names), cfg)
     server_view = {s: g0.clone() for s in names}
-    ef_server = {s: ErrorFeedback(n) for s in names}
+    ef_server = {s: ErrorFeedback(n, enabled=ef_srv) for s in names}
     link = Link(cfg["rate_down_bps"], cfg["rate_up_bps"], cfg.get("overhead_s", 10.0))
-    sched = build_scheduler(cfg["scheduler"], cfg.get("ladder", "prereg"))
+    ladder = cfg.get("ladder") or "prereg"
+    margin = cfg.get("margin") or None
+    sched = build_scheduler(cfg["scheduler"], ladder, margin if cfg["scheduler"] == "window_aware" else None)
+    up_name = cfg.get("scheduler_up") or cfg["scheduler"]
+    sched_up = build_scheduler(up_name, cfg.get("ladder_up") or ladder,
+                               (cfg.get("margin_up", margin) or None) if up_name == "window_aware" else None)
     horizon = cfg["days"] * 86400.0
 
     # Lịch: chỉ pass của vệ tinh có dữ liệu, trong horizon
@@ -99,7 +114,7 @@ def run_simulation(
         sats[s].pending_base = 0
 
     stats = dict(pass_total=0, down_try=0, down_ok=0, up_try=0, up_ok=0,
-                 bytes_down=0, bytes_up=0, level_hist={})
+                 bytes_down=0, bytes_up=0, level_hist={}, level_hist_down={}, level_hist_up={})
     curve = []
     next_eval = 0.0
     eval_every = float(cfg["eval_every_s"])
@@ -131,13 +146,14 @@ def run_simulation(
                 stats["down_ok"] += 1
                 stats["bytes_down"] += payload_bytes(lv, n)
                 stats["level_hist"][lv.name] = stats["level_hist"].get(lv.name, 0) + 1
+                stats["level_hist_down"][lv.name] = stats["level_hist_down"].get(lv.name, 0) + 1
                 s.pending = None
 
         # 2. UP
         if server.version > s.held_version:
             stats["up_try"] += 1
             ctx = PassCtx(float(d_true[i]), float(d_sgp4[i]), float(d_perm[i]), link, "up")
-            lv = sched.choose(n, ctx)
+            lv = sched_up.choose(n, ctx)
             if lv is not None and payload_bytes(lv, n) <= cap_up_true:
                 delta_up = server.g - server_view[row.sat]
                 sent = ef_server[row.sat].compress(delta_up, lv)
@@ -147,6 +163,7 @@ def run_simulation(
                 stats["up_ok"] += 1
                 stats["bytes_up"] += payload_bytes(lv, n)
                 stats["level_hist"][lv.name] = stats["level_hist"].get(lv.name, 0) + 1
+                stats["level_hist_up"][lv.name] = stats["level_hist_up"].get(lv.name, 0) + 1
                 # 3. train trong quỹ đạo -> pending mới
                 s.pending = _train_delta(model, s, cfg, seed * 100_003 + 7919 * (i + 1))
                 s.pending_base = s.held_version
@@ -168,8 +185,10 @@ def run_simulation(
         "staleness_mean": float(np.mean(server.staleness_log)) if server.staleness_log else float("nan"),
         "dropped_stale": int(server.n_dropped_stale),
         "wall_s": time.time() - t_wall,
-        **{k: v for k, v in stats.items() if k != "level_hist"},
+        **{k: v for k, v in stats.items() if not k.startswith("level_hist")},
         "level_hist": stats["level_hist"],
+        "level_hist_down": stats["level_hist_down"],
+        "level_hist_up": stats["level_hist_up"],
     }
     if log:
         print(f"    acc@7d={summary['acc_final']:.4f} acc@3d={summary['acc_3d']:.4f} v={server.version} "

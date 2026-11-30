@@ -1,0 +1,6 @@
+group: C4
+wave: 4
+note: THĂM DÒ. Horizon 14 ngày (lịch pass e0_orbit_14d) — fixed_q8 có tiếp tục tụt không, wa có tiếp tục lên không.
+base: {passes: results/e0_orbit_14d/passes_planet.csv, orbit_config: configs/e0_orbit_14d.yaml, days: 14}
+cells:
+  - product: {arm: [wa, wa_ext, perm, q8, q4, none]}

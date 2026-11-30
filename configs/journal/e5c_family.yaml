@@ -1,0 +1,6 @@
+group: E5c
+wave: 1
+note: Model-fits-window — head × {none, wa, wa_ext} ở 2,4 kbps.
+cells:
+  - product: {family: [mlp, kan, qikan], budget: [19500, 80000], arm: [none, wa, wa_ext]}
+  - product: {family: [linear], arm: [none, wa, wa_ext]}

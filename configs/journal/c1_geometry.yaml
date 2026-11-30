@@ -1,0 +1,7 @@
+group: C1
+wave: 4
+note: THĂM DÒ. Hình học — chòm Walker 4×5 @550 km tổng hợp; số trạm mặt đất 1 (Svalbard) / 2 (+ Punta Arenas) / 4.
+cells:
+  - product: {passes: [results/e0_orbit/passes_walker.csv], arm: [wa, wa_ext, perm, q8, q4, none]}
+  - product: {passes: [results/e0_orbit/passes_walker.csv], family: [linear], arm: [none]}
+  - product: {gs_subset: [[svalbard], [svalbard, punta_arenas]], arm: [wa, wa_ext, perm, q8, q4, none]}

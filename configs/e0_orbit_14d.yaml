@@ -1,0 +1,34 @@
+experiment: e0_orbit_14d
+# Bản journal (Amendment 4, ablation C4): CÙNG chòm/trạm/ngưỡng như e0_orbit, horizon 14 ngày.
+
+# Chòm thật: snapshot CelesTrak nhóm "planet" (Flock/Dove, SSO ~500 km).
+# Tiêu chí chọn TẤT ĐỊNH: n vệ tinh tiền tố FLOCK có NORAD ID nhỏ nhất.
+tle_file: data/tle/planet_20260917.txt
+sat_prefix: FLOCK
+n_sat: 20
+
+# Chòm tổng hợp đối chứng (Walker-Star như Kim/Svoboda/Lane 2025, arXiv 2511.14889)
+walker:
+  n_planes: 4
+  sats_per_plane: 5
+  alt_km: 550.0
+  inc_deg: 97.6
+
+# Bắt đầu mô phỏng: 0h UTC ngày sau epoch TLE, để không dùng TLE "trong tương lai"
+t_start_utc: "2026-09-18T00:00:00+00:00"
+days: 14
+min_elev_deg: 10.0
+# Trạm mặt đất: các vị trí đã biết công khai của trạm polar/xích đạo. Toạ độ
+# gần đúng theo địa danh (không phải toạ độ ăng-ten thật), mục đích là hình học.
+stations:
+  - {name: svalbard,     lat_deg: 78.23,  lon_deg: 15.39,   alt_m: 450}
+  - {name: fairbanks,    lat_deg: 64.86,  lon_deg: -147.85, alt_m: 200}
+  - {name: punta_arenas, lat_deg: -53.16, lon_deg: -70.91,  alt_m: 30}
+  - {name: singapore,    lat_deg: 1.35,   lon_deg: 103.82,  alt_m: 20}
+
+# Liên kết (trục quét rate_down ở E3; giá trị ở đây chỉ để in bảng dung lượng).
+# Lưới theo preregistration Amendment 1: trải tỉ số payload/dung lượng ~0,2..6.
+link:
+  rates_down_bps: [1200, 2400, 9600, 38400]
+  rate_up_ratio: 0.25     # rate_up = rate_down * ratio (giả định, ghi Limitations)
+  overhead_s: 10.0

@@ -1,0 +1,5 @@
+group: B3
+wave: 3
+note: THĂM DÒ. Head nhỏ không nén vs head lớn hơn có nén, theo rate.
+cells:
+  - product: {rate_down_bps: [1200, 1800, 2400, 3600, 4800, 9600], family: [linear, mlp], arm: [none, wa_ext]}

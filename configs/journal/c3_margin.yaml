@@ -1,0 +1,7 @@
+group: C3
+wave: 4
+note: THĂM DÒ. Sai số dự báo độ dài cửa sổ σ × biên an toàn margin.
+cells:
+  - product: {arm: [wa], margin: [0, 0.1, 0.2], duration_noise_s: [0, 15, 30, 60]}
+  - product: {arm: [wa_ext], margin: [0, 0.1], duration_noise_s: [0, 30, 60]}
+  - product: {arm: [q8, perm], duration_noise_s: [30, 60]}

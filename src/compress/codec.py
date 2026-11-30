@@ -64,8 +64,18 @@ LEVELS_EXT: list[Level] = [
     Level("topk5_q4", 0.05, 4),
     Level("topk2_q4", 0.02, 4),
 ]
-LEVEL_Q2 = Level("q2", 1.0, 2)   # chỉ dùng làm baseline cố định, không nằm trong thang
-LADDERS = {"prereg": LEVELS, "ext": LEVELS_EXT}
+LEVEL_Q2 = Level("q2", 1.0, 2)   # baseline cố định; trong thang chỉ có ở `dense` (journal)
+# Thang ablation A1 của bản journal (preregistration Amendment 4, 30/11/2026):
+#   dense    chỉ lượng tử hoá dày, không top-k: none > q8 > q4 > q2
+#   skip_q4  none > q8 > q4, không lọt q4 thì BỎ pass (send-or-skip)
+#   skip_q8  none > q8, không lọt q8 thì BỎ pass
+LADDERS = {
+    "prereg": LEVELS,
+    "ext": LEVELS_EXT,
+    "dense": [LEVELS[0], LEVELS[1], LEVELS_EXT[2], LEVEL_Q2],
+    "skip_q4": [LEVELS[0], LEVELS[1], LEVELS_EXT[2]],
+    "skip_q8": [LEVELS[0], LEVELS[1]],
+}
 LEVEL_BY_NAME = {lv.name: lv for lv in LEVELS + LEVELS_EXT + [LEVEL_Q2]}
 
 
@@ -101,12 +111,18 @@ def encode_decode(delta: torch.Tensor, level: Level) -> torch.Tensor:
 
 
 class ErrorFeedback:
-    """Residual tích luỹ cho một bên gửi (client hoặc server-per-client)."""
+    """Residual tích luỹ cho một bên gửi (client hoặc server-per-client).
 
-    def __init__(self, n: int):
+    `enabled=False` (ablation A3, journal): không giữ residual — gửi thẳng
+    encode_decode(Δ); phần mất do nén bị bỏ hẳn."""
+
+    def __init__(self, n: int, enabled: bool = True):
         self.residual = torch.zeros(n)
+        self.enabled = enabled
 
     def compress(self, delta: torch.Tensor, level: Level) -> torch.Tensor:
+        if not self.enabled:
+            return encode_decode(delta, level)
         corrected = delta + self.residual
         sent = encode_decode(corrected, level)
         self.residual = corrected - sent

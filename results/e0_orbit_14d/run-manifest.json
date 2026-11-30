@@ -1,0 +1,160 @@
+{
+  "experiment": "e0_orbit_14d",
+  "git_commit": "f04e100923a4f8b7fead13873d65d782b3bcca1a",
+  "git_dirty": true,
+  "config_hash": "5657d7b74f12a8f8",
+  "seeds": null,
+  "config": {
+    "experiment": "e0_orbit_14d",
+    "tle_file": "data/tle/planet_20260917.txt",
+    "sat_prefix": "FLOCK",
+    "n_sat": 20,
+    "walker": {
+      "n_planes": 4,
+      "sats_per_plane": 5,
+      "alt_km": 550.0,
+      "inc_deg": 97.6
+    },
+    "t_start_utc": "2026-09-18T00:00:00+00:00",
+    "days": 14,
+    "min_elev_deg": 10.0,
+    "stations": [
+      {
+        "name": "svalbard",
+        "lat_deg": 78.23,
+        "lon_deg": 15.39,
+        "alt_m": 450
+      },
+      {
+        "name": "fairbanks",
+        "lat_deg": 64.86,
+        "lon_deg": -147.85,
+        "alt_m": 200
+      },
+      {
+        "name": "punta_arenas",
+        "lat_deg": -53.16,
+        "lon_deg": -70.91,
+        "alt_m": 30
+      },
+      {
+        "name": "singapore",
+        "lat_deg": 1.35,
+        "lon_deg": 103.82,
+        "alt_m": 20
+      }
+    ],
+    "link": {
+      "rates_down_bps": [
+        1200,
+        2400,
+        9600,
+        38400
+      ],
+      "rate_up_ratio": 0.25,
+      "overhead_s": 10.0
+    }
+  },
+  "timestamp_utc": "2026-11-30T13:57:24.779522+00:00",
+  "lib_versions": {
+    "python": "3.13.5",
+    "numpy": "2.4.2",
+    "pandas": "3.0.0",
+    "torch": "2.11.0+cpu",
+    "torchvision": "0.26.0+cpu",
+    "scipy": "1.15.3",
+    "skyfield": "1.55",
+    "sgp4": "2.27",
+    "tifffile": "2025.2.18",
+    "cuda": "cpu-only",
+    "gpu": "none"
+  },
+  "platform": "Windows-11-10.0.22621-SP0",
+  "kaggle_kernel": null,
+  "tle_sha256": "de36cdd0af4afc3db92a3e3af0059e793da9e23ee6a812b687d699f9f66e066f",
+  "tle_file": "data/tle/planet_20260917.txt",
+  "sats_real": [
+    "FLOCK 4Q-16",
+    "FLOCK 4Q-11",
+    "FLOCK 4Q-2",
+    "FLOCK 4Q-9",
+    "FLOCK 4Q-4",
+    "FLOCK 4Q-13",
+    "FLOCK 4BE-18",
+    "FLOCK 4BE-7",
+    "FLOCK 4BE-36",
+    "FLOCK 4BE-25",
+    "FLOCK 4BE-31",
+    "FLOCK 4BE-20",
+    "FLOCK 4BE-23",
+    "FLOCK 4BE-17",
+    "FLOCK 4BE-22",
+    "FLOCK 4BE-34",
+    "FLOCK 4BE-32",
+    "FLOCK 4BE-11",
+    "FLOCK 4BE-24",
+    "FLOCK 4BE-29"
+  ],
+  "norad_ids": [
+    58271,
+    58273,
+    58320,
+    58322,
+    58327,
+    58328,
+    60480,
+    60481,
+    60486,
+    60487,
+    60488,
+    60489,
+    60490,
+    60492,
+    60494,
+    60495,
+    60497,
+    60501,
+    60505,
+    60509
+  ],
+  "walker_tle_sha256": "18148d91178aa14f590756cc9649c16d2816397380537d2a4beae2e751ff7ae8",
+  "pass_stats": [
+    {
+      "constellation": "planet",
+      "n_pass": 6208,
+      "n_sat": 20,
+      "n_gs": 4,
+      "pass_per_sat_per_day": 22.17142857142857,
+      "duration_median_s": 359.0359529999987,
+      "duration_p10_s": 187.13011390000466,
+      "duration_p90_s": 395.76613710006933,
+      "duration_min_s": 6.802337000030093,
+      "duration_max_s": 414.83162599999923,
+      "gap_median_s": 3549.7632439999143,
+      "gap_p90_s": 5569.309123700007,
+      "contact_fraction": 0.08279864941145806
+    },
+    {
+      "constellation": "walker",
+      "n_pass": 7064,
+      "n_sat": 20,
+      "n_gs": 4,
+      "pass_per_sat_per_day": 25.228571428571428,
+      "duration_median_s": 439.5024845000589,
+      "duration_p10_s": 216.77491019992158,
+      "duration_p90_s": 478.6369894000294,
+      "duration_min_s": 7.042891000048257,
+      "duration_max_s": 485.65964700002223,
+      "gap_median_s": 2367.982387999975,
+      "gap_p90_s": 5697.567216800009,
+      "contact_fraction": 0.11370031788537535
+    }
+  ],
+  "outputs": [
+    "capacity_table.csv",
+    "pass_stats.csv",
+    "passes_planet.csv",
+    "passes_walker.csv",
+    "walker_star.tle"
+  ]
+}

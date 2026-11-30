@@ -1,0 +1,7 @@
+group: D-E1
+wave: 2
+note: RESISC45 (45 lớp), tập trung. Ngân sách tối thiểu 25k vì linear 45 lớp đã 23.085 tham số.
+base: {kind: central, features: results/features_resisc45/features_resnet18.npz}
+cells:
+  - product: {family: [mlp, kan, qikan], budget: [25000, 80000, 320000]}
+  - {tag: linear, family: linear}

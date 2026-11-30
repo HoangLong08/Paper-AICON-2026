@@ -1,6 +1,8 @@
-"""Chặng GPU duy nhất: đặc trưng ResNet18 ImageNet ĐÔNG LẠNH trên EuroSAT RGB.
+"""Chặng GPU duy nhất: đặc trưng ResNet18 ImageNet ĐÔNG LẠNH trên EuroSAT RGB
+(và RESISC45 cho bản journal — config khoá `dataset`, mặc định eurosat).
 
     python scripts/run_features.py --config configs/feat.yaml
+    python scripts/run_features.py --config configs/feat_resisc45.yaml
 
 Sinh results/features/
     features_resnet18.npz   X[N,512] float32, y, split, path, row_id
@@ -29,15 +31,18 @@ from torch.utils.data import DataLoader, Dataset
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.data.eurosat import CLASSES, index_images, stratified_split  # noqa: E402
+from src.data import eurosat, resisc45  # noqa: E402
+from src.data.eurosat import stratified_split  # noqa: E402
+
+DATASETS = {"eurosat": eurosat, "resisc45": resisc45}
 from src.manifest import load_config, sha256_file, write_manifest  # noqa: E402
 
 MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
 STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
 
 
-def find_class_root(hint: Path, max_depth: int = 4) -> Path:
-    """Dò thư mục chứa đủ 10 thư mục lớp EuroSAT, bắt đầu từ `hint` rồi lên
+def find_class_root(hint: Path, CLASSES: list[str], max_depth: int = 5) -> Path:
+    """Dò thư mục chứa đủ các thư mục lớp của dataset, bắt đầu từ `hint` rồi lên
     /kaggle/input. Điểm mount trên Kaggle có thể lồng thêm một cấp so với cây
     file mà API liệt kê — không đoán, in cây ra log và dò."""
     starts = [hint, hint.parent, Path("/kaggle/input")]
@@ -54,7 +59,7 @@ def find_class_root(hint: Path, max_depth: int = 4) -> Path:
                 return d
             if depth < max_depth:
                 stack.extend((x, depth + 1) for x in d.iterdir() if x.is_dir() and not x.name.startswith("."))
-    raise FileNotFoundError(f"không tìm thấy thư mục chứa 10 lớp EuroSAT (jpg) quanh {hint}")
+    raise FileNotFoundError(f"không tìm thấy thư mục chứa {len(CLASSES)} lớp (jpg) quanh {hint}")
 
 
 class Imgs(Dataset):
@@ -142,9 +147,11 @@ def main() -> None:
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"[env ] device={dev} torch={torch.__version__}")
 
-    root = find_class_root(Path(cfg["data_root"]))
-    print(f"[data] root = {root}")
-    df = index_images(root)
+    ds = DATASETS[cfg.get("dataset", "eurosat")]
+    CLASSES = ds.CLASSES
+    root = find_class_root(Path(cfg["data_root"]), CLASSES)
+    print(f"[data] dataset={cfg.get('dataset', 'eurosat')} root = {root}")
+    df = ds.index_images(root)
     if args.limit:
         df = df.sample(n=args.limit, random_state=0).sort_index().reset_index(drop=True)
     df["split"] = stratified_split(df, cfg["split_seed"], cfg["frac_val"], cfg["frac_test"])
@@ -173,11 +180,12 @@ def main() -> None:
 
     npz = out / "features_resnet18.npz"
     np.savez_compressed(npz, X=X, y=df.y.to_numpy(np.int64), split=df.split.to_numpy().astype("U5"),
-                        path=df.path.to_numpy().astype("U64"), row_id=np.arange(len(df)))
+                        path=df.path.to_numpy().astype("U80"), row_id=np.arange(len(df)),
+                        classes=np.array(CLASSES, dtype="U40"))
     sha = sha256_file(npz)
 
     bands_root = root.parent / "EuroSATallBands"  # cùng cấp với thư mục RGB đã dò
-    geo = None if args.limit else geo_probe(bands_root, df)
+    geo = None if (args.limit or cfg.get("dataset", "eurosat") != "eurosat") else geo_probe(bands_root, df)
     geo_available = geo is not None and "lat" in geo and geo.lat.notna().mean() > 0.95
     if geo is not None:
         geo.to_csv(out / "geo.csv", index=False)
