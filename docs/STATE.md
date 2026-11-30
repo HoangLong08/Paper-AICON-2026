@@ -31,6 +31,21 @@ Phát hiện phụ có giá trị: top-k sparsification **phân kỳ muộn** (�
 
 Build: `cd paper && latexmk -pdf main.tex`. Sinh lại dẫn xuất: `python scripts/build_tables.py && python scripts/build_figures.py`.
 
+
+## BẢN JOURNAL — ĐANG CHẠY (cập nhật 30/11/2026)
+
+Yêu cầu: chạy lại thực nghiệm n=16 + ablation A–D, vẽ hình IEEE, gửi thầy (trang báo cáo riêng tư + zip). Kế hoạch đã duyệt, thiết kế khoá ở `docs/preregistration.md` **Amendment 4**.
+
+- **Harness tất định**: `src/determinism.py` (ghim MKL/ATen/oneDNN, 1 thread, mỗi run một process, fingerprint CPU + `curve_sha256`).
+  - **Cổng W0 nấc 0**: KHÔNG QUA (Intel Xeon vs AMD EPYC lệch).
+  - **Nấc 1** (tắt mkldnn): không đổi gì.
+  - **Nấc 2** (`MKL_CBWR=COMPATIBLE,STRICT`): 4/4 notebook Intel trùng sha, đang chờ một máy AMD để kết luận. Nếu Kaggle không cấp AMD, kiểm bằng WSL Ubuntu trên Ryzen local.
+- **Plan**: `configs/journal/*.yaml` → `scripts/plan_journal.py` → `configs/journal/_plan.json` (292 cfg, 4.630 job, 19 shard × ~10 h). Kaggle giới hạn **5 phiên CPU đồng thời**.
+- **Chạy một shard**: `build_kaggle_script.py --cpu --pip "skyfield==1.55 sgp4==2.27" --entry scripts/run_fl.py --entry-args "--plan configs/journal/_plan.json --shard w1s0" [--env ...] --name j_w1s0`, rồi `push_kaggle.py --name j_w1s0 --kernel hlongg28/p5-features` (nhóm D thêm `--kernel hlongg28/p5-feat-resisc45`).
+- **Tải và gộp**: `fetch_kaggle_results.py --raw <slug>` → `merge_journal.py`. Run của cổng thất bại để ở `results/j/gate/`, KHÔNG trộn vào `results/j/runs/`.
+- **Phân tích**: `run_stats_journal.py` → `build_tables_journal.py` → `build_figures_journal.py` → `cd journal && latexmk -pdf results_book.tex` → `build_journal_pack.py`. Hình 1 (sơ đồ harness) ở `journal/figures/fig01_harness.*`.
+- **Đặc trưng RESISC45**: `p5-feat-resisc45` (sha `4f341a48…`).
+
 ## Việc kế tiếp
 
 1. **Xác nhận giới hạn trang của venue (LNCS).** Bản hiện tại là 16 trang LNCS gồm tài liệu tham khảo; bản mẫu nhận được dài 12 trang. Nếu giới hạn 12 trang: cắt theo thứ tự E6 (§6.6) → E4 (§6.5) → gộp Related Work.

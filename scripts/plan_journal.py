@@ -273,7 +273,7 @@ def pack(keys: list[str], cost: dict[str, float], workers: int, target_s: float,
     if not keys:
         return {}
     total = sum(cost[k] for k in keys)
-    n = max(1, math.ceil(total / (workers * target_s * 0.95)))
+    n = max(1, math.ceil(total / (workers * target_s)))
     while True:
         bins = [(0.0, i, []) for i in range(n)]
         heapq.heapify(bins)
