@@ -28,3 +28,7 @@ results/_local*
 
 # Goi nguon gui Overleaf: sinh lai bang scripts/make_overleaf_zip.py
 paper-overleaf.zip
+
+# Slide: node_modules cai bang npm install trong slides/
+slides/node_modules/
+slides/package-lock.json
