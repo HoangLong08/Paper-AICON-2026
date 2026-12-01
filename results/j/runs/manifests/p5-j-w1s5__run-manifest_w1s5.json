@@ -1,0 +1,86 @@
+{
+  "experiment": "journal",
+  "git_commit": "a2d0ceb065173c9f964e82383d219b7bc9a799be",
+  "git_dirty": false,
+  "config_hash": "62e37eb589cc4f7c",
+  "seeds": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15
+  ],
+  "config": {
+    "plan": "configs/journal/_plan.json",
+    "plan_sha256": "789ceb7f966db425abd8c6a2d222900c669e051c88f233435bc78b7224cfef48",
+    "shard": "w1s5",
+    "seeds": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15
+    ]
+  },
+  "timestamp_utc": "2026-12-01T13:09:02.769183+00:00",
+  "lib_versions": {
+    "python": "3.13.18",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "torch": "2.11.0+cpu",
+    "torchvision": "0.26.0+cpu",
+    "scipy": "1.16.3",
+    "skyfield": "1.55",
+    "sgp4": "2.27",
+    "tifffile": "2026.10.15",
+    "cuda": "cpu-only",
+    "gpu": "none"
+  },
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "kaggle_kernel": "Batch",
+  "synthetic": false,
+  "smoke": false,
+  "shard": "w1s5",
+  "n_runs": 270,
+  "deferred": [],
+  "pinned_env": {
+    "MKL_CBWR": "COMPATIBLE,STRICT",
+    "ATEN_CPU_CAPABILITY": "avx2",
+    "ONEDNN_MAX_CPU_ISA": "AVX2",
+    "DNNL_MAX_CPU_ISA": "AVX2",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "torch_threads_per_process": 1,
+  "maxtasksperchild": 1,
+  "workers": 4,
+  "cpu_count": 4,
+  "fingerprint": {
+    "fp_cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "fp_torch": "2.11.0+cpu",
+    "fp_cpu_capability": "AVX2",
+    "fp_platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "fp_mkldnn": "True",
+    "fp_env_MKL_CBWR": "COMPATIBLE,STRICT",
+    "fp_env_ATEN_CPU_CAPABILITY": "avx2",
+    "fp_env_ONEDNN_MAX_CPU_ISA": "AVX2",
+    "fp_env_DNNL_MAX_CPU_ISA": "AVX2",
+    "fp_env_OMP_NUM_THREADS": "1",
+    "fp_env_MKL_NUM_THREADS": "1",
+    "fp_env_OPENBLAS_NUM_THREADS": "1",
+    "fp_env_P5_PIN_OVERRIDE": "",
+    "fp_env_P5_MKLDNN_OFF": ""
+  },
+  "wall_hours": 10.39405989918444,
+  "inputs_sha256": {
+    "results/e0_orbit/passes_planet.csv": "a5342bc199be00f49c8c0d875c97ec55acfe26cc00138bbb31d4d33ccdbb6e7d",
+    "results/features/features_resnet18.npz": "b38b933288920a9c5ead6365270eb5e4b2fe4580a81f0834ffaca3f784701132"
+  }
+}
