@@ -60,6 +60,8 @@ ARM = {  # nhãn, màu, kiểu nét, marker
     "tk2": ("Fixed top-2% 4-bit", RED, ":", "h"),
     "none": ("No compression", NEUTRAL, "-", "x"),
 }
+LV_LABEL = {"none": "fp32", "q8": "8-bit", "q4": "4-bit", "q2": "2-bit", "topk20_q8": "top-20% 8-bit",
+            "topk10_q4": "top-10% 4-bit", "topk5_q4": "top-5% 4-bit", "topk2_q4": "top-2% 4-bit"}
 FAMILY = {"linear": ("Linear", GREEN, "s"), "mlp": ("MLP", VIOLET, "^"), "kan": ("B-spline KAN", RED, "v"),
           "qikan": ("QI-KAN (Fourier)", BLUE, "o")}
 
@@ -309,8 +311,8 @@ def fig_mechanism():
                 for k, v in json.loads(js).items():
                     tot[k] = tot.get(k, 0) + v
             s = sum(tot.values()) or 1
-            bars.append((f"{ARM[arm][0].split('(')[1].rstrip(')').replace('prereg. ladder', 'prereg.')}\n{direc}",
-                         {k: v / s for k, v in tot.items()}))
+            short = {"wa": "prereg.", "wa_ext": "Pareto", "wa_dense": "dense"}[arm]
+            bars.append((f"{short}\n{direc}", {k: v / s for k, v in tot.items()}))
     if bars:
         xs = np.arange(len(bars))
         bottom = np.zeros(len(bars))
@@ -318,12 +320,13 @@ def fig_mechanism():
             vals = np.array([bb[1].get(lv, 0.0) for bb in bars])
             if vals.sum() == 0:
                 continue
-            b.bar(xs, vals, bottom=bottom, color=lv_col[lv], width=0.72, edgecolor=SURF, lw=0.6, label=lv)
+            b.bar(xs, vals, bottom=bottom, color=lv_col[lv], width=0.72, edgecolor=SURF, lw=0.6, label=LV_LABEL[lv])
             bottom += vals
-        b.set_xticks(xs, [bb[0] for bb in bars], fontsize=5.5)
+        b.set_xticks(xs, [bb[0] for bb in bars], fontsize=6)
         b.set_ylabel("share of transmissions")
         b.set_ylim(0, 1)
-        b.legend(loc="upper center", bbox_to_anchor=(0.5, -0.32), ncol=4, fontsize=5.5)
+        b.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=4, fontsize=5.5, handlelength=1.0,
+                 columnspacing=0.8)
         b.grid(axis="x", visible=False)
     else:
         pending(b)
@@ -434,6 +437,7 @@ def fig_fits_window():
               ("D", "RESISC45 (45 classes)", [("linear", None), ("mlp", None), ("qikan", None)]))
     for ax, (g, title, heads) in zip(axs, panels):
         any_ = False
+        labels = []   # (x, y, text) — nhãn một lần mỗi head, giãn dọc để không chồng
         for fam, bud in heads:
             for arm, off in (("none", -0.02), ("wa", 0.0), ("wa_ext", 0.02)):
                 tag = f"{fam}_b{bud}_{arm}" if bud else f"{fam}_{arm}"
@@ -447,10 +451,18 @@ def fig_fits_window():
                 mk = {"none": "x", "wa": "o", "wa_ext": "D"}[arm]
                 ax.errorbar(x, y, yerr=[[y - lo], [hi - y]], fmt=mk, color=col, mfc=col if arm != "wa" else SURF,
                             mec=col, ms=4, elinewidth=0.8, capsize=1.5, zorder=3)
-                if arm == "wa_ext" or (arm == "none" and fam == "linear"):
-                    ax.annotate(f"{FAMILY[fam][0]} {_params(g, tag)/1000:.1f}k", (x, y), xytext=(4, 2),
-                                textcoords="offset points", fontsize=5.5, color=INK2)
+                if arm == "wa_ext" or (arm == "none" and fam == "linear" and cell(g, tag.replace("_none", "_wa_ext")) is None):
+                    labels.append((x, y, f"{FAMILY[fam][0]} {_params(g, tag)/1000:.1f}k"))
                 any_ = True
+        placed: list = []
+        for x, y, t in sorted(labels, key=lambda z: -z[1]):
+            ly = y
+            for px, py in placed:
+                if abs(np.log10(px) - np.log10(x)) < 0.15 and abs(py - ly) < 6:
+                    ly = py - 6
+            placed.append((x, ly))
+            ax.annotate(t, (x, y), xytext=(x * 1.12, ly + 1.5), textcoords="data", fontsize=5.5, color=INK2,
+                        va="center", arrowprops=dict(arrowstyle="-", color=GRID, lw=0.5) if abs(ly - y) > 2 else None)
         ax.axvline(cap_kib, color=INK2, lw=0.7)
         ax.axvspan(1, cap_kib, color=AQUA, alpha=0.07, lw=0)
         ax.text(cap_kib, 3, " median uplink window\n (2.4 kbps / 4)", fontsize=5.5, color=INK2, va="bottom")
