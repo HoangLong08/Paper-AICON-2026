@@ -46,6 +46,19 @@ Yêu cầu: chạy lại thực nghiệm n=16 + ablation A–D, vẽ hình IEEE,
 - **Phân tích**: `run_stats_journal.py` → `build_tables_journal.py` → `build_figures_journal.py` → `cd journal && latexmk -pdf results_book.tex` → `build_journal_pack.py`. Hình 1 (sơ đồ harness) ở `journal/figures/fig01_harness.*`.
 - **Đặc trưng RESISC45**: `p5-feat-resisc45` (sha `4f341a48…`).
 
+
+### Tiến độ chiến dịch (cập nhật 01/12/2026 20:40)
+| Lượt | Notebook | Trạng thái |
+|---|---|---|
+| W0 | cổng, nấc 2 | xong; canary_ref chốt |
+| 1 | w1s0–s4 | xong, đã gộp (s1–s4 hoãn 85–108 job/shard do chạm mốc 11 h) |
+| 2 | w1s5, w2s0–s3 | xong 20:3x 01/12; đang tải/gộp |
+| 3 | m1s0–s4 (shard bù: W1 hoãn + W3 + W4, commit 18f323c) | đẩy 20:36 01/12, xong ~06:00 02/12 |
+| 4 | m1s5–s9 | CHƯA ĐẨY — đẩy khi có slot: `python scripts/push_kaggle.py --name j_m1sN --kernel hlongg28/p5-features --kernel hlongg28/p5-feat-resisc45` |
+| 5 | m2* = phần hoãn của lượt 2 (+ lượt 3–4) | tạo bằng `plan_journal.py --missing results/j/runs --waves 1,2,3,4 --exclude-shards <shard đang chạy/đã lên lịch> --target-h 9.5` |
+
+Bài học: hàng đợi đẩy chạy nền (kể cả process tách riêng) CHẾT khi session Claude Code kết thúc ⇒ mỗi lần quay lại phải kiểm trạng thái và đẩy tay. Kiểm trạng thái: `python -m kaggle kernels status hlongg28/p5-j-<shard>`. ĐỪNG đẩy lại slug đang RUNNING (tạo version mới).
+
 ## Việc kế tiếp
 
 1. **Xác nhận giới hạn trang của venue (LNCS).** Bản hiện tại là 16 trang LNCS gồm tài liệu tham khảo; bản mẫu nhận được dài 12 trang. Nếu giới hạn 12 trang: cắt theo thứ tự E6 (§6.6) → E4 (§6.5) → gộp Related Work.
