@@ -1,0 +1,12 @@
+{
+ "n_duplicated_jobs": 8,
+ "n_mismatch": 0,
+ "canary_rows": 2,
+ "canary_all_identical": true,
+ "cpu_models": [
+  "Intel(R) Xeon(R) CPU @ 2.20GHz"
+ ],
+ "runs_per_cpu": {
+  "Intel(R) Xeon(R) CPU @ 2.20GHz": 961
+ }
+}

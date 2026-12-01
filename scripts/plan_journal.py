@@ -256,7 +256,25 @@ def est_cost(run: dict) -> float:
         cap_up = run["rate_down_bps"] * run["rate_up_ratio"] * (MEDIAN_PASS_S - run["overhead_s"]) / 8
         act = 1.0 if fp32_bytes_est(run) <= cap_up else 0.0
     f = (run["days"] / 7.0) * (run["local_epochs"] / 2.0) * (1.25 if "resisc" in run["features"] else 1.0)
-    return STARTUP_S + (over + act * train) * f * 1.15
+    return (STARTUP_S + (over + act * train) * f * 1.15) * calib(run)
+
+
+def calib(run: dict) -> float:
+    """Hiệu chỉnh theo wall_s THẬT của wave 1 (01/12/2026, 892 job FL, Kaggle Intel 4 process):
+    trung vị thực/ước lượng = 1,09 nhưng lệch theo nhóm — QI-KAN 19,5k mức cố định ≈1,20,
+    window-aware ≈1,08, permuted ≈0,90; head 80k (QI-KAN, MLP) ≈1,50; KAN 80k ≈1,20;
+    FedAvg/FedProx ≈0,62 (vòng đồng bộ bỏ update cũ ⇒ ít lần train)."""
+    fam, sch = run["family"], run["scheduler"]
+    c = 1.0
+    if fam in ("qikan", "mlp") and run["budget"] >= 80000:
+        c = 1.5
+    elif fam == "kan":
+        c = 1.2 if run["budget"] >= 80000 else 1.1
+    elif fam == "qikan":
+        c = 1.2 if sch.startswith("fixed_") else (0.9 if sch == "permuted" else 1.08)
+    if run["algo"] in ("fedavg", "fedprox"):
+        c *= 0.62
+    return c
 
 
 # ----------------------------------------------------------------------------- shard
@@ -372,9 +390,16 @@ def summary(plan: dict) -> None:
               f"jobs {sum(len(d['jobs']) for d in ds)}")
 
 
-def add_missing(plan: dict, runs_dir: Path, waves: list[int], workers: int, target_h: float) -> list[str]:
+def add_missing(plan: dict, runs_dir: Path, waves: list[int], workers: int, target_h: float,
+                exclude_shards: list[str] | None = None) -> list[str]:
+    """Shard bù cho job chưa có kết quả. `exclude_shards`: shard đang chạy — job của chúng
+    không đưa vào shard bù (tránh chạy trùng). Chi phí tính lại bằng est_cost đã hiệu chỉnh."""
     have = {p.stem for p in (runs_dir / "curves").glob("*.json")} if (runs_dir / "curves").exists() else set()
-    miss = [r for r, j in plan["jobs"].items() if j["wave"] in waves and r not in have and r not in plan["canary"]]
+    busy = {r for s in (exclude_shards or []) for r in plan["shards"][s]["jobs"]}
+    miss = [r for r, j in plan["jobs"].items() if j["wave"] in waves and r not in have
+            and r not in plan["canary"] and r not in busy]
+    for r in miss:
+        plan["jobs"][r]["est_s"] = round(est_cost(plan["cfgs"][plan["jobs"][r]["cfg_hash"]]), 1)
     n = 1 + max([int(s[1:].split("s")[0]) for s in plan["shards"] if s.startswith("m")] or [0])
     new = pack(miss, {r: plan["jobs"][r]["est_s"] for r in miss}, workers, target_h * 3600, f"m{n}")
     plan["shards"].update(new)
@@ -390,10 +415,12 @@ def main() -> None:
     ap.add_argument("--summary", action="store_true")
     ap.add_argument("--missing", default=None)
     ap.add_argument("--waves", default="1", help="danh sách wave cho --missing, vd. 1,2")
+    ap.add_argument("--exclude-shards", default="", help="shard đang chạy, vd. w1s5,w2s0")
     args = ap.parse_args()
     if args.missing:
         plan = json.loads(PLAN.read_text(encoding="utf-8"))
-        add_missing(plan, ROOT / args.missing, [int(w) for w in args.waves.split(",")], args.workers, args.target_h)
+        add_missing(plan, ROOT / args.missing, [int(w) for w in args.waves.split(",")], args.workers, args.target_h,
+                    [s for s in args.exclude_shards.split(",") if s])
     else:
         plan = build(ROOT / args.cfg_dir, args.workers, args.target_h)
     summary(plan)
