@@ -54,6 +54,11 @@ Yêu cầu: chạy lại thực nghiệm n=16 + ablation A–D, vẽ hình IEEE,
 | 1–4 | w1s0–s5, w2s0–s3, m1s0–s9 | **xong, gộp đủ 100 % (4.630 job)**; thống kê/hình/bảng/results book v1 ở commit `8fdac67` |
 | 5 | w5s0–s4 (Amendment 5: EF server cộng residual hai lần → độ nhạy `ef=client`/`none`, 672 job) | đẩy 16:45 02/12, dự kiến xong ~01:30 03/12. Khi xong: `fetch_kaggle_results.py --raw p5-j-w5sN` ×5 → `merge_journal.py` → thống kê/bảng/hình → điền mục 4 của `journal/REPORT.md` → ARS outline → `build_journal_pack.py` → publish trang báo cáo |
 
+**Review ARS (02/12 17:40, methodology-focus → major revision).**
+- Toàn văn ở `journal/REVIEW_ARS.md`. Đã sửa theo review (mục 10 của `journal/REPORT.md`).
+- **Amendment 6** (commit `0195f5b`, trước output wave 5): family hiệu chỉnh R1b-c / R2-c / R2x-c / H5-c / H7-c → GIỮ / HẠ MỨC / RÚT (`tab_A6`).
+- Còn mở, chờ người dùng quyết: (a) wave 6 khẳng định trên seed 16–31 dưới `ef=client` + kiểm định bản đồ chế độ; (b) nhân tố lịch pass; (c) QI-KAN n_freq = 1 trong FL.
+
 **Lỗi EF (Amendment 5).** `src/fed/sim.py` bước UP nén `server.g − server_view[sat]` (đã chứa phần chưa gửi) rồi `ErrorFeedback` server cộng residual lần nữa ⇒ top-k phân kỳ (test `test_server_ef_double_counts_residual_amendment5`). Thiết kế đúng = `ef=client`. KHÔNG sửa mặc định `ef=both` (giữ tái lập các run đã có); mọi so sánh hiệu chỉnh nằm ở nhóm F1/F2.
 
 Bài học: hàng đợi đẩy chạy nền (kể cả process tách riêng) CHẾT khi session Claude Code kết thúc ⇒ mỗi lần quay lại phải kiểm trạng thái và đẩy tay. Kiểm trạng thái: `python -m kaggle kernels status hlongg28/p5-j-<shard>`. ĐỪNG đẩy lại slug đang RUNNING (tạo version mới).
