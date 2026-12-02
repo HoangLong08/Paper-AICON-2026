@@ -11,13 +11,6 @@ data/skyfield/
 de-xuat/*.aux
 de-xuat/*.log
 de-xuat/*.out
-paper/*.aux
-paper/*.log
-paper/*.out
-paper/*.bbl
-paper/*.blg
-paper/*.fls
-paper/*.fdb_latexmk
 
 # Script Kaggle sinh tu dong: ban chinh nam tren Kaggle (versioned), commit hash + sha12 nam trong file
 notebooks/
@@ -25,9 +18,6 @@ notebooks/
 results/_smoke*/
 
 results/_local*
-
-# Goi nguon gui Overleaf: sinh lai bang scripts/make_overleaf_zip.py
-paper-overleaf.zip
 
 # Slide: node_modules cai bang npm install trong slides/
 slides/node_modules/
@@ -37,6 +27,8 @@ slides/package-lock.json
 results/j/_raw/
 results/j/runs/curves/
 journal-results-pack.zip
+# ban sao du lieu tom tat do build_journal_pack.py chep tu results/j/ (nguon da commit)
+journal/data/
 results/j/_gate_raw/
 
 # LaTeX phu tro cua results book

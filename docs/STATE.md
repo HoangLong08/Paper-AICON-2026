@@ -20,16 +20,13 @@ Phát hiện phụ có giá trị: top-k sparsification **phân kỳ muộn** (�
 
 `p5-features` (GPU T4, 14 phút) · `p5-e1-models` · `p5-e2-algos` · `p5-e3-s0..s3` · `p5-e3b-seeds` · `p5-e4-noniid` · `p5-e5-s0/s1` · `p5-e6-ladder`. Tổng GPU dùng: ~14 phút trên hạn mức 30 giờ/tuần. Mọi notebook sinh bởi `scripts/build_kaggle_script.py` (nhúng mã + sha12), đẩy bằng `scripts/push_kaggle.py`, tải về bằng `scripts/fetch_kaggle_results.py`.
 
-## Bản thảo paper — ĐÃ VIẾT XONG (18/09/2026)
+## Bài hội nghị — ĐÃ BỎ (02/12/2026), chỉ làm journal
 
-`paper/main.tex` đầy đủ, **đã chuyển sang Springer LNCS (21/09/2026)** theo bản mẫu nhận được (`main.pdf` ở gốc repo): `llncs` [runningheads] + `splncs04`, hiện tên 3 tác giả (Vo Hoang Long Nguyen, Phuc Hao Do — Danang Architecture University; Nang Hung Van Nguyen — University of Science and Technology; nộp double-blind thì đổi `\anonymoustrue`), abstract rút còn 248 từ (giới hạn LNCS 150–250). Build ra **16 trang LNCS** (bản IEEE cũ: 8 trang hai cột), 0 overfull, 0 tham chiếu thiếu, `check_paper.py` **PASS**. `llncs.cls` v2.26 và `splncs04.bst` nằm sẵn trong `paper/`. Khung đã đảo theo phán quyết: **C3 (harness) → C1 (kết quả hỗn hợp có kiểm soát) → C2 (phát hiện âm)**, cộng mục riêng cho "model-fits-window" (E5c) là kết quả mạnh nhất.
+Người dùng đã bỏ bài hội nghị. Vì vậy `paper/`, `paper-overleaf.zip`, `scripts/build_tables.py`, `scripts/build_figures.py` và `scripts/make_overleaf_zip.py` đã được gỡ khỏi repo.
 
-- Tiêu đề đổi thành *Window-Aware Compression for Federated Learning over LEO Constellations: An Open Harness and a Preregistered Benchmark*. **Bỏ "Quantum-Inspired" khỏi tiêu đề** cho khớp tiền lệ paper #3 và cho khớp việc C2 là phát hiện âm. Muốn giữ tiêu đề cũ thì sửa `\title` trong `paper/main.tex`.
-- Dùng đủ 7 bảng + 4 hình (thêm `fig_e5c` mới).
-- 25 tài liệu tham khảo trong `paper/refs.bib`, mỗi cái có dòng VERIFIED/PARTIAL trong `de-xuat/citations-verified.md`.
-- Số trong văn xuôi đi qua `paper/tables/macros.tex` (sinh tự động). **Không gõ số trực tiếp vào `main.tex`.**
+Bản cuối nằm ở tag git **`conference-final`**: LNCS 17 trang, email thầy Hảo `haodp@dau.edu.vn`. Cần xem lại thì chạy `git checkout conference-final -- paper`.
 
-Build: `cd paper && latexmk -pdf main.tex`. Sinh lại dẫn xuất: `python scripts/build_tables.py && python scripts/build_figures.py`.
+Hiện chỉ còn **một** sản phẩm là `journal-results-pack.zip`, sinh bằng `scripts/build_journal_pack.py`.
 
 
 ## BẢN JOURNAL — ĐANG CHẠY (cập nhật 30/11/2026)
@@ -63,7 +60,6 @@ Yêu cầu: chạy lại thực nghiệm n=16 + ablation A–D, vẽ hình IEEE,
   - **đừng** đẩy lại slug đang RUNNING.
 - Phân tích viết sẵn: `confirm_A7` → `tab_A7` (A7-1: R1b-r / R2-r / H5-r, Holm m = 3; A7-2: 4 chế độ × 2 thang so với q4, Holm m = 8).
 
-**Bài hội nghị (02/12 19:10, commit `e8a1921`).** Đã công bố lỗi EF server và phạm vi tái lập; sửa `\paramsLinear` 5.130, nhãn `fig_e5c` (số tham số thật, KiB), 8 scheduler phân biệt. Số liệu giữ nguyên. 17 trang LNCS. `paper-overleaf.zip` đóng gói lại từ commit sạch.
 
 **Review ARS (02/12 17:40, methodology-focus → major revision).**
 - Toàn văn ở `journal/REVIEW_ARS.md`. Đã sửa theo review (mục 10 của `journal/REPORT.md`).
@@ -76,10 +72,9 @@ Bài học: hàng đợi đẩy chạy nền (kể cả process tách riêng) CH
 
 ## Việc kế tiếp
 
-1. **Xác nhận giới hạn trang của venue (LNCS).** Bản hiện tại là 16 trang LNCS gồm tài liệu tham khảo; bản mẫu nhận được dài 12 trang. Nếu giới hạn 12 trang: cắt theo thứ tự E6 (§6.6) → E4 (§6.5) → gộp Related Work.
-2. Chạy `/ars-reviewer` nội bộ trên `paper/main.pdf` trước khi nộp.
-3. Rà lại phần "Reproducibility": trước khi nộp phải thay bằng URL repo thật (hiện chỉ nói "released together", chưa có link).
-4. Cân nhắc đọc nguyên văn TR 38.821 nếu reviewer mảng NTN đòi tham số link budget; hiện chỉ trích làm bối cảnh.
+1. Wave 5 xong (khoảng 01:00 ngày 03/12) → tải và gộp → `tab_A6`.
+2. Wave 6 xong (khoảng 09:00–10:00 ngày 03/12) → tải và gộp → `tab_A7`.
+3. Chạy lại toàn bộ khâu phân tích → `build_journal_pack.py` → trang báo cáo riêng tư cho thầy.
 
 ## Quyết định đã chốt (không mở lại nếu không có lý do mới)
 

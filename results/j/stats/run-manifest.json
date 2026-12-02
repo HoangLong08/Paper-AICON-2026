@@ -1,6 +1,6 @@
 {
   "experiment": "journal_stats",
-  "git_commit": "e8a1921bc5add6ec6c304fc493bb38be94fefc57",
+  "git_commit": "8285115b69507227bcd798d33e21b57b432ded2f",
   "git_dirty": true,
   "config_hash": "7a4064d0907494cc",
   "seeds": null,
@@ -31,7 +31,7 @@
       "W0"
     ]
   },
-  "timestamp_utc": "2026-12-02T12:09:56.838066+00:00",
+  "timestamp_utc": "2026-12-02T14:48:39.675217+00:00",
   "lib_versions": {
     "python": "3.13.5",
     "numpy": "2.4.2",
