@@ -26,6 +26,7 @@ slides/package-lock.json
 # Journal: output tho tung notebook va curve tung run (da gop vao results/j/runs/{metrics.csv,curves.csv.gz})
 results/j/_raw/
 results/j/runs/curves/
+journal-overleaf.zip
 journal-results-pack.zip
 # ban sao du lieu tom tat do build_journal_pack.py chep tu results/j/ (nguon da commit)
 journal/data/
@@ -37,3 +38,6 @@ journal/*.fdb_latexmk
 journal/*.fls
 journal/*.log
 journal/*.out
+journal/*.bbl
+journal/*.blg
+journal/*.synctex.gz

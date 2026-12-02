@@ -1,24 +1,89 @@
-"""Đóng gói kết quả journal gửi thầy: journal/ (hình, bảng, results book, REPORT) + dữ liệu tóm tắt -> zip.
+"""Đóng gói bản thảo journal thành một zip upload thẳng lên Overleaf: journal-overleaf.zip.
 
     python scripts/build_journal_pack.py
 
-Yêu cầu đã chạy trước: run_stats_journal.py, build_tables_journal.py, build_figures_journal.py,
-và `cd journal && latexmk -pdf results_book.tex`.
-Sinh: journal/data/{cells.csv, confirmatory.json, paired_explore.csv, determinism.json, coverage.csv}
-      journal-results-pack.zip (gốc repo, gitignore) — mtime cố định để zip tái lập byte.
+Chạy trước (theo thứ tự):
+    run_stats_journal.py -> build_tables_journal.py -> paper_macros_journal.py -> build_figures_journal.py
+    cd journal && latexmk -pdf main.tex && latexmk -pdf results_book.tex
+
+Cấu trúc zip (không có thư mục bọc, main.tex nằm ở gốc để Overleaf nhận làm file chính):
+    main.tex, refs.bib                 bản thảo IEEEtran
+    results_book.tex                   supplementary: đủ mọi bảng và hình
+    figures/, tables/                  hình và bảng sinh tự động (gồm tables/macros.tex, tables/paper_macros.tex)
+    notes/main.pdf, notes/results_book.pdf   bản đã biên dịch để đọc nhanh
+    notes/REPORT.md, notes/REVIEW_ARS.md, notes/data/   báo cáo nội bộ, review, dữ liệu tóm tắt
+    README.md                          commit, các chỗ còn \\pend / \\authorsconfirm
+mtime cố định để cùng nội dung thì zip trùng byte.
 """
 
 from __future__ import annotations
 
+import re
 import shutil
+import subprocess
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 J = ROOT / "results" / "j"
 OUT = ROOT / "journal"
-ZIP = ROOT / "journal-results-pack.zip"
+ZIP = ROOT / "journal-overleaf.zip"
+OLD_ZIP = ROOT / "journal-results-pack.zip"
 FIXED_TIME = (2026, 12, 1, 0, 0, 0)
+
+
+def _git(*args: str) -> str:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+
+
+def _marks(tex: str, cmd: str) -> list[str]:
+    """Nội dung các \\cmd{...} (cân ngoặc), bỏ dòng comment, theo thứ tự xuất hiện."""
+    tex = re.sub(r"(?m)(?<!\\)%.*$", "", tex)
+    out, i, key = [], 0, "\\" + cmd + "{"
+    while (i := tex.find(key, i)) >= 0:
+        j, depth = i + len(key), 1
+        while depth and j < len(tex):
+            depth += {"{": 1, "}": -1}.get(tex[j], 0)
+            j += 1
+        body = " ".join(tex[i + len(key): j - 1].split())
+        if not body.startswith("#"):  # bỏ định nghĩa \newcommand
+            out.append(body)
+        i = j
+    return out
+
+
+def readme(main_tex: str) -> str:
+    commit = _git("rev-parse", "--short=12", "HEAD")
+    dirty = bool(_git("status", "--porcelain", "--", "journal", "scripts"))
+    pend = _marks(main_tex, "pend")
+    auth = _marks(main_tex, "authorsconfirm")
+    macros = (OUT / "tables" / "paper_macros.tex").read_text(encoding="utf-8")
+    n_pend_macro = len(re.findall(r"\\newcommand\{\\\w+\}\{\\pend", macros))
+    lines = [
+        "# Bản thảo journal, paper #5",
+        "",
+        f"Sinh từ commit `{commit}`{' (có thay đổi chưa commit trong journal/ hoặc scripts/)' if dirty else ''}"
+        " bằng `scripts/build_journal_pack.py`.",
+        "",
+        "**Overleaf:** New Project → Upload Project → chọn zip này. File chính là `main.tex` (IEEEtran journal),"
+        " compiler pdfLaTeX. `results_book.tex` là phụ lục: đủ mọi bảng và hình. Bản đã biên dịch nằm ở `notes/`.",
+        "",
+        "**Quy ước:**",
+        "- Mọi con số trong văn xuôi là macro trong `tables/paper_macros.tex` và `tables/macros.tex`."
+        " Hai file này do script sinh từ `results/j/`. Không gõ số bằng tay.",
+        "- `\\pend{...}` (chữ đỏ) là chỗ chờ kết quả wave 5 (Amendment 6) và wave 6 (Amendment 7).",
+        "- `\\authorsconfirm{...}` (chữ xanh) là ô để tác giả điền.",
+        "",
+        f"## Còn chờ kết quả: {len(pend)} chỗ `\\pend` trong văn bản, {n_pend_macro} macro số liệu đang pending",
+        "",
+        *[f"- {p}" for p in pend],
+        "",
+        f"## Tác giả cần điền ({len(auth)})",
+        "",
+        *[f"- {a}" for a in auth],
+        "",
+    ]
+    return "\n".join(lines)
 
 
 def main() -> None:
@@ -29,18 +94,29 @@ def main() -> None:
                 J / "runs" / "determinism.csv"):
         if src.exists():
             shutil.copy2(src, data / (src.name if src.parent.name == "stats" else f"runs_{src.name}"))
-    files = []
-    for sub in ("figures", "tables", "data"):
-        files += sorted(p for p in (OUT / sub).rglob("*") if p.is_file())
-    for extra in ("REPORT.md", "REVIEW_ARS.md", "OUTLINE.md", "results_book.pdf", "results_book.tex"):
-        if (OUT / extra).exists():
-            files.append(OUT / extra)
+
+    entries: list[tuple[str, bytes]] = []
+    for name in ("main.tex", "refs.bib", "results_book.tex"):
+        entries.append((name, (OUT / name).read_bytes()))
+    for sub in ("figures", "tables"):
+        entries += [(p.relative_to(OUT).as_posix(), p.read_bytes())
+                    for p in sorted((OUT / sub).rglob("*")) if p.is_file()]
+    for name in ("main.pdf", "results_book.pdf", "REPORT.md", "REVIEW_ARS.md"):
+        if (OUT / name).exists():
+            entries.append((f"notes/{name}", (OUT / name).read_bytes()))
+    entries += [(f"notes/{p.relative_to(OUT).as_posix()}", p.read_bytes())
+                for p in sorted(data.rglob("*")) if p.is_file()]
+    entries.append(("README.md", readme((OUT / "main.tex").read_text(encoding="utf-8")).encode("utf-8")))
+
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
-        for f in files:
-            info = zipfile.ZipInfo(f"journal-results/{f.relative_to(OUT).as_posix()}", FIXED_TIME)
+        for arc, blob in entries:
+            info = zipfile.ZipInfo(arc, FIXED_TIME)
             info.compress_type = zipfile.ZIP_DEFLATED
-            z.writestr(info, f.read_bytes())
-    print(f"[pack] {len(files)} file -> {ZIP.name} ({ZIP.stat().st_size/1e6:.1f} MB)")
+            z.writestr(info, blob)
+    if OLD_ZIP.exists():
+        OLD_ZIP.unlink()
+        print(f"[pack] đã xoá {OLD_ZIP.name} (thay bằng {ZIP.name})")
+    print(f"[pack] {len(entries)} file -> {ZIP.name} ({ZIP.stat().st_size / 1e6:.1f} MB)")
 
 
 if __name__ == "__main__":

@@ -97,3 +97,34 @@ Ngày verify: 2026-09-18. Cùng phương pháp: đọc nguồn gốc (PDF nhà x
 ⚠️ Ta **chưa đọc nguyên văn nội dung** TR 38.821/38.811, nên chỉ được trích dẫn chúng làm **bối cảnh chuẩn hoá**, tuyệt đối không lấy con số link budget cụ thể nào từ đó. Mô hình liên kết trong bài vẫn là giả định tự khai (rate là trục quét), đúng như `src/orbit/linkbudget.py` đã ghi.
 
 **`efficientkan`** -- README xác nhận: *"This repository contains an efficient implementation of Kolmogorov-Arnold Network (KAN)"* và trỏ về bản gốc `KindXiaoming/pykan`. Không nêu tên tác giả thật, không nêu license trong README. ⇒ Trích dẫn được dưới dạng **software note** (ta theo quy ước lớp hoá của repo này trong `src/models/heads.py`), không trích như một công trình có bình duyệt.
+
+---
+
+## Bổ sung cho bản journal (verify 02/12/2026)
+
+Phương pháp: một agent kiểm từng mục trên nguồn chính thức (trang proceedings của PMLR/NeurIPS/MLSys/ISCA, Crossref cho DOI, iclr.cc). Riêng ba bài EF (DoubleSqueeze, EF21-P, STC) và MCM, agent đọc thêm thuật toán trong PDF toàn văn. dblp/OpenReview chặn truy cập tự động nên không dùng.
+
+| key | Title | Authors | Year | Venue / nguồn | URL / DOI | Trạng thái |
+|---|---|---|---|---|---|---|
+| `seide2014onebit` | 1-Bit Stochastic Gradient Descent and its Application to Data-Parallel Distributed Training of Speech DNNs | Seide, Fu, Droppo, Li, Yu | 2014 | Interspeech 2014, pp. 1058--1062 | DOI 10.21437/Interspeech.2014-274 | **VERIFIED** |
+| `stich2018sparsified` | Sparsified SGD with Memory | Stich, Cordonnier, Jaggi | 2018 | NeurIPS 31, pp. 4447--4458 | https://proceedings.neurips.cc/paper/2018/hash/b440509a0106086a67bc2ea9df0a1dab-Abstract.html | **VERIFIED** |
+| `karimireddy2019ef` | Error Feedback Fixes SignSGD and other Gradient Compression Schemes | Karimireddy, Rebjock, Stich, Jaggi | 2019 | ICML, PMLR 97, pp. 3252--3261 | https://proceedings.mlr.press/v97/karimireddy19a.html | **VERIFIED** |
+| `tang2019doublesqueeze` | DoubleSqueeze: Parallel SGD with Double-pass Error-Compensated Compression | Tang, Yu, Lian, Zhang, Liu (thứ tự theo PMLR) | 2019 | ICML, PMLR 97, pp. 6155--6165 | https://proceedings.mlr.press/v97/tang19d.html | **VERIFIED** |
+| `richtarik2021ef21` | EF21: A New, Simpler, Theoretically Better, and Practically Faster Error Feedback | Richtárik, Sokolov, Fatkhullin | 2021 | NeurIPS 34, pp. 4384--4396 | https://proceedings.neurips.cc/paper/2021/hash/231141b34c82aa95e48810a9d1b33a79-Abstract.html | **VERIFIED** |
+| `gruntkowska2023ef21p` | EF21-P and Friends: Improved Theoretical Communication Complexity for Distributed Optimization with Bidirectional Compression | Gruntkowska, Tyurin, Richtárik | 2023 | ICML, PMLR 202, pp. 11761--11807 | https://proceedings.mlr.press/v202/gruntkowska23a.html | **VERIFIED** |
+| `philippenko2021mcm` | Preserved Central Model for Faster Bidirectional Compression in Distributed Settings | Philippenko, Dieuleveut | 2021 | NeurIPS 34, pp. 2387--2399 | https://proceedings.neurips.cc/paper/2021/hash/13d63838ef1fb6f34ca2dc6821c60e49-Abstract.html | **VERIFIED** |
+| `alistarh2017qsgd` | QSGD: Communication-Efficient SGD via Gradient Quantization and Encoding | Alistarh, Grubic, Li, Tomioka, Vojnovic | 2017 | NeurIPS 30, pp. 1709--1720 | https://proceedings.neurips.cc/paper/2017/hash/6c340f25839e6acdc73414517203f5f0-Abstract.html | **VERIFIED** |
+| `lin2018dgc` | Deep Gradient Compression: Reducing the Communication Bandwidth for Distributed Training | Lin, Han, Mao, Wang, Dally | 2018 | ICLR 2018 (poster) | https://openreview.net/forum?id=SkhQHMW0W | **VERIFIED** |
+| `sattler2020stc` | Robust and Communication-Efficient Federated Learning From Non-i.i.d. Data | Sattler, Wiedemann, Müller, Samek | 2020 | IEEE TNNLS 31(9):3400--3413 | DOI 10.1109/TNNLS.2019.2944481 | **VERIFIED** |
+| `cheng2017resisc` | Remote Sensing Image Scene Classification: Benchmark and State of the Art | Cheng, Han, Lu | 2017 | Proc. IEEE 105(10):1865--1883 | DOI 10.1109/JPROC.2017.2675998 | **VERIFIED** |
+| `he2016resnet` | Deep Residual Learning for Image Recognition | He, Zhang, Ren, Sun | 2016 | CVPR 2016, pp. 770--778 | DOI 10.1109/CVPR.2016.90 | **VERIFIED** |
+| `hsu2019noniid` | Measuring the Effects of Non-Identical Data Distribution for Federated Visual Classification | Hsu, Qi, Brown | 2019 | arXiv 1909.06335 (chỉ có bản arXiv) | https://arxiv.org/abs/1909.06335 | **VERIFIED** (preprint) |
+| `bouthillier2021variance` | Accounting for Variance in Machine Learning Benchmarks | Bouthillier et al. (16 tác giả) | 2021 | MLSys 3, pp. 747--769 | https://proceedings.mlsys.org/paper_files/paper/2021/hash/0184b0cd3cfb185989f858a1d9f5c1eb-Abstract.html | **VERIFIED** |
+
+**Các claim trong bản thảo dựa trên những gì đã đọc trong thuật toán gốc:**
+
+- **DoubleSqueeze và STC:** server giữ residual δ trên *trung bình các cập nhật đã nén* rồi phát Q[v] cho mọi worker. Không có bản sao theo từng client.
+- **EF21-P:** server nén x^{t+1} − w^t, trong đó w là shift cả hai phía cùng giữ. Không có residual riêng. Phương trình (6) của bài chứng minh EF21-P *chính là* EF cổ điển với e := x − w.
+  - Câu tương ứng trong bản thảo: "The double count follows directly from the EF21-P equivalence, but within the literature we searched we did not find it stated as an implementation pitfall". Câu này viết dạng giới hạn theo phạm vi đã tìm.
+- **MCM:** nén w_{k+1} − H_k với memory H mà cả hai phía cùng giữ. Biến thể Rand-MCM giữ một memory cho mỗi worker. Remark 2 của bài đối chiếu cách này với EF phía server (Dore, DoubleSqueeze).
+- **Không dùng:** Artemis (Philippenko & Dieuleveut, arXiv 2006.14591). Bài này chỉ có bản arXiv và MCM đã đủ thay thế.

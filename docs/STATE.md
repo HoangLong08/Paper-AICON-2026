@@ -26,7 +26,13 @@ Người dùng đã bỏ bài hội nghị. Vì vậy `paper/`, `paper-overleaf.
 
 Bản cuối nằm ở tag git **`conference-final`**: LNCS 17 trang, email thầy Hảo `haodp@dau.edu.vn`. Cần xem lại thì chạy `git checkout conference-final -- paper`.
 
-Hiện chỉ còn **một** sản phẩm là `journal-results-pack.zip`, sinh bằng `scripts/build_journal_pack.py`.
+Hiện chỉ còn **một** sản phẩm là **`journal-overleaf.zip`**, sinh bằng `scripts/build_journal_pack.py`. Zip này thay cho `journal-results-pack.zip` cũ (script tự xoá file cũ).
+
+**Bản thảo journal: `journal/main.tex`** (IEEEtran `[journal]`, thêm `journal/refs.bib`).
+- Văn phong và khối tác giả chép từ `conference-final`. Khung bài: "When does knowing the contact window help?".
+- Mọi kết quả trong văn xuôi là macro của `journal/tables/paper_macros.tex`, sinh bằng `scripts/paper_macros_journal.py`.
+- `\pend{…}` (chữ đỏ) là chỗ chờ wave 5 hoặc wave 6. `\authorsconfirm{…}` (chữ xanh) là ô để thầy điền: CRediT, Funding, COI, AI-use, URL repo.
+- Tài liệu mới đều đã kiểm và ghi ở `de-xuat/citations-verified.md`, mục "Bổ sung cho bản journal".
 
 
 ## BẢN JOURNAL — ĐANG CHẠY (cập nhật 30/11/2026)
@@ -40,7 +46,7 @@ Yêu cầu: chạy lại thực nghiệm n=16 + ablation A–D, vẽ hình IEEE,
 - **Plan**: `configs/journal/*.yaml` → `scripts/plan_journal.py` → `configs/journal/_plan.json` (292 cfg, 4.630 job, 19 shard × ~10 h). Kaggle giới hạn **5 phiên CPU đồng thời**.
 - **Chạy một shard**: `build_kaggle_script.py --cpu --pip "skyfield==1.55 sgp4==2.27" --entry scripts/run_fl.py --entry-args "--plan configs/journal/_plan.json --shard w1s0" [--env ...] --name j_w1s0`, rồi `push_kaggle.py --name j_w1s0 --kernel hlongg28/p5-features` (nhóm D thêm `--kernel hlongg28/p5-feat-resisc45`).
 - **Tải và gộp**: `fetch_kaggle_results.py --raw <slug>` → `merge_journal.py`. Run của cổng thất bại để ở `results/j/gate/`, KHÔNG trộn vào `results/j/runs/`.
-- **Phân tích**: `run_stats_journal.py` → `build_tables_journal.py` → `build_figures_journal.py` → `cd journal && latexmk -pdf results_book.tex` → `build_journal_pack.py`. Hình 1 (sơ đồ harness) ở `journal/figures/fig01_harness.*`.
+- **Phân tích**: `run_stats_journal.py` → `build_tables_journal.py` → `paper_macros_journal.py` → `build_figures_journal.py` → `cd journal && latexmk -pdf main.tex && latexmk -pdf results_book.tex` → `check_paper.py journal/main.tex` → `build_journal_pack.py`. Hình 1 (sơ đồ harness) ở `journal/figures/fig01_harness.*`.
 - **Đặc trưng RESISC45**: `p5-feat-resisc45` (sha `4f341a48…`).
 
 
@@ -72,9 +78,13 @@ Bài học: hàng đợi đẩy chạy nền (kể cả process tách riêng) CH
 
 ## Việc kế tiếp
 
-1. Wave 5 xong (khoảng 01:00 ngày 03/12) → tải và gộp → `tab_A6`.
-2. Wave 6 xong (khoảng 09:00–10:00 ngày 03/12) → tải và gộp → `tab_A7`.
-3. Chạy lại toàn bộ khâu phân tích → `build_journal_pack.py` → trang báo cáo riêng tư cho thầy.
+1. Wave 5 xong (khoảng 01:00 ngày 03/12) → tải và gộp → `tab_A6` → chạy lại khâu phân tích → viết các `\pend` của mục VI-B (A6) trong `journal/main.tex`.
+2. Wave 6 xong (khoảng 09:00–10:00 ngày 03/12) → tải và gộp → `tab_A7` → viết VI-B (A7-1), VI-C (A7-2), đóng góp, Discussion, Conclusion và Abstract theo hai nhánh đã định trong plan.
+3. Cho tới khi `grep -c '\\pend' journal/main.tex` = 0:
+   - rà trích dẫn;
+   - review ARS (tối đa 2 vòng);
+   - `build_journal_pack.py`;
+   - làm trang báo cáo riêng tư cho thầy.
 
 ## Quyết định đã chốt (không mở lại nếu không có lý do mới)
 

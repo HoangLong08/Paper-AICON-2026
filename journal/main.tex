@@ -1,0 +1,734 @@
+% Paper #5, bản JOURNAL (IEEEtran). Văn phong và khối tác giả theo bài hội nghị (git tag conference-final).
+% MỌI số trong văn xuôi đi qua macro sinh tự động:
+%   tables/macros.tex       <- scripts/build_tables_journal.py
+%   tables/paper_macros.tex <- scripts/paper_macros_journal.py
+% CẤM gõ số kết quả bằng tay. Bảng/hình: journal/tables, journal/figures.
+% \pend{...} (đỏ): chờ wave 5 (Amendment 6) hoặc wave 6 (Amendment 7); phải về 0 trước khi nộp.
+% \authorsconfirm{...} (xanh): ô dành cho tác giả (tài trợ, CRediT, COI, AI-use, URL).
+% Build: latexmk -pdf main.tex     Cổng: python scripts/check_paper.py journal/main.tex
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx,booktabs,amsmath,amssymb,url,adjustbox,xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\newcommand{\pend}[1]{\textcolor{red}{[#1]}}
+\newcommand{\authorsconfirm}[1]{\textcolor{blue}{[#1]}}
+\input{tables/macros}
+\input{tables/paper_macros}
+\newcommand{\figfile}[2][\linewidth]{\IfFileExists{figures/#2.pdf}{\includegraphics[width=#1]{#2}}{\fbox{\parbox{#1}{\centering pending: #2}}}}
+\newcommand{\tabfile}[1]{\IfFileExists{tables/#1.tex}{\input{tables/#1}}{}}
+\newcommand{\phold}{p_{\mathrm{Holm}}}
+
+\begin{document}
+
+\title{When Does Knowing the Contact Window Help? A Preregistered, Reproducible Study of Update Compression
+for Federated Learning over LEO Constellations}
+
+% Khối tác giả: chép nguyên văn tên, đơn vị, email từ bài hội nghị (tag conference-final); chỉ đổi cú pháp sang IEEEtran.
+\author{Vo~Hoang~Long~Nguyen, Phuc~Hao~Do, and Nang~Hung~Van~Nguyen%
+\thanks{V.~H.~L.~Nguyen and P.~H.~Do are with Danang Architecture University, Da Nang, Vietnam
+(e-mail: longnguyen.080400@gmail.com; haodp@dau.edu.vn).}%
+\thanks{N.~H.~V.~Nguyen is with University of Science and Technology, Da Nang, Vietnam
+(e-mail: nguyenvan@dut.udn.vn).}}
+
+\markboth{Manuscript draft}{Nguyen \MakeLowercase{\textit{et al.}}: When Does Knowing the Contact Window Help?}
+
+\maketitle
+
+\begin{abstract}
+Federated learning over low Earth orbit (LEO) constellations is limited by the number of bytes that fit through one
+ground-station contact window, and the obvious response is to size every update to the predicted window. We ask
+when that knowledge actually helps. An open harness turns public two-line element sets into a deterministic SGP4
+pass schedule and drives a federated training loop over it; repeated jobs are bit-identical across notebooks on the
+same CPU model, and the confirmatory tests were fixed before any run. On EuroSAT with frozen ResNet18 features and
+\nSeeds{} seeds per cell, window-aware scheduling does not beat the best preregistered fixed level (\rOneAaccD{}
+points at day seven, $\phold=\rOneAaccP$) and is \rOneAaucMag{} points worse on time-averaged accuracy, while a fixed
+4-bit level that the preregistration did not include matches it. The scheduler does use the window: giving it the
+duration of a different pass costs \rOneBaccMag{} points on EuroSAT and \rTwoMag{} on RESISC45. Window information pays
+only where no fixed level fits most windows; \pend{one sentence with the Amendment~7 verdicts on fresh seeds}. The
+larger rerun also exposed an implementation error shared with our earlier experiments: server-side error feedback
+adds the unsent residual a second time when the server compresses against a tracked replica of the satellite model.
+It collapses every top-$k$ baseline and raised the day-seven accuracy of the window-aware arm by \efInflateWa{}
+points;
+\pend{one sentence on the corrected-design verdicts, Amendments~6 and~7}. The most reliable rule is simpler:
+choose the model so that its update, after compression, fits the window.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Federated learning, LEO satellite constellations, update compression, error feedback, reproducibility,
+preregistration, negative results.
+\end{IEEEkeywords}
+
+% =====================================================================================================
+\section{Introduction}
+\IEEEPARstart{A}{} satellite in low Earth orbit sees a given ground station for a few minutes at a time. FedSN
+reports contact times on the order of five minutes~\cite{fedsn}, and sat-QFL states plainly that such
+constellations violate the core assumptions of standard federated learning: connectivity is intermittent,
+participation is time varying, and latency budgets are strict~\cite{satqfl}. In our geometry, 20 Planet Flock
+satellites over four ground stations produce \nPassPlanet{} passes in seven simulated days, a median pass of
+\passMedianPlanet{}\,s and a duty cycle of \contactFracPlanet{}\,\%. If a model update does not fit through the
+window, the round is lost. The binding resource is therefore \emph{bytes per window}.
+
+The obvious response is to schedule compression against the window: predict the next pass from the orbit, convert
+its duration into a byte budget, and send the highest-fidelity compression level that fits. Orbits are
+deterministic, so the prediction is cheap. An earlier, smaller round of experiments with this idea gave a mixed
+answer. The window-aware scheduler did not beat a well-chosen fixed compression level, but it clearly beat a
+control that was given the duration of the wrong pass. That round also mixed sample sizes across experiments, was
+not reproducible across machines, and used a single dataset.
+
+This paper redoes the study properly and asks a sharper question: \emph{when} does knowing the contact window help?
+We define the value of window information in a link regime as the accuracy of the best policy that uses the
+window minus the accuracy of the best policy that does not. The schedule-permutation control does not measure this
+quantity. It measures the damage done by \emph{wrong} window information, which makes it a manipulation check:
+it shows that the scheduler reads its input, not that the input is worth having. Separating the two is the main
+change in how we read the results.
+
+The answer we report is narrower than the obvious hypothesis and, we think, more useful. At the decisive
+configuration a fixed dense 4-bit level does as well as window-aware scheduling at day seven and better over
+time. Window information has value only in regimes where no fixed level fits most windows: a low link rate, a narrow
+uplink, or few ground stations. \pend{State here which of these regimes the fresh-seed tests of Amendment~7
+confirm.} Across both datasets the dependable lever is the size of the update itself.
+
+The contributions, in order of how much we expect them to outlast this particular benchmark, are:
+\begin{itemize}
+\item \textbf{An open, deterministic harness and protocol.} Public TLEs are propagated with SGP4 into a pass
+schedule that drives a federated loop with a byte-exact codec. With pinned numerical libraries, every repeated job
+of the \nRunsMain{}-run campaign is bit-identical across notebooks on the same CPU model, and confirmatory
+hypotheses, seeds and thresholds were committed before the runs they govern.
+\item \textbf{A regime map of when window information pays}, built from exploratory sweeps over link rate,
+uplink/downlink ratio, ground-station count, buffer size, horizon and label skew, and tested on fresh seeds under
+the corrected design (\pend{Amendment~7 verdict}).
+\item \textbf{A design rule}: choose the head and the compression level so that the compressed update fits the
+window. A \paramsLinear{}-parameter linear head beats the default quantum-inspired head at every uplink ratio we
+tested, and on a 45-class dataset even the linear head must be compressed.
+\item \textbf{An error-feedback pitfall.} When the server compresses the difference between the global model and a
+tracked replica of each satellite's model, the replica already carries the unsent remainder forward, and a
+server-side error-feedback residual counts it twice. We show why, measure what it did to every arm, and re-test
+the affected claims under the corrected design.
+\item \textbf{A negative result} for Kolmogorov--Arnold-type heads, including a quantum-inspired Fourier edge
+function, against a multilayer perceptron at matched parameter budgets, with learning-rate and frequency sweeps.
+\end{itemize}
+
+Every confirmatory hypothesis in this paper was written down before the runs that test it, and four dated
+amendments record what changed afterwards and why (Section~\ref{sec:prereg}). Two of them were added after we
+found the error-feedback defect; both were committed before any output of the runs they govern existed. We report
+the confirmatory verdicts as they were computed, including the ones that the defect later undermined, because a
+reader needs to be able to check that no verdict was reinterpreted after the fact.
+
+Section~\ref{sec:related} positions the work. Sections~\ref{sec:system} and~\ref{sec:method} define the system and
+the policies, Section~\ref{sec:protocol} the protocol, and Section~\ref{sec:results} the results.
+Section~\ref{sec:discussion} turns them into design advice, and Section~\ref{sec:limits} states what they do not
+show.
+
+% =====================================================================================================
+\section{Related Work}\label{sec:related}
+
+\subsection{Federated learning over LEO constellations}
+FedGSM exploits the deterministic, time-varying orbital topology to offset gradient staleness~\cite{fedgsm};
+FedSN targets heterogeneous satellite hardware and limited uplink~\cite{fedsn}; DFedSat removes the ground server
+entirely~\cite{dfedsat}; SFL-LEO splits the model between satellite and ground~\cite{sflleo}; FedOrbit personalises
+under non-IID partitions~\cite{fedorbit}. ``Bringing Federated Learning to Space'' drives federated algorithms over
+an orbital schedule obtained from commercial software~\cite{flspace}. Quantum variants schedule edge training
+against visibility windows and assume quantum resources in orbit~\cite{satqfl,orbqfl,sqfl,qflsagin}. These works
+are the setting rather than our comparison targets: our variable is the number of bytes pushed per window, and the
+orbital determinism that FedGSM uses for aggregation weights is used here for payload sizing instead.
+
+\subsection{Communication compression and error feedback}
+Quantisation~\cite{alistarh2017qsgd} and top-$k$ sparsification~\cite{lin2018dgc} are the two standard ways to
+shrink an update. Sparsification discards most coordinates, so it is usually paired with error feedback: the
+sender keeps what compression removed and adds it to the next message~\cite{seide2014onebit,stich2018sparsified,
+karimireddy2019ef}. EF21 instead compresses the difference between a fresh gradient and a running estimate that
+sender and receiver share~\cite{richtarik2021ef21}. Compressing the server-to-worker direction as well has been
+done in two ways. DoubleSqueeze~\cite{tang2019doublesqueeze}, and sparse ternary compression for federated
+learning~\cite{sattler2020stc}, keep a second residual on the server, attached to the aggregated update that every
+worker applies. EF21-P~\cite{gruntkowska2023ef21p} and MCM~\cite{philippenko2021mcm} instead compress the server
+model against a copy that both sides hold, and one variant of MCM keeps such a copy per worker. EF21-P shows that
+the gap between the model and that copy is exactly the classical error-feedback memory under a change of
+variables. The two mechanisms are therefore alternatives: a residual compensates for a remainder that would
+otherwise be lost, and a tracked copy makes the remainder part of the next difference automatically.
+Section~\ref{sec:ef} shows what happens when an implementation does both, which is easy to do when error feedback
+is attached uniformly to every sender. The double count follows directly from the EF21-P equivalence, but within
+the literature we searched we did not find it stated as an implementation pitfall, let alone measured.
+
+\subsection{Kolmogorov--Arnold heads and quantum-inspired parameterisation}
+KAN replaces fixed activations with learnable edge functions~\cite{kan}; we follow the layer formulation of the
+efficient-kan implementation~\cite{efficientkan}. HQKAN combines a quantum-inspired KAN with FedAvg~\cite{hqkan},
+CG-FKAN compresses KAN grids under a transmission budget~\cite{cgfkan}, and PIKAN builds a physics-inspired KAN for
+channel modelling~\cite{pikan}. KAN layers with a Fourier basis already exist~\cite{fourierkangcf}; our edge
+function differs in that its frequencies are learned. Its reading as a one-qubit data re-uploading circuit follows
+Schuld et al., who show that such a model is a partial Fourier series whose accessible frequencies are set by the
+encoding gates~\cite{schuld}. We claim no architectural contribution here, and Section~\ref{sec:heads} reports
+that the choice loses to a multilayer perceptron.
+
+\subsection{LEO simulation harnesses}
+Hypatia builds and visualises LEO network behaviour from public constellation designs~\cite{hypatia}; StarPerf
+characterises mega-constellation performance~\cite{starperf}; ns-3-leo adds LEO mobility and link models to
+ns-3~\cite{nsthreeleo}. All three model the \emph{network}: their workload is packets and routing, not a training
+loop. The study closest to ours drives federated algorithms over an orbital schedule but obtains it from commercial
+software and does not release code~\cite{flspace}. The gap we fill is the join: an open path from a public TLE
+snapshot to a federated learning curve, with the per-pass byte accounting exposed.
+
+\subsection{Variance and reproducibility in learning benchmarks}
+Benchmark comparisons in machine learning are sensitive to data sampling, initialisation and other sources of
+run-to-run variance, which can exceed the differences being reported~\cite{bouthillier2021variance}. We respond
+in three ways: every cell has \nSeeds{} paired seeds, the seed noise floor is part of the decision rule, and the
+numerical stack is pinned so that a run can be repeated exactly. Preregistration addresses the remaining degree of
+freedom, which is the choice of what to compare after seeing the data.
+
+% =====================================================================================================
+\section{System Model}\label{sec:system}
+
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig01_harness}
+\caption{The harness. Public TLEs are propagated with SGP4 into a deterministic pass schedule; each pass gives a
+window capacity $C = r\,(d - o)/8$ per direction; the scheduler picks a compression level, the codec encodes the
+update with exact byte accounting, and FedBuff aggregates asynchronously.}
+\label{fig:harness}
+\end{figure*}
+
+\subsection{Geometry and visibility}
+Satellite positions are propagated with SGP4 from a CelesTrak TLE snapshot using Skyfield~\cite{skyfield}, and
+rise and set events are found against an elevation mask of $10^\circ$ at four ground stations: Svalbard,
+Fairbanks, Punta Arenas and Singapore. A \emph{pass} is one contiguous visibility interval between one satellite
+and one station. We use 20 Planet Flock satellites, selected deterministically by lowest NORAD identifier, and a
+synthetic Walker-Star constellation of four planes by five satellites at 550\,km as a geometric reference. Over
+seven days the Planet snapshot gives \nPassPlanet{} passes with a median of \passMedianPlanet{}\,s and a median gap
+of \gapMedianPlanetMin{}\,min between consecutive passes of a satellite; the Walker shell gives \nPassWalker{}
+passes with a median of \passMedianWalker{}\,s (Fig.~\ref{fig:geom}a).
+
+\subsection{Link and window capacity}
+We use the satellite convention for directions. The \emph{downlink} runs from satellite to ground and carries the
+client update; the \emph{uplink} runs from ground to satellite and carries the global model. The two are separate
+channels, and a pass of duration $d$ carries
+\begin{equation}
+  C(d) = r \cdot \max(d - o,\ 0) / 8 \quad \text{bytes}
+  \label{eq:cap}
+\end{equation}
+in each direction, with $o = 10$\,s of acquisition and handshake overhead and $r$ the rate available to federated
+traffic in that direction. We sweep the downlink rate $r_{\downarrow}$ from 1.2 to 9.6\,kbps (up to 38.4\,kbps in the replication grid of
+Fig.~\ref{fig:time}) and the uplink ratio
+$r_{\uparrow}/r_{\downarrow}$ from $1/8$ to $1$; the decisive configuration uses $r_{\downarrow} = 2.4$\,kbps and
+$r_{\uparrow} = r_{\downarrow}/4$, which gives a median downlink window of \capDownMedianKiB{}\,KiB and a median
+uplink window of \capUpMedianKiB{}\,KiB (Fig.~\ref{fig:geom}b).
+
+The rate is a sweep axis, not a physical-layer derivation. Earth-observation downlinks are fast but dominated by
+imagery, so the slice left to federated traffic has no standard value, and small-satellite uplinks are commonly in
+the kbps range. We cite the 3GPP non-terrestrial network studies~\cite{tr38811,tr38821} as context only; no
+parameter is taken from them. We do not model fading, interference, beam scheduling, contention between
+satellites at one station, on-board energy or retransmission.
+
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig02_geometry}
+\caption{(a) Pass durations for the Planet snapshot and the Walker 4$\times$5 shell, four ground stations,
+$10^\circ$ mask, seven days. (b) Empirical CDF of the uplink capacity of one pass at three downlink rates, against
+the size of one QI-KAN update at three precisions.}
+\label{fig:geom}
+\end{figure*}
+
+\subsection{Federated loop}
+Each satellite is one client. It holds a copy of the global model at some version, trains for two local epochs
+whenever it receives a new model, and keeps the resulting update until a pass lets it send. At each pass the
+downlink carries the pending update and the uplink carries the change of the global model since the version the
+satellite holds. Whether a transfer succeeds is decided by the \emph{true} capacity of the pass. The server
+aggregates with FedBuff~\cite{fedbuff}: it buffers $K=4$ updates and applies
+$g \leftarrow g + \eta_g K^{-1}\sum_k s(\tau_k)\,\delta_k$ with $s(\tau) = 1/\sqrt{1+\tau}$ and staleness $\tau_k$
+measured in global versions. FedAvg and FedProx are used as synchronous comparisons in Section~\ref{sec:mech}.
+
+% =====================================================================================================
+\section{Compression, Scheduling and Error Feedback}\label{sec:method}
+
+\subsection{Codec and ladders}
+A compression level is a pair (fraction kept, bits). Dense levels quantise every coordinate symmetrically with one
+fp32 scale per vector; top-$k$ levels keep the largest-magnitude fraction and send 16-bit indices. Payloads count
+values, indices and a \headerBytes{}-byte header, and the compression error enters the simulation because the
+operations are applied to the tensor. For the default quantum-inspired head (\paramsQikan{} parameters) one update
+costs \payloadQikanKB{}\,KB in fp32, \payloadQikanQEightKB{}\,KB at 8 bits, \payloadQikanQFourKB{}\,KB at 4 bits,
+\payloadQikanTkTwentyKB{}\,KB as top-20\,\% at 8 bits and \payloadQikanTkTwoKB{}\,KB as top-2\,\% at 4 bits.
+
+A \emph{ladder} is a list of levels in decreasing fidelity. The \emph{preregistered ladder} is fp32, 8-bit,
+top-20\,\% at 8 bits, and top-10, 5 and 2\,\% at 4 bits. The \emph{Pareto ladder} keeps only levels that are not
+dominated in bytes and relative error on measured deltas of this head: it adds dense 4-bit and drops top-20\,\%,
+which costs more than 4-bit and loses more information. Three further ladders serve the mechanism ablation of
+Section~\ref{sec:mech}: dense only (fp32, 8, 4, 2 bits), and two ``send or skip'' ladders that stop at 4 or 8 bits
+and skip the pass when nothing fits.
+
+\subsection{Policies}
+The \textbf{window-aware} policy predicts the duration of the coming pass from SGP4, converts it to a byte budget
+with~(\ref{eq:cap}) under an optional safety margin, and picks the highest-fidelity level of its ladder that
+fits. The \textbf{permuted} control runs the same machinery on the duration of a different pass of the same
+schedule, drawn per seed, so it receives a plausible but wrong window. \textbf{Fixed} policies always send one
+level, and \textbf{no compression} always sends fp32; both lose the pass when the payload does not fit. In the
+simulator the ground truth about window length is SGP4 itself, so an oracle given the true duration is identical
+to the window-aware policy whenever no prediction error is injected; the two produce bit-identical runs, and we
+report the oracle only as a consistency check.
+
+The \emph{value of window information} in a regime $\rho$ is $V(\rho) = \max_{\pi \in \Pi_{\mathrm{inf}}}
+A_\rho(\pi) - \max_{\pi \in \Pi_{\mathrm{uninf}}} A_\rho(\pi)$, where $\Pi_{\mathrm{inf}}$ are the window-aware
+policies, $\Pi_{\mathrm{uninf}}$ the fixed levels and $A_\rho$ the accuracy at the evaluation time. The
+window-aware minus permuted contrast is not an estimate of $V$; it bounds how much a wrong window hurts.
+
+\subsection{Error feedback with a tracked replica}\label{sec:ef}
+On the downlink, client $i$ computes its update $\Delta_i$ from the model it holds and sends
+$u_i = \mathcal{C}(\Delta_i + e_i)$ with residual $e_i \leftarrow \Delta_i + e_i - u_i$, the standard
+error-feedback recursion~\cite{seide2014onebit,stich2018sparsified}. Without the residual, what compression drops
+from $\Delta_i$ is lost, because the next update is computed from a new model.
+
+The uplink is different. Because the codec is deterministic, the server knows exactly what each satellite $s$
+holds and keeps a replica $v_s$ of it. It sends $u_s = \mathcal{C}(g - v_s)$ and sets $v_s \leftarrow v_s + u_s$.
+Whatever compression leaves out stays in $g - v_s$ and is sent at the next pass, so replica tracking is already a
+form of error feedback; with $e := g - v_s$ it is the classical recursion, as EF21-P makes
+explicit~\cite{gruntkowska2023ef21p}. Adding a server residual $r_s$ on top, as our harness did for every sender, gives
+\begin{equation}
+  u_s = \mathcal{C}(g - v_s + r_s), \qquad r_s \leftarrow g - v_s + r_s - u_s .
+  \label{eq:ef2}
+\end{equation}
+After the update of $v_s$ the new gap is $a' = g - v_s - u_s$, so the new residual equals $a' + r_s$: the
+remainder is now carried both by the gap and by the residual, and the next message compresses it twice. With a dense
+8-bit level the remainder is tiny and the double count is harmless. With top-$k$ it is most of the vector, the
+residual accumulates without bound, and the satellite's model drifts away from the server's. In a direct test of
+the uplink step alone, the relative error of the satellite replica after \replicaRounds{} uplinks reaches
+\replicaTkTwentyEF{} with top-20\,\% and the server residual, against \replicaTkTwentyNoEF{} without it; at 8 bits
+it is \replicaQEightEF{}. The correct design keeps error feedback on the client only (``client EF''). The
+preregistered design, which every run of Amendment~4 used, keeps it on both sides (``EF both'').
+
+\subsection{Heads}
+All heads read 512-dimensional features from an ImageNet ResNet18~\cite{he2016resnet} that is frozen: it is never
+fine-tuned, so the transmitted weights are the head weights. Inputs are layer-normalised without parameters, so no
+statistics are shared between clients. The \emph{linear} head has \paramsLinear{} parameters on EuroSAT. The
+\emph{MLP} has one ReLU hidden layer. The \emph{KAN} head uses B-spline edge functions with five grid intervals and
+cubic splines~\cite{kan,efficientkan}. The \emph{QI-KAN} head replaces the spline with
+\begin{equation}
+  \varphi(x) = \sum_{k=1}^{K}\left[a_k \cos(\omega_k x) + b_k \sin(\omega_k x)\right],
+  \label{eq:qi}
+\end{equation}
+with learnable frequencies $\omega_k$ shared across the outputs that read the same input and per-edge coefficients;
+$K = 3$ by default. Equation~(\ref{eq:qi}) is the expectation value of a one-qubit data re-uploading circuit, and
+following~\cite{schuld} we describe it as a learnable-frequency Fourier feature map simulated in closed form on
+classical hardware. No quantum hardware or simulator is involved, and we make no claim of quantum benefit. Widths
+are set so that MLP, KAN and QI-KAN match a parameter budget of 19.5k, 80k or 320k on EuroSAT and 25k, 80k or 320k on
+RESISC45.
+
+% =====================================================================================================
+\section{Experimental Protocol}\label{sec:protocol}
+
+\subsection{Data, features and partitions}
+EuroSAT RGB has 27{,}000 Sentinel-2 tiles in ten land-cover classes~\cite{eurosat}; RESISC45 has 31{,}500 aerial
+scenes in 45 classes~\cite{cheng2017resisc}. Features are extracted once (RESISC45 on a GPU, outside the pinned CPU
+path) and pinned by SHA-256. Each of the 20 satellites holds one client partition. Label skew follows a Dirichlet
+distribution~\cite{hsu2019noniid} with $\alpha \in \{0.1, 0.5, 1\}$, with an IID control and a geographic
+partition obtained by $k$-means on the true tile coordinates, whose mean label divergence is \jsdGeo{}. Local
+training uses Adam with learning rate $10^{-3}$ and batch size 64. The decisive configuration, fixed before any run,
+is FedBuff with $K=4$, the QI-KAN head at the 19.5k budget, $\alpha = 0.5$, two local epochs per received model,
+2.4\,kbps downlink with a 1:4 uplink, and seven simulated days.
+
+\subsection{Campaign and determinism}
+The journal campaign comprises \nConfigs{} distinct configurations and \nRunsMain{} runs, \nSeeds{} seeds per
+configuration, executed on Kaggle CPU notebooks in four waves; the sensitivity analysis of Amendment~5 adds
+\nRunsWaveFive{} runs and the fresh-seed tests of Amendment~7 add \nRunsWaveSix{}. A seed fixes the data partition,
+the initialisation and the SGD order. All seeds share one pass schedule, so inference is conditional on that
+schedule (Section~\ref{sec:limits}).
+
+Every run executes in a fresh process with one thread, a pinned MKL conditional-numerical-reproducibility mode,
+ATen and oneDNN restricted to AVX2 kernels, and the oneDNN backend disabled. Each result row records the CPU model
+and a hash of the full accuracy curve. A reference run (canary) executes at the start of every notebook and the
+notebook aborts if its hash differs from the reference. Under this regime the \nDupJobs{} jobs that ran twice
+produced \nMismatch{} mismatching curves. All \nRunsMain{} runs executed on one CPU model (\cpuModel{}) with
+PyTorch~\torchVersion{}; reproducibility across CPU vendors was not established, and an AMD notebook diverged
+before the pinning was adopted. The campaign used about \cpuHours{} CPU-hours.
+
+\subsection{Metrics and statistics}
+The primary endpoint is test accuracy of the global model at the end of day seven (acc@7d). The normalised area
+under the accuracy-versus-time curve (AUC, in percent) measures speed and stability over the whole run, and the mean
+accuracy over the last 24 simulated hours measures stability at the end. The unit of analysis is the seed, paired
+across arms. We use two-sided Wilcoxon signed-rank tests (zero differences dropped, exact null when there are no
+ties) with Holm correction within each declared family, the matched-pairs rank-biserial correlation $r_\mathrm{rb}$,
+seed-level bootstrap 95\,\% confidence intervals of the mean difference (\nBoot{} resamples), and, for confirmatory
+tests, the Hodges--Lehmann estimate with its exact signed-rank interval. A confirmatory test passes when the mean
+difference has the predicted sign, $\phold < 0.05$ and $|r_\mathrm{rb}| > 0.5$. The standard deviation of the
+window-aware arm across seeds is \sigmaWa{} points, and twice that, \floorTwoSigma{} points, is the noise floor
+that R1a must also clear. Exploratory contrasts are reported with bootstrap intervals and no correction; across
+the several hundred we computed, some intervals will exclude zero by chance.
+
+\subsection{Preregistration and amendments}\label{sec:prereg}
+Amendment~4, committed before any journal run, fixed four confirmatory tests on the preregistered design.
+\textbf{R1} replicates the earlier hypothesis at 2.4\,kbps: window-aware against the best fixed level of the
+preregistered family (R1a, with the noise-floor condition) and against the permuted control (R1b). \textbf{R2}
+asks whether the window-aware against permuted contrast holds on RESISC45, for both ladders. \textbf{H5} predicts
+that the Pareto ladder beats the preregistered ladder on AUC, tested on seeds 5--15, which the earlier round had
+not used for that comparison. \textbf{H7} predicts that the best linear arm beats the best compressed QI-KAN arm at
+each of four uplink ratios, with arms selected on seeds 0--7 and tested on seeds 8--15.
+
+Amendment~5 recorded the error-feedback defect when ablation A3 exposed it and added a sensitivity analysis under
+client EF and no EF (wave~5). Amendment~6, committed while wave~5 was running and before any of its output was
+downloaded, maps each affected verdict to \emph{keep}, \emph{qualify} or \emph{withdraw} under the corrected design
+on seeds 0--15 (one Holm family of five tests). Amendment~7, committed before wave~6, moves the confirmatory
+question to fresh seeds 16--31 under client EF. Family A7-1 ($m=3$) replicates R1b, R2 and H5. Family A7-2 ($m=8$)
+tests the value of window information in four scarce-contact regimes (one ground station, two ground stations,
+1.2\,kbps, uplink ratio 1/8), each with both ladders, against fixed 4-bit, which is the strongest uninformed policy
+on seeds 0--15; a regime counts as showing value when either ladder passes. Only Amendment~7 can make a claim about
+the corrected design ``confirmed''; Amendment~6 is a sensitivity analysis on seeds that had already been seen.
+
+% =====================================================================================================
+\section{Results}\label{sec:results}
+
+\tabfile{tab_confirmatory}
+
+\subsection{Confirmatory tests on the preregistered design}\label{sec:conf}
+Table~\ref{tab:confirm} gives the four Amendment~4 tests as computed, and Fig.~\ref{fig:time} the accuracy
+trajectories at four rates.
+
+\textbf{R1a is not confirmed.} At 2.4\,kbps the window-aware arm reaches \accWa{}\,\% at day seven and the best
+fixed level of the preregistered family, 8-bit quantisation, reaches \accQEight{}\,\%. The difference,
+\rOneAaccD{} points (95\,\% CI \rOneAaccCI{}, $\phold = \rOneAaccP$), is not significant and is below the
+\floorTwoSigma{}-point noise floor, while the AUC is \rOneAaucMag{} points lower
+($\phold = \rOneAaucP$) and the last-24-hour accuracy \rOneAlastMag{} points lower. All three conditions fail. A fixed
+dense 4-bit level, which the preregistered family did not include, reaches \accQFour{}\,\% with an AUC of
+\aucQFour{}; against it the window-aware arm is \waVsQFourMag{} points lower at day seven (CI \waVsQFourCI{}).
+With the
+Pareto ladder the window-aware arm ties fixed 4-bit at day seven (\waExtVsQFourD{} points, CI \waExtVsQFourCI{})
+and trails it by \waExtVsQFourAucMag{} points of AUC. At the decisive configuration, knowing the window has no
+value.
+
+\textbf{R1b is confirmed, and we read it as a manipulation check.} Giving the scheduler the duration of a
+different pass costs \rOneBaccMag{} points at day seven (CI \rOneBaccCI{}, $\phold = \rOneBaccP$,
+$r_\mathrm{rb} = \rOneBaccR$), \rOneBaucMag{} points of AUC and \rOneBlastMag{} points over the last day. The
+scheduler uses its input. That is the claim, and it is a smaller one than ``window information is valuable''.
+
+The contrasts against the top-$k$ arms are very large (for example \rOneTkTwentyaccD{} points against top-20\,\%)
+and carry no evidence for window-aware scheduling: Section~\ref{sec:efres} shows that they measure the
+error-feedback defect. The oracle arm reaches \accOracle{}\,\%, bit-identical to the window-aware arm, as expected.
+
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig03_time_by_rate}
+\caption{Test accuracy of the global model over simulated time at four downlink rates (uplink = rate/4), QI-KAN
+19.5k, FedBuff $K{=}4$, $\alpha{=}0.5$, preregistered error-feedback design. Lines: mean over \nSeeds{} seeds after
+a 6-h centred moving average (display only); bands: 95\,\% CI of the mean. ``Best fixed'' is the fixed level with
+the highest mean accuracy at day seven among all fixed levels run at that rate, drawn in orange. The window-aware
+arm sends some uplinks with top-$k$ levels and so carries the error-feedback defect of Section~\ref{sec:ef}.}
+\label{fig:time}
+\end{figure*}
+
+\textbf{R2 is confirmed.} On RESISC45 with a QI-KAN head of \paramsQikanResisc{} parameters, the window-aware arm
+reaches \accResWa{}\,\% against \accResPerm{}\,\% for the permuted control (\rTwoD{} points, CI \rTwoCI{},
+$r_\mathrm{rb} = \rTwoR$), and with the Pareto ladder \accResWaExt{}\,\% against \accResPermExt{}\,\%
+(\rTwoXD{} points); both have $\phold = \rTwoP$ and the sign holds in every seed. The manipulation check
+generalises to a 45-class task, with a larger effect than on EuroSAT.
+
+\textbf{H5 is confirmed on its primary metric, at a cost in stability.} On seeds 5--15 the Pareto ladder improves
+the AUC by \hFiveAucMag{} points (CI \hFiveAucCI{}, $\phold = \hFiveAucP$) and the day-seven accuracy by \hFiveAccMag{},
+but lowers the last-24-hour accuracy by \hFiveLastMag{} points. Its runs show deep, synchronised dips late in the
+run, so its single-time-point accuracy is fragile. We read H5 as ``dense 4-bit in the ladder speeds learning'',
+not as ``the Pareto ladder is better at every time''.
+
+\textbf{H7 is confirmed at every ratio, but mostly measures head capacity.} The best linear arm beats the best
+compressed QI-KAN arm by \hSevenEighthMag{}, \hSevenQuarterMag{}, \hSevenHalfMag{} and \hSevenOneMag{} points at uplink
+ratios 1/8, 1/4, 1/2 and 1 ($\phold = \hSevenQuarterP$, the smallest value attainable with eight seeds and four
+tests). As predicted, at ratio 1/8 the fp32 linear update (\payloadLinearKB{}\,KB) no longer fits the
+\capUpMedianKiBEighth{}\,KiB median uplink window: the uncompressed linear arm falls to \accLinNoneEighth{}\,\%, and
+the best linear arm there is compressed. There is no crossover. The gap is close to the centralised gap between the
+two heads (\cenEuLin{}\,\% against \cenEuQkSmall{}\,\%), so H7 says that a small linear head beats the
+\emph{default} QI-KAN head; it does not isolate the effect of fitting the window, which Section~\ref{sec:fit}
+addresses directly.
+
+% -----------------------------------------------------------------------------------------------------
+\subsection{The error-feedback defect and the corrected design}\label{sec:efres}
+
+\tabfile{tab_A3}
+
+Ablation A3 was preregistered to explain why every top-$k$ arm peaked and then collapsed. Table~\ref{tab:A3}
+shows the answer. Top-20\,\% reaches \accEfBothTkTwenty{}\,\% with EF on both sides, \accEfServerTkTwenty{}\,\%
+with server EF only, \accEfClientTkTwenty{}\,\% with client EF only and \accEfNoneTkTwenty{}\,\% (AUC
+\aucEfNoneTkTwenty{}) with no EF at all; top-5\,\% goes from \accEfBothTkFive{}\,\% to \accEfNoneTkFive{}\,\%. The
+server-side residual is the cause, exactly as Section~\ref{sec:ef} predicts, and 8-bit quantisation is unaffected
+(\accEfBothQEight{}\,\% against \accEfNoneQEight{}\,\%).
+
+The defect did not only hurt. The window-aware arm, which sends \shareTopkUpWa{}\,\% of its uplinks with top-$k$
+levels, reaches \accEfBothWa{}\,\% at day seven with EF on both sides, \accEfServerWa{}\,\% with server EF only and
+\accEfClientWa{}\,\% with client EF only: the server residual raises its day-seven accuracy by \efInflateMag{} points
+(paired, CI \efInflateCI{}), and without it the seed standard deviation rises from \sdEfBothWa{} to
+\sdEfClientWa{} points. The comparisons of Section~\ref{sec:conf} against 8-bit, which the defect does not touch,
+are therefore tilted towards the window-aware arm. We have no tested mechanism for why the double count helps a
+ladder that is mostly 8-bit, and we do not offer one. The defect does not explain the AUC deficit: under client EF
+the AUC of the window-aware arm is \aucEfClientWa{}, still far below fixed 4-bit (\aucQFour{}), and
+Section~\ref{sec:mech} traces that deficit to the uplink. Even the correct client-side EF hurts top-$k$ in the
+asynchronous buffer (\accEfClientTkTwenty{}\,\% against \accEfNoneTkTwenty{}\,\% for top-20\,\% without EF). A
+plausible cause, which we did not isolate, is that a residual accumulated against an old model is added to an
+update computed from a newer one.
+
+\tabfile{tab_F1}
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig12_ef_correction}
+\caption{Sensitivity analysis: the same configuration under three error-feedback modes, 2.4\,kbps, $n=16$, bars:
+95\,\% CI. Open markers: preregistered design (EF on both sides). Filled: correct design (client EF only). Crosses:
+no EF. (a) EuroSAT accuracy at day seven, (b) EuroSAT normalised AUC, (c) RESISC45 accuracy at day seven.}
+\label{fig:efcorr}
+\end{figure*}
+
+\textbf{Sensitivity analysis (Amendment~6, seeds 0--15).} Table~\ref{tab:F1} and Fig.~\ref{fig:efcorr} repeat the
+core comparison under client EF, and Table~\ref{tab:A6} maps the affected verdicts to keep, qualify or withdraw by
+the rule fixed before the runs: R1b \aSixROneBVerdict{}, R2 \aSixRTwoVerdict{} and \aSixRTwoXVerdict{}, H5
+\aSixHFiveVerdict{}. \pend{Two to four sentences on the wave-5 outcome: which verdicts survive the correction,
+the corrected window-aware vs permuted difference, and the best-EF comparison for each baseline.}
+
+\tabfile{tab_A6}
+
+\textbf{Fresh-seed re-test (Amendment~7, family A7-1, seeds 16--31).} Under client EF, R1b-r is
+\aSevROneBVerdict{} (\aSevROneBD{} points, CI \aSevROneBCI{}), R2-r is \aSevRTwoVerdict{} (\aSevRTwoD{}) and H5-r is
+\aSevHFiveVerdict{} (\aSevHFiveD{} AUC points). \pend{One or two sentences interpreting A7-1 against A6.}
+
+% -----------------------------------------------------------------------------------------------------
+\subsection{When does knowing the window help?}\label{sec:regime}
+
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig06_regime_map}
+\caption{Exploratory regime map, preregistered error-feedback design, $n=16$, bands: 95\,\% CI. (a) Accuracy at
+day seven of each policy as the downlink rate sweeps from 1.2 to 9.6\,kbps. (b) The same at 2.4\,kbps as the
+uplink/downlink ratio changes from 1/8 to 1, including the small linear head.}
+\label{fig:regime}
+\end{figure*}
+
+The exploratory sweeps of Fig.~\ref{fig:regime} locate the regimes where the question has a non-trivial answer.
+They ran under the preregistered design, so arms that send top-$k$ levels carry the defect, and every regime they
+suggest was re-tested on fresh seeds under client EF (Table~\ref{tab:A7}).
+
+\textbf{Where a fixed level fits, window information is worthless.} From 3.6\,kbps upwards every compressing
+policy reaches \accBHighLo{}--\accBHighHi{}\,\%, and at 9.6\,kbps even the uncompressed arm reaches
+\accBNoneNineSix{}\,\%. Uplink ratios of 1/2 and 1 behave the same way (\accUWideLo{}--\accUWideHi{}\,\%). The
+Walker shell, with long and regular passes, makes every arm equal (\accCWalkerLo{}--\accCWalkerHi{}\,\%).
+
+\textbf{Low rate.} At 1.2\,kbps 8-bit never fits an uplink window (\upOkQEightLow{}\,\% of uplinks succeed) and
+4-bit fits \upOkQFourLow{}\,\%. The window-aware arm with the preregistered ladder reaches \accBWaOneTwo{}\,\%
+against \accBQFourOneTwo{}\,\% for fixed 4-bit (\lowWaVsQFourD{} points, CI \lowWaVsQFourCI{}) but is
+\lowWaVsQFourAucMag{} points worse on AUC, and it does so by sending every uplink with top-$k$
+(\shareTopkUpWaLow{}\,\%), which is exactly where the defect bites hardest. Its accuracy is not even monotone in
+the rate (\accBWaOneTwo{}, \accBWaOneEight{} and \accBWaTwoFour{}\,\% at 1.2, 1.8 and 2.4\,kbps), whereas the Pareto
+ladder (\accBWaExtOneTwo{}, \accBWaExtOneEight{}, \accBWaExtTwoFour{}\,\%) and fixed 4-bit (\accBQFourOneTwo{},
+\accBQFourOneEight{}, \accBQFourTwoFour{}\,\%) are.
+
+\textbf{Narrow uplink.} At an uplink ratio of 1/8, 8-bit collapses to \accUQEightEighth{}\,\%; the window-aware arm
+reaches \accUWaEighth{}\,\% against \accUQFourEighth{}\,\% for fixed 4-bit (\eighthWaVsQFourD{} points, CI
+\eighthWaVsQFourCI{}) at an AUC cost of \eighthWaVsQFourAucMag{} points.
+
+\textbf{Few ground stations.} With one station (Svalbard) the window-aware arm reaches \accGsOneWa{}\,\% against
+\accGsOneQFour{}\,\% for fixed 4-bit (\cOneWaVsQFourD{} points, CI \cOneWaVsQFourCI{}), \accGsOneQEight{}\,\% for
+8-bit (\cOneWaVsQEightD{}) and \accGsOnePerm{}\,\% for the permuted control. With two stations the advantage over
+4-bit shrinks to \cTwoWaVsQFourD{} points (CI \cTwoWaVsQFourCI{}). Every arm learns slowly here (AUC
+\aucCScarceLo{}--\aucCScarceHi{}), so these are the regimes in which a federation is barely viable at all.
+
+\tabfile{tab_A7}
+
+\textbf{Fresh-seed test (Amendment~7, family A7-2).} Table~\ref{tab:A7} tests these four regimes on seeds 16--31
+under client EF against fixed 4-bit. One station: \aSevRegOneVerdict{}; two stations: \aSevRegTwoVerdict{};
+1.2\,kbps: \aSevRegLowVerdict{}; uplink 1/8: \aSevRegEighthVerdict{}. \pend{Two to three sentences: the confirmed
+regimes, effect sizes with CIs, and whether AUC agrees.}
+
+% -----------------------------------------------------------------------------------------------------
+\subsection{Why window-aware scheduling behaves as it does}\label{sec:mech}
+
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig05_mechanism}
+\caption{Exploratory mechanism ablations at 2.4\,kbps unless noted, $n=16$, preregistered error-feedback design.
+(a) Composition of the compression ladder (filled: 2.4\,kbps, open: 1.2\,kbps; bars: 95\,\% CI). (b) Share of
+transmissions sent at each compression level, by direction (hatched: top-$k$ levels). (c) Error feedback switched
+off for top-20\,\% and for window-aware scheduling.}
+\label{fig:mech}
+\end{figure*}
+
+At 2.4\,kbps the window-aware scheduler sends \shareNoneDownWa{}\,\% of client updates uncompressed and
+\shareQEightDownWa{}\,\% at 8 bits, while on the uplink it sends \shareQEightUpWa{}\,\% at 8 bits and
+\shareTkTwentyUpWa{}\,\% as top-20\,\% (Fig.~\ref{fig:mech}b). The Pareto ladder replaces most of the top-$k$
+uplinks with dense 4-bit (\shareQFourUpWaExt{}\,\% of uplinks).
+
+\textbf{The ladder matters more than the window.} At 2.4\,kbps every ladder that contains dense 4-bit reaches the
+same accuracy: dense only \accADenseTwoFour{}\,\%, 4-bit-or-skip \accASkipFourTwoFour{}\,\%, Pareto
+\accAWaExtTwoFour{}\,\%, fixed 4-bit \accAQFourTwoFour{}\,\% (Fig.~\ref{fig:mech}a). The 4-bit-or-skip ladder,
+which can only choose between fp32, 8-bit, 4-bit and skipping, has an AUC of \aucASkipFourTwoFour{} against
+\aucAQFourTwoFour{} for fixed 4-bit, so at this rate the window-aware part adds nothing beyond having 4-bit
+available. Fixed 2-bit destroys the model (\accAQTwoTwoFour{}\,\%).
+
+\textbf{The uplink carries both the gain and the cost.} Running window-aware scheduling on the uplink only, with
+8-bit on the downlink, gives \accAUpOnly{}\,\% with an AUC of \aucAUpOnly{}; running it on the downlink only gives
+\accADownOnly{}\,\% with an AUC of \aucADownOnly{}. When the uplink sends a sparsified global delta, a satellite
+trains on an incomplete model and its next update is computed from it. This is a property of the design, not of the
+defect.
+
+\textbf{The cost is specific to the asynchronous buffer.} With synchronous FedAvg and FedProx the window-aware
+arms and fixed 8-bit are indistinguishable (\accEAsyncLo{}--\accEAsyncHi{}\,\% at day seven, AUC
+\aucEAsyncLo{}--\aucEAsyncHi{}). With FedBuff, a buffer of $K=8$ almost removes the AUC deficit of the window-aware
+arm (\aucKEightWa{} against \aucWa{} at $K=4$), and $K=2$ raises its day-seven accuracy to \accKTwoWa{}\,\%
+(Section~\ref{sec:robust}).
+
+% -----------------------------------------------------------------------------------------------------
+\subsection{Fit the update to the window}\label{sec:fit}
+
+\tabfile{tab_E5c}
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig07_model_fits_window}
+\caption{Exploratory. Accuracy at day seven against the fp32 size of one model update, per head family and size,
+without compression (crosses) and with window-aware scheduling (circles: preregistered ladder; diamonds: Pareto
+ladder). Point labels give actual parameter counts. Vertical line and shaded region: updates up to the median
+uplink window capacity at 2.4\,kbps and a 1:4 uplink ratio. (a) EuroSAT, (b) RESISC45.}
+\label{fig:fits}
+\end{figure*}
+
+Table~\ref{tab:E5c} and Fig.~\ref{fig:fits} vary the head while holding the link fixed. A linear head of
+\paramsLinear{} parameters has an fp32 update of \payloadLinearKB{}\,KB, inside the \capUpMedianKiB{}\,KiB median
+uplink window, and reaches \accHLinNone{}\,\% with no compression at all. One step up, the MLP of \paramsMlp{}
+parameters (\payloadMlpKB{}\,KB) reaches only \accHMlpNone{}\,\% uncompressed but \accHMlpWaExt{}\,\% with the
+Pareto ladder; the KAN head goes from \accHKanNone{} to \accHKanWaExt{}\,\% and the QI-KAN head from \accHQkNone{}
+to \accHQkWaExt{}\,\%. No 80k head recovers, the best reaching \accHMlpBigWaExt{}\,\%. Holding the head fixed and
+changing only whether its update fits is the cleanest evidence that the window is the binding constraint.
+
+The smallest model is not automatically the best. The compressed MLP beats the uncompressed linear head by
+\mlpVsLinMag{} points at day seven (CI \mlpVsLinCI{}) but trails it by \mlpVsLinAucMag{} points of AUC. Across rates the
+linear head holds \accBLinNoneHighLo{}--\accBLinNoneHighHi{}\,\% uncompressed from 1.8\,kbps upwards but falls to
+\accBLinNoneOneTwo{}\,\% at 1.2\,kbps, where its update no longer fits, while the compressed MLP stays at
+\accBMlpWaExtLo{}--\accBMlpWaExtHi{}\,\% at every rate.
+
+RESISC45 makes the same point from the other side. With 45 classes the linear head has \paramsLinearResisc{}
+parameters and a \payloadLinearResiscKB{}\,KB update that does not fit, so uncompressed it reaches only
+\accResLinNone{}\,\%; at 4 bits it reaches \accResLinQFour{}\,\%, and the MLP goes from \accResMlpNone{} to
+\accResMlpQFour{}\,\%, within a few points of their centralised accuracy (\cenResLin{} and \cenResMlpSmall{}\,\%).
+The rule that survives both datasets is to choose the head and the level so that the \emph{compressed} update fits.
+
+% -----------------------------------------------------------------------------------------------------
+\subsection{Robustness}\label{sec:robust}
+
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig08_robustness}
+\caption{Exploratory robustness checks, $n=16$, preregistered error-feedback design: (a) prediction error of the
+window length against safety margin; (b) label skew, with fixed 8-bit as a baseline; (c) constellation and
+ground-station geometry; (d) FedBuff buffer size and staleness weighting.}
+\label{fig:robust}
+\end{figure*}
+
+\textbf{Prediction error.} Adding Gaussian error with a standard deviation of up to 60\,s to the true pass
+durations, while the scheduler still sees the SGP4 prediction, leaves the window-aware arm at \accCThreeWaLo{}--\accCThreeWaHi{}\,\% across margins of 0 to
+20\,\% (Fig.~\ref{fig:robust}a). A 20\,\% margin costs \marginTwentyMag{} points at day seven (CI \marginTwentyCI{})
+and \marginTwentyAucMag{} points of AUC, so a margin is not needed at the error levels we tested.
+
+\textbf{Buffer and staleness.} $K=4$, carried over from the earlier round, is not a good operating point. With
+$K=2$ the window-aware arm reaches \accKTwoWa{}\,\% and 8-bit \accKTwoQEight{}\,\%; with $K=8$, \accKEightWa{} and
+\accKEightQEight{}\,\%. Removing the staleness weight hurts, most of all for 8-bit (\accKNoSwQEight{}\,\%). Every
+confirmatory verdict is conditional on $K=4$.
+
+\textbf{Horizon.} Over fourteen days the window-aware arm reaches \accCFourWa{}\,\% against \accCFourQEight{} for
+8-bit and \accCFourQFour{} for 4-bit, with an AUC of \aucCFourWa{} against \aucCFourQFour{}; the permuted control
+reaches \accCFourPerm{}\,\%.
+
+\textbf{Label skew.} The Pareto ladder has the highest day-seven accuracy at every skew level, from
+\accEFourWaExtSkew{}\,\% at $\alpha = 0.1$ to \accEFourWaExtIid{}\,\% for IID data (Fig.~\ref{fig:robust}b). At
+$\alpha = 0.1$ the preregistered ladder is \skewWaVsQEightMag{} points above 8-bit (CI \skewWaVsQEightCI{}); the
+geographic partition gives \accEFourWaGeo{}\,\%.
+
+% -----------------------------------------------------------------------------------------------------
+\subsection{Head families: a negative result}\label{sec:heads}
+
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig10_centralised_heads}
+\caption{Centralised accuracy of the four head families at matched parameter budgets on (a) EuroSAT and
+(b) RESISC45, and (c) a learning-rate sweep at the 19.5k budget, $n=16$, bars: 95\,\% CI.}
+\label{fig:central}
+\end{figure*}
+\tabfile{tab_E1c}
+
+Trained centrally at the 19.5k budget on EuroSAT, the QI-KAN head reaches \cenEuQkSmall{}\,\% against
+\cenEuMlpSmall{}\,\% for the MLP, \cenEuLin{}\,\% for the linear head and \cenEuKanSmall{}\,\% for the B-spline KAN
+(Fig.~\ref{fig:central}). The gap narrows at larger budgets (\cenEuQkMid{} and \cenEuQkBig{}\,\% against
+\cenEuMlpMid{} and \cenEuMlpBig{}\,\%) but does not close, and on RESISC45 at 25k the QI-KAN head reaches
+\cenResQkSmall{}\,\% against \cenResMlpSmall{}\,\%. Tuning the learning rate does not change the order (best
+QI-KAN \cenLrBestQk{}\,\%, KAN \cenLrBestKan{}\,\%, MLP \cenLrBestMlp{}\,\%).
+
+The number of frequencies does (Table~\ref{tab:E1c}). With one frequency per edge, re-matched to the budget, QI-KAN
+reaches \cenNfOne{}\,\%, against \cenNfThree{}\,\% with the default three, \cenNfFive{}\,\% with five and
+\cenNfEight{}\,\% with eight. Every federated QI-KAN run used the default. A one-frequency QI-KAN is close to a
+single sine and cosine feature layer, so the improvement does not come from the quantum-inspired structure; it
+comes from making the head simpler. We report the parameterisation as a negative result.
+
+% =====================================================================================================
+\section{Discussion}\label{sec:discussion}
+
+\textbf{A decision rule.} The results suggest a procedure for a mission designer. First, compute the payload of
+each candidate head at each compression level and the distribution of window capacities of the planned
+constellation and link. Second, if one fixed level fits most windows, use it: here dense 4-bit at 2.4\,kbps, which
+matches window-aware scheduling at day seven and is better over time. Third, consider window-aware scheduling only
+when no fixed level fits most windows, \pend{and only in the regimes Amendment~7 confirms}. Fourth, before any
+scheduling, try a head whose compressed update fits. In the asynchronous setting, avoid top-$k$ on the global model
+broadcast: a satellite that trains on a sparsified model produces a worse update.
+
+\textbf{Error feedback and replicas.} The defect generalises beyond this harness. A server that tracks what each
+client holds and sends the difference already implements error feedback, and a residual on top of it double-counts
+the unsent part. An implementation should do one or the other. The defect is invisible with dense quantisation and
+catastrophic with sparsification, so a test that compares the replica error of the two levels, as in
+Section~\ref{sec:ef}, catches it in seconds. Our earlier round reported the resulting top-$k$ collapse as a
+property of sparsification; it was a property of our code.
+
+\textbf{What the preregistration bought.} Without a declared primary endpoint, the day-seven win of the
+window-aware arm over 8-bit would have been easy to report, and the AUC loss easy to call secondary. Without a
+preregistered diagnostic ablation, the top-$k$ collapse would have stayed an interesting late-stage failure mode.
+Without amendments committed before the corrective runs, the verdicts under the corrected design would be
+impossible to distinguish from a search for a better story. The record costs little to keep and is the only thing
+that lets a reader trust a result that changed during the study.
+
+% =====================================================================================================
+\section{Limitations}\label{sec:limits}
+
+This is a simulation study. The orbital geometry comes from a public TLE snapshot propagated with a standard model,
+but nothing here has flown, and EuroSAT and RESISC45 are benchmarks, not on-board data. The link model is a fixed
+byte budget per pass, without fading, packet loss, station contention or energy, and the rate is a sweep axis. All
+seeds share one pass schedule, so seed-level intervals are conditional on that schedule; the synchronised late dips
+of some arms are a symptom, and a schedule factor (for example several start times) would be needed to generalise
+over schedules.
+
+Determinism was established on one CPU model under a pinned stack, not across vendors. The backbone is frozen and
+only small heads are trained. FedBuff with $K=4$ is not the best buffer size, and every confirmatory verdict is
+conditional on it. Accuracy at day seven is a single time point; we report AUC and last-day accuracy beside it
+because the verdicts can change with the evaluation window, as H5 shows.
+
+The comparison with fixed 4-bit lies outside the preregistered R1 family and is exploratory on seeds 0--15. The
+choice of client EF as the correct design was made after ablation A3 had been seen, and client EF still hurts
+top-$k$ in the asynchronous buffer, so ``correct'' means free of the double count, not optimal. Some seeds had been
+used by the earlier round for some arms; H5 and H7 were tested on seeds that had not been used for the compared
+arms, and Amendment~7 uses seeds 16--31, which no earlier run touched.
+
+% =====================================================================================================
+\section{Conclusion}
+We asked when knowing the contact window helps federated learning over a LEO constellation. At the decisive
+configuration it does not: a fixed dense 4-bit level does as well at day seven and better over time, and the
+window-aware scheduler's confirmed advantage over a permuted control shows only that it reads its input. Window
+information has value where no fixed level fits most windows, \pend{a clause with the Amendment~7 result}. Along the
+way we found that a server-side error-feedback residual on top of replica tracking double-counts the unsent update,
+which had made every top-$k$ baseline collapse and had flattered the window-aware arm; \pend{a clause with the
+corrected-design verdicts}. The rule that held on both datasets is to choose the model so that its compressed update
+fits the window. We release the harness, the configurations, the preregistration with all amendments and the run
+log, so that each of these statements can be checked and extended.
+
+% =====================================================================================================
+\section*{Data and Code Availability}
+The harness, configurations, preregistration with all amendments, run log, per-run metrics and the scripts that
+generate every table, figure and number in this paper are available at \authorsconfirm{repository URL}. EuroSAT and
+RESISC45 are public datasets; the extracted features are identified by SHA-256 in the run log. Every result row
+records the commit, a content hash of the packaged script, the library versions and the CPU model that produced it,
+and no result in this text is typed by hand: the prose reads every measured value from a machine-generated macro
+file.
+
+\section*{Author Contributions}
+\authorsconfirm{CRediT roles for V.~H.~L.~Nguyen, P.~H.~Do and N.~H.~V.~Nguyen, to be completed by the authors.}
+
+\section*{Funding}
+\authorsconfirm{Funding statement, or ``This research received no external funding.''}
+
+\section*{Conflict of Interest}
+\authorsconfirm{The authors declare no conflict of interest. (to be confirmed)}
+
+\section*{Use of AI Tools}
+\authorsconfirm{Draft for the authors to confirm: An AI assistant (Claude, Anthropic) was used to help write
+experiment and analysis code and to draft parts of the text. The authors reviewed all code, verified every
+reference against its source, and take responsibility for the content.}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
