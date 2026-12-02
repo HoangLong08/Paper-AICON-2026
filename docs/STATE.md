@@ -47,15 +47,14 @@ Yêu cầu: chạy lại thực nghiệm n=16 + ablation A–D, vẽ hình IEEE,
 - **Đặc trưng RESISC45**: `p5-feat-resisc45` (sha `4f341a48…`).
 
 
-### Tiến độ chiến dịch (cập nhật 01/12/2026 20:40)
+### Tiến độ chiến dịch (cập nhật 02/12/2026 17:00)
 | Lượt | Notebook | Trạng thái |
 |---|---|---|
 | W0 | cổng, nấc 2 | xong; canary_ref chốt |
-| 1 | w1s0–s4 | xong, đã gộp (s1–s4 hoãn 85–108 job/shard do chạm mốc 11 h) |
-| 2 | w1s5, w2s0–s3 | xong 20:3x 01/12; đang tải/gộp |
-| 3 | m1s0–s4 (shard bù: W1 hoãn + W3 + W4, commit 18f323c) | đẩy 20:36 01/12, xong ~06:00 02/12 |
-| 4 | m1s5–s9 | CHƯA ĐẨY — đẩy khi có slot: `python scripts/push_kaggle.py --name j_m1sN --kernel hlongg28/p5-features --kernel hlongg28/p5-feat-resisc45` |
-| 5 | m2* = phần hoãn của lượt 2 (+ lượt 3–4) | tạo bằng `plan_journal.py --missing results/j/runs --waves 1,2,3,4 --exclude-shards <shard đang chạy/đã lên lịch> --target-h 9.5` |
+| 1–4 | w1s0–s5, w2s0–s3, m1s0–s9 | **xong, gộp đủ 100 % (4.630 job)**; thống kê/hình/bảng/results book v1 ở commit `8fdac67` |
+| 5 | w5s0–s4 (Amendment 5: EF server cộng residual hai lần → độ nhạy `ef=client`/`none`, 672 job) | đẩy 16:45 02/12, dự kiến xong ~01:30 03/12. Khi xong: `fetch_kaggle_results.py --raw p5-j-w5sN` ×5 → `merge_journal.py` → thống kê/bảng/hình → điền mục 4 của `journal/REPORT.md` → ARS outline → `build_journal_pack.py` → publish trang báo cáo |
+
+**Lỗi EF (Amendment 5).** `src/fed/sim.py` bước UP nén `server.g − server_view[sat]` (đã chứa phần chưa gửi) rồi `ErrorFeedback` server cộng residual lần nữa ⇒ top-k phân kỳ (test `test_server_ef_double_counts_residual_amendment5`). Thiết kế đúng = `ef=client`. KHÔNG sửa mặc định `ef=both` (giữ tái lập các run đã có); mọi so sánh hiệu chỉnh nằm ở nhóm F1/F2.
 
 Bài học: hàng đợi đẩy chạy nền (kể cả process tách riêng) CHẾT khi session Claude Code kết thúc ⇒ mỗi lần quay lại phải kiểm trạng thái và đẩy tay. Kiểm trạng thái: `python -m kaggle kernels status hlongg28/p5-j-<shard>`. ĐỪNG đẩy lại slug đang RUNNING (tạo version mới).
 

@@ -110,4 +110,5 @@ Trùng lặp cấu hình quyết định `wa_r2400` giữa các notebook hội n
 | 01/12/2026 | `a2d0ceb06517` | — | `p5-j-w1s0..s4` | Lượt 1 | 10,6–11,0 h; s1–s4 chạm mốc 11 h, hoãn 393 job (rẻ, cuối hàng, gồm mọi job tập trung E1/E1b) → đưa vào shard bù `m1` (commit `18f323c`, chi phí hiệu chỉnh `calib()`) |
 | 01/12/2026 20:36 | `18f323ce1045` (sạch) | `_plan.json` @18f323c | `p5-j-m1s0..s4` | Lượt 3: shard bù (W1 hoãn + W3 + W4) | (chạy) — `m1s5..s9` chờ slot |
 | 02/12/2026 | `18f323ce1045` | `_plan.json` @18f323c | `p5-j-m1s0..s4` | Lượt 3 (shard bù) | COMPLETE, 0 job hoãn (7,5–8,5 h), toàn Intel, canary khớp, 0 lệch sha. Độ phủ toàn chiến dịch ~80 % |
-| 02/12/2026 07:26 | `18f323ce1045` (sạch) | `_plan.json` @18f323c | `p5-j-m1s5..s9` | Lượt 4 (shard bù cuối) | (chạy) |
+| 02/12/2026 07:26 | `18f323ce1045` (sạch) | `_plan.json` @18f323c | `p5-j-m1s5..s9` | Lượt 4 (shard bù cuối) | COMPLETE 16:09, đã gộp: **độ phủ 100 % (4.630/4.630 job)**, 0 lệch sha, canary trùng, 1 model CPU (Intel Xeon @2.20GHz). Thống kê/hình/bảng v1 ở commit `8fdac67` |
+| 02/12/2026 16:45 | `8fdac67fcd5b` (sạch) | `_plan.json` @8fdac67 (`--extend f1_efcorr.yaml,f2_efcorr.yaml`) | `p5-j-w5s0..s4` | Wave 5 (Amendment 5): độ nhạy EF, `ef=client`/`none`, 672 job, makespan ước ≤ 8,2 h | (chạy; 10 phút đầu không notebook nào tự huỷ vì canary) |

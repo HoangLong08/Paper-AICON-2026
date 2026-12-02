@@ -21,7 +21,10 @@
 This book collects every table and figure of the journal extension, with draft captions. The confirmatory tests
 (R1 replication of H1, R2 second-dataset mechanism gate, H5 Pareto ladder, H7 model-fits-window under the uplink
 assumption) were fixed in preregistration Amendment~4 before any run; all other material is exploratory and is
-labelled as such.
+labelled as such. Ablation A3 exposed an implementation error: server-side error feedback counts the compression
+residual twice, because the uplink delta is already taken against the tracked satellite replica. Every fixed top-$k$
+baseline therefore measures this error. The confirmatory verdicts are reported as computed on the preregistered
+design; Section~\ref{sec:efcorr} reports the sensitivity analysis with the correct design (Amendment~5).
 \end{abstract}
 
 \section{Confirmatory results}
@@ -41,7 +44,8 @@ accuracy at day 7 and always drawn in the same colour.}
 \centering\figfile[\textwidth]{fig04_forest_R1}
 \caption{Replication R1: paired differences between window-aware scheduling and each arm of the preregistered
 family at 2.4\,kbps, for accuracy at day 7, the normalised area under the accuracy curve and the mean accuracy of
-the last 24\,h.}
+the last 24\,h. The top-$k$ arms run with the preregistered error-feedback design, which double-counts the server
+residual (Section~\ref{sec:efcorr}); their large gaps are not evidence for window-aware scheduling.}
 \label{fig:forest}
 \end{figure*}
 
@@ -56,6 +60,18 @@ by direction. (c) Error feedback switched off for the top-20\% level and for win
 \tabfile{tab_A1}
 \tabfile{tab_A2}
 \tabfile{tab_A3}
+
+\section{Error-feedback correction (Amendment 5, sensitivity)}\label{sec:efcorr}
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig12_ef_correction}
+\caption{The same configuration under three error-feedback modes, 2.4\,kbps, $n=16$, bars: 95\% CI. Open
+markers: preregistered design (EF on both sides; the server residual is added to a delta that already contains it).
+Filled: correct design (EF on the client only). Crosses: no EF. (a) EuroSAT accuracy at day 7, (b) EuroSAT
+normalised AUC, (c) RESISC45 accuracy at day 7.}
+\label{fig:efcorr}
+\end{figure*}
+\tabfile{tab_F1}
+\tabfile{tab_F2}
 
 \section{Link regime (B1--B3)}
 \begin{figure*}[t]
@@ -111,6 +127,13 @@ vertical line marks day 7, the horizon of the main experiments.}
 \tabfile{tab_D}
 
 \section{Setting and reproducibility}
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig01_harness}
+\caption{The open harness: public TLEs are propagated with SGP4 into a deterministic pass schedule; each pass
+gives a window capacity $C = r\,(d - 10\,\mathrm{s})/8$ per direction; the scheduler picks a compression level
+that fits, the codec encodes the update, and FedBuff aggregates asynchronously.}
+\label{fig:harness}
+\end{figure*}
 \begin{figure*}[t]
 \centering\figfile[\textwidth]{fig02_geometry}
 \caption{(a) Distribution of pass durations for the real Planet constellation and a Walker 4$\times$5 shell, four

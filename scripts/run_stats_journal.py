@@ -221,6 +221,72 @@ def confirm_H7(C: Cells) -> dict:
             "crossover_smallest_ratio_where_qikan_wins": crossover}
 
 
+# ----------------------------------------------------------------------------- độ nhạy EF (Amendment 5)
+
+def _plan_mod():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("plan_journal", ROOT / "scripts" / "plan_journal.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _variant(h: str, **kw) -> str:
+    """cfg_hash của cùng cấu hình `h` nhưng đổi vài khoá (vd. ef='both' = thiết kế gốc)."""
+    run = dict(PLAN["cfgs"][h])
+    run.update(kw)
+    return _PJ.cfg_hash(run)
+
+
+_PJ = _plan_mod()
+F_METRICS = ("acc_final", "acc_auc_norm", "acc_last24h")
+
+
+def sensitivity_F(C: Cells) -> dict:
+    """Phân tích định trước của Amendment 5 (THĂM DÒ / ĐỘ NHẠY; không đổi phán quyết R1/R2/H5/H7)."""
+    if "F1" not in PLAN["groups"]:
+        return {"skipped": "chưa có nhóm F1"}
+    seeds = list(range(16))
+    others = ("perm", "q8", "q4", "tk20", "tk5")
+    out: dict = {"by_rate": {}, "one_station": {}, "resisc45": {}, "ef_modes": {}}
+    for r in (1200, 2400, 9600):
+        out["by_rate"][str(r)] = {}
+        for ref in ("wa", "wa_ext"):
+            h_ref = C.h("F1", f"r{r}_efclient_{ref}")
+            oth = {a: C.h("F1", f"r{r}_efclient_{a}") for a in others}
+            out["by_rate"][str(r)][ref] = {mt: family(C, h_ref, oth, mt, seeds) for mt in F_METRICS}
+    h_ref = C.h("F1", "gssvalbard_efclient_wa")
+    oth = {a: C.h("F1", f"gssvalbard_efclient_{a}") for a in ("wa_ext", "perm", "q8", "q4", "tk20")}
+    out["one_station"]["wa"] = {mt: family(C, h_ref, oth, mt, seeds) for mt in F_METRICS}
+    pairs = {"wa_vs_perm": ("qikan_efclient_wa", "qikan_efclient_perm"),
+             "waext_vs_perm": ("qikan_efclient_wa_ext", "qikan_efclient_perm")}
+    for mt in F_METRICS:
+        res = {k: C.pair(C.h("F2", a), C.h("F2", b), mt, seeds) for k, (a, b) in pairs.items()}
+        ph = holm({k: v.get("p_raw", float("nan")) for k, v in res.items()})
+        for k in res:
+            res[k]["p_holm"] = ph[k]
+        out["resisc45"][mt] = res
+    # (c) cùng cấu hình, ba chế độ EF: both (thiết kế gốc) / client (cài đúng) / none
+    def modes(h_client: str) -> dict:
+        row = {}
+        for mode in ("both", "client", "none"):
+            h = h_client if mode == "client" else _variant(h_client, ef=mode)
+            row[mode] = {mt: (float(C.series(h, mt, seeds).mean()) if len(C.series(h, mt, seeds)) else None)
+                         for mt in F_METRICS}
+            row[mode]["n"] = int(len(C.series(h, "acc_final", seeds)))
+            row[mode]["cfg_hash"] = h
+        return row
+    for r in (1200, 2400, 9600):
+        for a in ("wa", "wa_ext", "perm", "q8", "q4", "tk20", "tk5"):
+            out["ef_modes"][f"eurosat_r{r}_{a}"] = modes(C.h("F1", f"r{r}_efclient_{a}"))
+    for a in ("wa", "wa_ext", "perm", "q8", "q4", "tk20"):
+        out["ef_modes"][f"eurosat_1station_{a}"] = modes(C.h("F1", f"gssvalbard_efclient_{a}"))
+        out["ef_modes"][f"resisc45_qikan_{a}"] = modes(C.h("F2", f"qikan_efclient_{a}"))
+    for a in ("wa_ext", "q4", "tk20"):
+        out["ef_modes"][f"resisc45_linear_{a}"] = modes(C.h("F2", f"linear_efclient_{a}"))
+    return out
+
+
 # ----------------------------------------------------------------------------- thăm dò
 
 def _p(c, k, default=None):
@@ -244,6 +310,9 @@ EXPLORE = {
     "C3": (lambda c: f"{_p(c, 'arm')}:m{_p(c, 'margin', 0)}", lambda c: _p(c, "duration_noise_s") == 0),
     "C4": (lambda c: "all", lambda c: _p(c, "arm") == "q8"),
     "D": (lambda c: f"{_p(c, 'rate_down_bps', 2400)}", lambda c: _p(c, "family") == "qikan" and _p(c, "arm") == "q8"),
+    "F1": (lambda c: f"{_p(c, 'rate_down_bps', 2400)}:{json.dumps(_p(c, 'gs_subset'))}:{_p(c, 'ef')}",
+           lambda c: _p(c, "arm") == "wa"),
+    "F2": (lambda c: f"{_p(c, 'family')}:{_p(c, 'ef')}", lambda c: _p(c, "arm") == "wa"),
 }
 
 
@@ -310,13 +379,21 @@ def main() -> None:
         except KeyError as e:
             conf[name] = {"skipped": f"thiếu cell {e}"}
     (OUT / "confirmatory.json").write_text(json.dumps(jsonable(conf), indent=1, ensure_ascii=False), encoding="utf-8")
+    try:
+        sens = sensitivity_F(C)
+    except KeyError as e:
+        sens = {"skipped": f"thiếu cell {e}"}
+    (OUT / "sensitivity_F.json").write_text(json.dumps(jsonable(sens), indent=1, ensure_ascii=False),
+                                            encoding="utf-8")
+    print(f"[sens] F: {'skipped: ' + sens['skipped'] if 'skipped' in sens else 'ok'}")
     ex = explore(C)
     ex.to_csv(OUT / "paired_explore.csv", index=False)
     det = determinism(m)
     (OUT / "determinism.json").write_text(json.dumps(jsonable(det), indent=1, ensure_ascii=False), encoding="utf-8")
     write_manifest(OUT, "journal_stats", {"plan_groups": sorted(PLAN["groups"])},
                    extra={"n_runs": int(len(m)), "outputs": ["cells.csv", "confirmatory.json",
-                                                             "paired_explore.csv", "determinism.json"]})
+                                                             "paired_explore.csv", "determinism.json",
+                                                             "sensitivity_F.json"]})
     for k, v in conf.items():
         brief = {kk: vv for kk, vv in v.items() if kk.endswith("confirmed") or kk in ("best_fixed", "skipped",
                                                                                       "crossover_smallest_ratio_where_qikan_wins")}

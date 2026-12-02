@@ -1,0 +1,1656 @@
+{
+ "by_rate": {
+  "1200": {
+   "wa": {
+    "acc_final": {
+     "perm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q8": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q4": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk20": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk5": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     }
+    },
+    "acc_auc_norm": {
+     "perm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q8": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q4": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk20": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk5": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     }
+    },
+    "acc_last24h": {
+     "perm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q8": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q4": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk20": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk5": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     }
+    }
+   },
+   "wa_ext": {
+    "acc_final": {
+     "perm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q8": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q4": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk20": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk5": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     }
+    },
+    "acc_auc_norm": {
+     "perm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q8": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q4": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk20": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk5": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     }
+    },
+    "acc_last24h": {
+     "perm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q8": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q4": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk20": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk5": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     }
+    }
+   }
+  },
+  "2400": {
+   "wa": {
+    "acc_final": {
+     "perm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q8": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q4": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk20": {
+      "n": 16,
+      "mean_diff": 0.11012346390634775,
+      "sd_diff": 0.20382265397263555,
+      "wilcoxon_W": 30.5,
+      "p_raw": 0.05245229006343921,
+      "p_min_achievable": 3.0517578125e-05,
+      "p_floor_blocks_significance": false,
+      "rank_biserial": 0.5514705882352942,
+      "cohens_dz": 0.5402905994989767,
+      "ci95_lo": 0.022998464200645687,
+      "ci95_hi": 0.20975887756794687,
+      "ref_mean": 0.805725309997797,
+      "other_mean": 0.6956018460914493,
+      "seeds": [
+       0,
+       1,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "p_holm": 0.05245229006343921
+     },
+     "tk5": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     }
+    },
+    "acc_auc_norm": {
+     "perm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q8": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q4": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk20": {
+      "n": 16,
+      "mean_diff": -0.1561665019613602,
+      "sd_diff": 0.029719685393942433,
+      "wilcoxon_W": 0.0,
+      "p_raw": 3.0517578125e-05,
+      "p_min_achievable": 3.0517578125e-05,
+      "p_floor_blocks_significance": false,
+      "rank_biserial": -1.0,
+      "cohens_dz": -5.254648556716909,
+      "ci95_lo": -0.1697633762985095,
+      "ci95_hi": -0.1418611690137325,
+      "ref_mean": 0.6636738035470314,
+      "other_mean": 0.8198403055083916,
+      "seeds": [
+       0,
+       1,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "p_holm": 3.0517578125e-05
+     },
+     "tk5": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     }
+    },
+    "acc_last24h": {
+     "perm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q8": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q4": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk20": {
+      "n": 16,
+      "mean_diff": -0.0007308500000000259,
+      "sd_diff": 0.09777384317924163,
+      "wilcoxon_W": 61.0,
+      "p_raw": 0.743560791015625,
+      "p_min_achievable": 3.0517578125e-05,
+      "p_floor_blocks_significance": false,
+      "rank_biserial": -0.10294117647058823,
+      "cohens_dz": -0.007474903064413783,
+      "ci95_lo": -0.04418268287500002,
+      "ci95_hi": 0.04508223918749995,
+      "ref_mean": 0.7684191499999999,
+      "other_mean": 0.76915,
+      "seeds": [
+       0,
+       1,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "p_holm": 0.743560791015625
+     },
+     "tk5": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     }
+    }
+   },
+   "wa_ext": {
+    "acc_final": {
+     "perm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q8": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q4": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk20": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk5": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     }
+    },
+    "acc_auc_norm": {
+     "perm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q8": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q4": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk20": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk5": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     }
+    },
+    "acc_last24h": {
+     "perm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q8": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q4": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk20": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk5": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     }
+    }
+   }
+  },
+  "9600": {
+   "wa": {
+    "acc_final": {
+     "perm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q8": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q4": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk20": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk5": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     }
+    },
+    "acc_auc_norm": {
+     "perm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q8": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q4": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk20": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk5": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     }
+    },
+    "acc_last24h": {
+     "perm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q8": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q4": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk20": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk5": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     }
+    }
+   },
+   "wa_ext": {
+    "acc_final": {
+     "perm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q8": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q4": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk20": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk5": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     }
+    },
+    "acc_auc_norm": {
+     "perm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q8": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q4": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk20": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk5": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     }
+    },
+    "acc_last24h": {
+     "perm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q8": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "q4": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk20": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     },
+     "tk5": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null,
+      "p_holm": null
+     }
+    }
+   }
+  }
+ },
+ "one_station": {
+  "wa": {
+   "acc_final": {
+    "wa_ext": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "perm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "q8": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "q4": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "tk20": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    }
+   },
+   "acc_auc_norm": {
+    "wa_ext": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "perm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "q8": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "q4": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "tk20": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    }
+   },
+   "acc_last24h": {
+    "wa_ext": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "perm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "q8": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "q4": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "tk20": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    }
+   }
+  }
+ },
+ "resisc45": {
+  "acc_final": {
+   "wa_vs_perm": {
+    "n": 0,
+    "mean_diff": null,
+    "p_raw": null,
+    "p_holm": null
+   },
+   "waext_vs_perm": {
+    "n": 0,
+    "mean_diff": null,
+    "p_raw": null,
+    "p_holm": null
+   }
+  },
+  "acc_auc_norm": {
+   "wa_vs_perm": {
+    "n": 0,
+    "mean_diff": null,
+    "p_raw": null,
+    "p_holm": null
+   },
+   "waext_vs_perm": {
+    "n": 0,
+    "mean_diff": null,
+    "p_raw": null,
+    "p_holm": null
+   }
+  },
+  "acc_last24h": {
+   "wa_vs_perm": {
+    "n": 0,
+    "mean_diff": null,
+    "p_raw": null,
+    "p_holm": null
+   },
+   "waext_vs_perm": {
+    "n": 0,
+    "mean_diff": null,
+    "p_raw": null,
+    "p_holm": null
+   }
+  }
+ },
+ "ef_modes": {
+  "eurosat_r1200_wa": {
+   "both": {
+    "acc_final": 0.8672839514911175,
+    "acc_auc_norm": 0.5566518777311233,
+    "acc_last24h": 0.8117487525,
+    "n": 16,
+    "cfg_hash": "b375a701e1aa"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "4a2719b815b8"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "1515f0252e34"
+   }
+  },
+  "eurosat_r1200_wa_ext": {
+   "both": {
+    "acc_final": 0.8412345685064793,
+    "acc_auc_norm": 0.6175043172929907,
+    "acc_last24h": 0.7930679025,
+    "n": 16,
+    "cfg_hash": "17aba2d588d3"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "9385241dbf46"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "7effabfb2685"
+   }
+  },
+  "eurosat_r1200_perm": {
+   "both": {
+    "acc_final": 0.8556172885000706,
+    "acc_auc_norm": 0.5330833885986761,
+    "acc_last24h": 0.8467173075000001,
+    "n": 16,
+    "cfg_hash": "6a03b41d0508"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "a8fa58e2c3a5"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "66b0a1ce64f4"
+   }
+  },
+  "eurosat_r1200_q8": {
+   "both": {
+    "acc_final": 0.1711882727104239,
+    "acc_auc_norm": 0.1710447449470285,
+    "acc_last24h": 0.1711883125,
+    "n": 16,
+    "cfg_hash": "24036b5e8ab4"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "4dc77fe74d88"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "3c00586e01d3"
+   }
+  },
+  "eurosat_r1200_q4": {
+   "both": {
+    "acc_final": 0.8307407461106777,
+    "acc_auc_norm": 0.8190319118882706,
+    "acc_last24h": 0.828244405,
+    "n": 16,
+    "cfg_hash": "8ad536dabadc"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "e30708890909"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "79991ecc6d1b"
+   }
+  },
+  "eurosat_r1200_tk20": {
+   "both": {
+    "acc_final": 0.13052469119429583,
+    "acc_auc_norm": 0.22800034910635852,
+    "acc_last24h": 0.13290434,
+    "n": 16,
+    "cfg_hash": "d59a1e5e78a4"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "9469ec51be97"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "6723f86e88f5"
+   }
+  },
+  "eurosat_r1200_tk5": {
+   "both": {
+    "acc_final": 0.25043209875002503,
+    "acc_auc_norm": 0.32763218330330257,
+    "acc_last24h": 0.25381172750000003,
+    "n": 16,
+    "cfg_hash": "d86ea3b74cbe"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "24e1bb0dee78"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "c47bdc76a880"
+   }
+  },
+  "eurosat_r2400_wa": {
+   "both": {
+    "acc_final": 0.856666661798954,
+    "acc_auc_norm": 0.6421269656462495,
+    "acc_last24h": 0.7959129425,
+    "n": 16,
+    "cfg_hash": "f37270ac20c0"
+   },
+   "client": {
+    "acc_final": 0.805725309997797,
+    "acc_auc_norm": 0.6636738035470314,
+    "acc_last24h": 0.7684191499999999,
+    "n": 16,
+    "cfg_hash": "056349430c99"
+   },
+   "none": {
+    "acc_final": 0.7996913567185402,
+    "acc_auc_norm": 0.6826342040065876,
+    "acc_last24h": 0.7695666525,
+    "n": 16,
+    "cfg_hash": "d69832f8c58e"
+   }
+  },
+  "eurosat_r2400_wa_ext": {
+   "both": {
+    "acc_final": 0.888379629701376,
+    "acc_auc_norm": 0.7306640856569998,
+    "acc_last24h": 0.7288438475000001,
+    "n": 16,
+    "cfg_hash": "157b30d915f7"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "525923a8fe14"
+   },
+   "none": {
+    "acc_final": 0.8835648186504841,
+    "acc_auc_norm": 0.8115874392207756,
+    "acc_last24h": 0.8393901424999999,
+    "n": 16,
+    "cfg_hash": "0a69e3f4dab8"
+   }
+  },
+  "eurosat_r2400_perm": {
+   "both": {
+    "acc_final": 0.7904321029782295,
+    "acc_auc_norm": 0.6080744774357992,
+    "acc_last24h": 0.7607926075,
+    "n": 16,
+    "cfg_hash": "ba4870fe40a4"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "896cc5bc1de0"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "176ea5722797"
+   }
+  },
+  "eurosat_r2400_q8": {
+   "both": {
+    "acc_final": 0.8501697555184364,
+    "acc_auc_norm": 0.8233299806389758,
+    "acc_last24h": 0.85404321,
+    "n": 16,
+    "cfg_hash": "4660947c386f"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "8e0a9084fd94"
+   },
+   "none": {
+    "acc_final": 0.8494907394051552,
+    "acc_auc_norm": 0.8234201847129347,
+    "acc_last24h": 0.854139525,
+    "n": 16,
+    "cfg_hash": "df3aaca8b83b"
+   }
+  },
+  "eurosat_r2400_q4": {
+   "both": {
+    "acc_final": 0.8874999955296516,
+    "acc_auc_norm": 0.8325514401880182,
+    "acc_last24h": 0.8593981374999999,
+    "n": 16,
+    "cfg_hash": "8119c10364ca"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "a46147669ed7"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "ec09a37f371c"
+   }
+  },
+  "eurosat_r2400_tk20": {
+   "both": {
+    "acc_final": 0.10992283991072323,
+    "acc_auc_norm": 0.19075245286296105,
+    "acc_last24h": 0.1155579925,
+    "n": 16,
+    "cfg_hash": "f1af893e9bdd"
+   },
+   "client": {
+    "acc_final": 0.6956018460914493,
+    "acc_auc_norm": 0.8198403055083916,
+    "acc_last24h": 0.76915,
+    "n": 16,
+    "cfg_hash": "bb392ced4a89"
+   },
+   "none": {
+    "acc_final": 0.8801851905882359,
+    "acc_auc_norm": 0.8523076503784285,
+    "acc_last24h": 0.88145741,
+    "n": 16,
+    "cfg_hash": "4ed292c5b090"
+   }
+  },
+  "eurosat_r2400_tk5": {
+   "both": {
+    "acc_final": 0.24239197559654707,
+    "acc_auc_norm": 0.3357782647182743,
+    "acc_last24h": 0.2423487775,
+    "n": 16,
+    "cfg_hash": "60feeae38f9c"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "cae25bb8a1f2"
+   },
+   "none": {
+    "acc_final": 0.8554321005940437,
+    "acc_auc_norm": 0.8004077570138699,
+    "acc_last24h": 0.8569129875,
+    "n": 16,
+    "cfg_hash": "88d73be371f2"
+   }
+  },
+  "eurosat_r9600_wa": {
+   "both": {
+    "acc_final": 0.8863734602928162,
+    "acc_auc_norm": 0.8322076634878093,
+    "acc_last24h": 0.8630697425,
+    "n": 16,
+    "cfg_hash": "44a4166cd590"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "f259311f3101"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "f30d6663bf2b"
+   }
+  },
+  "eurosat_r9600_wa_ext": {
+   "both": {
+    "acc_final": 0.8858178965747356,
+    "acc_auc_norm": 0.8344715884678797,
+    "acc_last24h": 0.86508582,
+    "n": 16,
+    "cfg_hash": "69a07db3017c"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "718a5a135fe8"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "78ef502e6f7c"
+   }
+  },
+  "eurosat_r9600_perm": {
+   "both": {
+    "acc_final": 0.8627314828336239,
+    "acc_auc_norm": 0.8265877148078289,
+    "acc_last24h": 0.8398759175,
+    "n": 16,
+    "cfg_hash": "0091c5daae8e"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "dd9da9b6a2ac"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "168994414794"
+   }
+  },
+  "eurosat_r9600_q8": {
+   "both": {
+    "acc_final": 0.8850308693945408,
+    "acc_auc_norm": 0.8375589725785956,
+    "acc_last24h": 0.8662907525,
+    "n": 16,
+    "cfg_hash": "6d3e33f074f4"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "be88f93fcf06"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "b8ce8a4cf3d9"
+   }
+  },
+  "eurosat_r9600_q4": {
+   "both": {
+    "acc_final": 0.8846141956746578,
+    "acc_auc_norm": 0.8325800536203176,
+    "acc_last24h": 0.8664123450000001,
+    "n": 16,
+    "cfg_hash": "90929ede4f33"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "89b3dc3ed384"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "66da5efb6d2c"
+   }
+  },
+  "eurosat_r9600_tk20": {
+   "both": {
+    "acc_final": 0.11874999967403707,
+    "acc_auc_norm": 0.1814536028339803,
+    "acc_last24h": 0.12242532,
+    "n": 16,
+    "cfg_hash": "d238d9a6812f"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "e1e4e7ed8b10"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "bdc8995cb686"
+   }
+  },
+  "eurosat_r9600_tk5": {
+   "both": {
+    "acc_final": 0.2170061720535159,
+    "acc_auc_norm": 0.3072025646563685,
+    "acc_last24h": 0.2141277675,
+    "n": 16,
+    "cfg_hash": "e0a75a8a2b0f"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "b9ad05a61823"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "fcf82595897d"
+   }
+  },
+  "eurosat_1station_wa": {
+   "both": {
+    "acc_final": 0.6945216059684753,
+    "acc_auc_norm": 0.4083523938333244,
+    "acc_last24h": 0.6089894925,
+    "n": 16,
+    "cfg_hash": "557185368768"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "56e5026ef38d"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "41193a462792"
+   }
+  },
+  "resisc45_qikan_wa": {
+   "both": {
+    "acc_final": 0.5230026450008154,
+    "acc_auc_norm": 0.24641061995539743,
+    "acc_last24h": 0.4070693025,
+    "n": 16,
+    "cfg_hash": "c9764daba469"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "4eb4ff28e4ec"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "8ee73ca240aa"
+   }
+  },
+  "eurosat_1station_wa_ext": {
+   "both": {
+    "acc_final": 0.6752932071685791,
+    "acc_auc_norm": 0.4342687669233696,
+    "acc_last24h": 0.6358339550000001,
+    "n": 16,
+    "cfg_hash": "63692839949d"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "ef379fb32043"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "67b264733ee8"
+   }
+  },
+  "resisc45_qikan_wa_ext": {
+   "both": {
+    "acc_final": 0.5823148190975189,
+    "acc_auc_norm": 0.34187972430282526,
+    "acc_last24h": 0.40439047,
+    "n": 16,
+    "cfg_hash": "c86f0f7da7fe"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "5bc7395b32d1"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "96a127b01bba"
+   }
+  },
+  "eurosat_1station_perm": {
+   "both": {
+    "acc_final": 0.5899228379130363,
+    "acc_auc_norm": 0.3856697809671806,
+    "acc_last24h": 0.5486956550000001,
+    "n": 16,
+    "cfg_hash": "b9aaa8acce17"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "b749af36d645"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "b360aeb2cbaf"
+   }
+  },
+  "resisc45_qikan_perm": {
+   "both": {
+    "acc_final": 0.391878305003047,
+    "acc_auc_norm": 0.23099918909416112,
+    "acc_last24h": 0.38668307,
+    "n": 16,
+    "cfg_hash": "d868fb78a750"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "00868f1ce18b"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "227932b6adf0"
+   }
+  },
+  "eurosat_1station_q8": {
+   "both": {
+    "acc_final": 0.5249074138700962,
+    "acc_auc_norm": 0.4222639249741665,
+    "acc_last24h": 0.57282962,
+    "n": 16,
+    "cfg_hash": "53faaafed40e"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "0c70af7a6e59"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "a8aba86061b4"
+   }
+  },
+  "resisc45_qikan_q8": {
+   "both": {
+    "acc_final": 0.5515343882143497,
+    "acc_auc_norm": 0.47067180783293827,
+    "acc_last24h": 0.56164496,
+    "n": 16,
+    "cfg_hash": "7cc9a6683d0c"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "a34effbf6e37"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "06a7c460e343"
+   }
+  },
+  "eurosat_1station_q4": {
+   "both": {
+    "acc_final": 0.6209567915648222,
+    "acc_auc_norm": 0.431664646194674,
+    "acc_last24h": 0.6208642025,
+    "n": 16,
+    "cfg_hash": "22fd8c5f43aa"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "1fa94d233cc3"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "d16e446a42ff"
+   }
+  },
+  "resisc45_qikan_q4": {
+   "both": {
+    "acc_final": 0.5750396810472012,
+    "acc_auc_norm": 0.5044332641291909,
+    "acc_last24h": 0.5515608125,
+    "n": 16,
+    "cfg_hash": "52025514289a"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "dfa9dc41c2c4"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "ce08f2a0fed4"
+   }
+  },
+  "eurosat_1station_tk20": {
+   "both": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "567405f328da"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "9e9ac149961a"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "f2b782ab6e21"
+   }
+  },
+  "resisc45_qikan_tk20": {
+   "both": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "36b8d6a35c70"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "38c17cd42a83"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "b0cc1ea57661"
+   }
+  },
+  "resisc45_linear_wa_ext": {
+   "both": {
+    "acc_final": 0.797976192086935,
+    "acc_auc_norm": 0.7701724692577998,
+    "acc_last24h": 0.78797462,
+    "n": 16,
+    "cfg_hash": "08a7380668f3"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "1fa9d268d8bc"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "3b48f80a6c09"
+   }
+  },
+  "resisc45_linear_q4": {
+   "both": {
+    "acc_final": 0.7995634898543358,
+    "acc_auc_norm": 0.7784417911408084,
+    "acc_last24h": 0.7873677299999999,
+    "n": 16,
+    "cfg_hash": "75bed2979828"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "b55d341adc4c"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "aa4de32c06b2"
+   }
+  },
+  "resisc45_linear_tk20": {
+   "both": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "4dd72d111fbd"
+   },
+   "client": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "154c4f1d6d2b"
+   },
+   "none": {
+    "acc_final": null,
+    "acc_auc_norm": null,
+    "acc_last24h": null,
+    "n": 0,
+    "cfg_hash": "8c3730dd3987"
+   }
+  }
+ }
+}

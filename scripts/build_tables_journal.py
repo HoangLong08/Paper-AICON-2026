@@ -183,7 +183,50 @@ def tab_A2A3():
     for a in ("wa", "wa_ext", "q8", "tk20", "tk5"):
         rows.append(f"{LABEL[a]} & " + " & ".join(pm(cell("A3", f"ef{e}_{a}")) for e in ("both", "client", "server", "none")))
     table("tab_A3", "Exploratory ablation A3: error feedback (EF) on both sides, client only, server only, or off; "
-          "acc@7d (\\%), 2.4\\,kbps, $n=16$.", "tab:A3", "lcccc", "Policy & EF both & client & server & off", rows)
+          "acc@7d (\\%), 2.4\\,kbps, $n=16$. Server-side EF double-counts the residual in this harness "
+          "(Amendment~5): ``both'' and ``server'' are the flawed design, ``client'' is the correct one "
+          "(Table~\\ref{tab:F1}).", "tab:A3", "lcccc", "Policy & EF both & client & server & off", rows)
+
+
+def cell_h(h):
+    r = CELLS[CELLS.cfg_hash == h]
+    r = r[r.n > 0]
+    return None if not len(r) else r.iloc[0]
+
+
+def tab_F():
+    p = J / "stats" / "sensitivity_F.json"
+    if not p.exists():
+        return
+    S = json.loads(p.read_text(encoding="utf-8"))
+    if "ef_modes" not in S:
+        return
+    arms = ("wa", "wa_ext", "perm", "q8", "q4", "tk20", "tk5")
+    rows = []
+    for a in arms:
+        cs = [cell("F1", f"r{r}_efclient_{a}") for r in (1200, 2400, 9600)]
+        one = cell("F1", f"gssvalbard_efclient_{a}")
+        rows.append(f"{LABEL[a]} & " + " & ".join(f"{pm(c)} & {pm(c, 'acc_auc_norm')}" for c in cs)
+                    + f" & {pm(one)}")
+    table("tab_F1", "Sensitivity analysis F1 (Amendment~5, exploratory): the core comparison rerun with the "
+          "correct error-feedback design (client-side EF only), EuroSAT, QI-KAN 19.5k, $n=16$. "
+          "acc@7d and normalised AUC (\\%) per downlink rate; last column: one ground station (Svalbard), "
+          "2.4\\,kbps.", "tab:F1", "lccccccc",
+          "Policy & acc, 1.2 & AUC, 1.2 & acc, 2.4 & AUC, 2.4 & acc, 9.6 & AUC, 9.6 & 1 station", rows, wide=True)
+    rows = []
+    keys = [("eurosat_r2400", "EuroSAT"), ("resisc45_qikan", "RESISC45")]
+    for a in ("wa", "wa_ext", "perm", "q8", "q4", "tk20", "tk5"):
+        parts = []
+        for pre, _ in keys:
+            m = S["ef_modes"].get(f"{pre}_{a}")
+            for mode in ("both", "client", "none"):
+                parts.append(pm(cell_h(m[mode]["cfg_hash"])) if m else "--")
+        rows.append(f"{LABEL[a]} & " + " & ".join(parts))
+    table("tab_F2", "Sensitivity analysis F2 (Amendment~5, exploratory): the same configuration under the three "
+          "error-feedback modes, acc@7d (\\%), 2.4\\,kbps, $n=16$. Both = preregistered design (server residual "
+          "double-counted), client = correct design, none = no EF. RESISC45 uses QI-KAN $\\approx$25k.",
+          "tab:F2", "lcccccc",
+          "Policy & EuroSAT both & client & none & RESISC45 both & client & none", rows, wide=True)
 
 
 def tab_B():
@@ -335,7 +378,8 @@ def macros():
 
 
 def main():
-    for f in (tab_confirm, tab_R1, tab_E3, tab_A1, tab_A2A3, tab_B, tab_E4, tab_E5c, tab_C, tab_D, tab_E1, tab_E2, macros):
+    for f in (tab_confirm, tab_R1, tab_E3, tab_A1, tab_A2A3, tab_F, tab_B, tab_E4, tab_E5c, tab_C, tab_D, tab_E1, tab_E2,
+              macros):
         try:
             f()
         except Exception as e:

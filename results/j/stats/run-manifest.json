@@ -1,8 +1,8 @@
 {
   "experiment": "journal_stats",
-  "git_commit": "8095970309ab3636002215233d40d60a72ac4020",
+  "git_commit": "8fdac67fcd5be7a83b52130734e87ab2fd34282a",
   "git_dirty": true,
-  "config_hash": "79d37f103f400066",
+  "config_hash": "5dd1063a377533d2",
   "seeds": null,
   "config": {
     "plan_groups": [
@@ -24,10 +24,12 @@
       "E3",
       "E4",
       "E5c",
+      "F1",
+      "F2",
       "W0"
     ]
   },
-  "timestamp_utc": "2026-12-02T09:34:21.378189+00:00",
+  "timestamp_utc": "2026-12-02T09:47:00.054490+00:00",
   "lib_versions": {
     "python": "3.13.5",
     "numpy": "2.4.2",
@@ -48,6 +50,7 @@
     "cells.csv",
     "confirmatory.json",
     "paired_explore.csv",
-    "determinism.json"
+    "determinism.json",
+    "sensitivity_F.json"
   ]
 }

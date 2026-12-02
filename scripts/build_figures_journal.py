@@ -684,9 +684,62 @@ def fig_seeds():
     save(fig, "fig11_seed_spread")
 
 
+# ----------------------------------------------------------------------------- F12 độ nhạy EF (Amendment 5)
+
+def _cell_h(h: str) -> pd.Series | None:
+    r = CELLS[(CELLS.cfg_hash == h) & (CELLS.n > 0)]
+    return None if not len(r) else r.iloc[0]
+
+
+def fig_ef_correction():
+    p = J / "stats" / "sensitivity_F.json"
+    if not p.exists():
+        return
+    S = json.loads(p.read_text(encoding="utf-8")).get("ef_modes")
+    if not S:
+        return
+    fig, axs = plt.subplots(1, 3, figsize=(FULL_W, 2.5), gridspec_kw={"wspace": 0.12})
+    arms = ["wa", "wa_ext", "perm", "q8", "q4", "tk20", "tk5"]
+    y = np.arange(len(arms))[::-1]
+    modes = (("both", 0.22, "open"), ("client", 0.0, "fill"), ("none", -0.22, "x"))
+    panels = ((axs[0], "eurosat_r2400", "acc_final", "(a) EuroSAT, acc@7d"),
+              (axs[1], "eurosat_r2400", "acc_auc_norm", "(b) EuroSAT, normalised AUC"),
+              (axs[2], "resisc45_qikan", "acc_final", "(c) RESISC45, acc@7d"))
+    for ax, pre, mt, title in panels:
+        for yi, a in zip(y, arms):
+            m = S.get(f"{pre}_{a}")
+            if not m:
+                continue
+            col, mk = ARM[a][1], ARM[a][3]
+            for mode, dy, sty in modes:
+                r = _cell_h(m[mode]["cfg_hash"])
+                if r is None or pd.isna(r.get(f"{mt}_mean")):
+                    continue
+                v, lo, hi = pct(r[f"{mt}_mean"]), pct(r[f"{mt}_lo"]), pct(r[f"{mt}_hi"])
+                ax.plot([lo, hi], [yi + dy] * 2, color=col, lw=0.9)
+                if sty == "x":
+                    ax.plot(v, yi + dy, "x", color=col, ms=4, mew=1.1)
+                else:
+                    ax.plot(v, yi + dy, mk, color=col, mfc=col if sty == "fill" else SURF, mec=col, ms=4, mew=0.9)
+        ax.set_xlim(0, 100)
+        ax.set_ylim(-0.6, len(arms) - 0.4)
+        ax.set_title(title, loc="left")
+        ax.set_xlabel(("acc@7d" if mt == "acc_final" else "normalised AUC") + " (%)")
+        ax.grid(axis="y", visible=False)
+        ax.set_yticks(y, [ARM[a][0].replace("Window-aware ", "WA ").replace("-schedule control", "")
+                          for a in arms] if ax is axs[0] else [""] * len(arms), fontsize=6)
+    for mode, lab, kw in (("both", "EF both sides (preregistered; server residual counted twice)",
+                           dict(marker="o", mfc=SURF)),
+                          ("client", "EF client only (correct design)", dict(marker="o")),
+                          ("none", "no EF", dict(marker="x"))):
+        axs[1].plot([], [], ls="none", color=INK2, mec=INK2, ms=4, label=lab, **kw)
+    axs[1].legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=3, fontsize=5.5, columnspacing=1.0)
+    save(fig, "fig12_ef_correction")
+
+
 def main():
     for f in (fig_geometry, fig_time, fig_forest, fig_mechanism, fig_regime, fig_fits_window, fig_robustness,
-              fig_horizon, fig_central, fig_seeds):
+              fig_horizon, fig_central, fig_seeds, fig_ef_correction):
         try:
             f()
         except Exception as e:  # một hình hỏng không chặn các hình khác; in rõ để sửa

@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\caption{Sensitivity analysis F2 (Amendment~5, exploratory): the same configuration under the three error-feedback modes, acc@7d (\%), 2.4\,kbps, $n=16$. Both = preregistered design (server residual double-counted), client = correct design, none = no EF. RESISC45 uses QI-KAN $\approx$25k.}
+\label{tab:F2}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lcccccc}
+\toprule
+Policy & EuroSAT both & client & none & RESISC45 both & client & none \\
+\midrule
+Window-aware (prereg.) & 85.7 $\pm$ 2.2 & 80.6 $\pm$ 7.0 & 80.0 $\pm$ 6.3 & 52.3 $\pm$ 2.9 & -- & -- \\
+Window-aware (Pareto) & 88.8 $\pm$ 0.7 & -- & 88.4 $\pm$ 0.5 & 58.2 $\pm$ 0.8 & -- & -- \\
+Permuted control & 79.0 $\pm$ 6.7 & -- & -- & 39.2 $\pm$ 6.0 & -- & -- \\
+Fixed 8-bit & 85.0 $\pm$ 2.2 & -- & 84.9 $\pm$ 2.3 & 55.2 $\pm$ 1.5 & -- & -- \\
+Fixed 4-bit & 88.7 $\pm$ 0.6 & -- & -- & 57.5 $\pm$ 0.7 & -- & -- \\
+Top-20\% 8-bit & 11.0 $\pm$ 5.1 & 69.6 $\pm$ 18.4 & 88.0 $\pm$ 0.8 & -- & -- & -- \\
+Top-5\% 4-bit & 24.2 $\pm$ 9.9 & -- & 85.5 $\pm$ 1.9 & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}

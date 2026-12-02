@@ -25,13 +25,14 @@ def main() -> None:
     data = OUT / "data"
     data.mkdir(parents=True, exist_ok=True)
     for src in (J / "stats" / "cells.csv", J / "stats" / "confirmatory.json", J / "stats" / "paired_explore.csv",
-                J / "stats" / "determinism.json", J / "runs" / "coverage.csv", J / "runs" / "determinism.csv"):
+                J / "stats" / "determinism.json", J / "stats" / "sensitivity_F.json", J / "runs" / "coverage.csv",
+                J / "runs" / "determinism.csv"):
         if src.exists():
             shutil.copy2(src, data / (src.name if src.parent.name == "stats" else f"runs_{src.name}"))
     files = []
     for sub in ("figures", "tables", "data"):
         files += sorted(p for p in (OUT / sub).rglob("*") if p.is_file())
-    for extra in ("REPORT.md", "results_book.pdf", "results_book.tex"):
+    for extra in ("REPORT.md", "REVIEW_ARS.md", "OUTLINE.md", "results_book.pdf", "results_book.tex"):
         if (OUT / extra).exists():
             files.append(OUT / extra)
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
