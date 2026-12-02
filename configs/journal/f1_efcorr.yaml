@@ -1,0 +1,10 @@
+group: F1
+wave: 5
+note: >
+  THĂM DÒ / ĐỘ NHẠY (Amendment 5). Error feedback phía server cộng residual HAI LẦN
+  (delta_up = g - bản sao đã theo dõi, vốn đã chứa phần chưa gửi), nên ef=both là thiết kế lỗi.
+  Chạy lại các so sánh cốt lõi với cách cài đúng (ef=client); ef=none cho các arm mà EF đổi kết quả.
+cells:
+  - product: {rate_down_bps: [1200, 2400, 9600], ef: [client], arm: [wa, wa_ext, perm, q8, q4, tk20, tk5]}
+  - product: {rate_down_bps: [1200, 2400, 9600], ef: [none], arm: [wa_ext, tk20, tk5]}
+  - product: {gs_subset: [[svalbard]], ef: [client], arm: [wa, wa_ext, perm, q8, q4, tk20]}

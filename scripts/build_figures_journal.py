@@ -172,17 +172,20 @@ def fig_geometry():
     ecdf = np.arange(1, len(dur) + 1) / len(dur)
     for rate, col, ls in ((1200, YELLOW, "--"), (2400, BLUE, "-"), (9600, AQUA, "-.")):
         cap_up = rate * 0.25 * np.maximum(dur - 10, 0) / 8 / 1024
-        b.plot(cap_up, ecdf, color=col, ls=ls, lw=1.2, label=f"uplink at {rate/1000:g} kbps down / 4")
+        b.plot(cap_up, ecdf, color=col, ls=ls, lw=1.2, label=f"{rate/1000:g} kbps")
     payload = {"QI-KAN 19.5k, fp32": 81460, "QI-KAN 8-bit ≈ linear fp32": 20374, "QI-KAN 4-bit": 10193}
     for k, v in payload.items():
         b.axvline(v / 1024, color=INK2, lw=0.6, zorder=1)
         b.text(v / 1024 * 0.97, 1.0, k, rotation=90, va="top", ha="right", fontsize=5.5, color=INK2)
     b.set_xscale("log")
     b.set_xlim(2, 200)
-    b.set_xlabel("uplink window capacity (KiB, log)")
+    b.set_xticks([2, 5, 10, 20, 50, 100, 200], ["2", "5", "10", "20", "50", "100", "200"])
+    b.minorticks_off()
+    b.set_xlabel("uplink window capacity (KiB, log); uplink = downlink / 4")
     b.set_ylabel("fraction of passes ≤ x")
     b.set_title("(b) Window capacity vs. update size", loc="left")
-    b.legend(loc="upper left", fontsize=5.5)
+    b.legend(loc="center left", bbox_to_anchor=(0.0, 0.45), fontsize=5.5, title="downlink rate",
+             title_fontsize=5.5, alignment="left")
     save(fig, "fig02_geometry")
 
 
@@ -259,7 +262,7 @@ def fig_forest():
         ax.set_xlabel("Δ = window-aware − arm (points)")
         ax.grid(axis="y", visible=False)
     axs[0].set_yticks(y, [ARM[a][0] for a in arms])
-    fig.text(0.99, -0.14, "Paired over seeds 0–15 (n = 16); bars: bootstrap 95% CI; filled marker: p_Holm < 0.05; "
+    fig.text(0.99, -0.14, "Paired over seeds 0–15 (n = 16); bars: bootstrap 95% CI; filled marker: $p_{\\mathrm{Holm}}$ < 0.05; "
                           "arrows: |Δ| > 25 points (value printed).", ha="right", fontsize=6, color=INK2)
     save(fig, "fig04_forest_R1")
 
@@ -312,20 +315,23 @@ def fig_mechanism():
                     tot[k] = tot.get(k, 0) + v
             s = sum(tot.values()) or 1
             short = {"wa": "prereg.", "wa_ext": "Pareto", "wa_dense": "dense"}[arm]
-            bars.append((f"{short}\n{direc}", {k: v / s for k, v in tot.items()}))
+            bars.append((short, direc, {k: v / s for k, v in tot.items()}))
     if bars:
-        xs = np.arange(len(bars))
+        xs = np.array([i + 0.45 * (i // 2) for i in range(len(bars))])
         bottom = np.zeros(len(bars))
         for lv in lv_order:
-            vals = np.array([bb[1].get(lv, 0.0) for bb in bars])
+            vals = np.array([bb[2].get(lv, 0.0) for bb in bars])
             if vals.sum() == 0:
                 continue
             b.bar(xs, vals, bottom=bottom, color=lv_col[lv], width=0.72, edgecolor=SURF, lw=0.6, label=LV_LABEL[lv])
             bottom += vals
-        b.set_xticks(xs, [bb[0] for bb in bars], fontsize=6)
+        b.set_xticks(xs, [bb[1] for bb in bars], fontsize=6)
+        for i in range(0, len(bars), 2):
+            b.text(xs[i:i + 2].mean(), -0.15, bars[i][0], transform=b.get_xaxis_transform(), ha="center",
+                   va="top", fontsize=6.5, color=INK)
         b.set_ylabel("share of transmissions")
         b.set_ylim(0, 1)
-        b.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=4, fontsize=5.5, handlelength=1.0,
+        b.legend(loc="upper center", bbox_to_anchor=(0.5, -0.27), ncol=4, fontsize=5.5, handlelength=1.0,
                  columnspacing=0.8)
         b.grid(axis="x", visible=False)
     else:
@@ -348,7 +354,8 @@ def fig_mechanism():
         c.set_ylim(0, 100)
         c.set_xlabel("time (days)")
         c.set_ylabel("test accuracy (%)")
-        c.legend(loc="lower right", fontsize=5.5)
+        c.legend(loc="upper center", bbox_to_anchor=(0.5, -0.27), ncol=2, fontsize=5.5, handlelength=1.8,
+                 columnspacing=0.8)
     else:
         pending(c)
     c.set_title("(c) Error feedback (A3)", loc="left")
@@ -365,7 +372,7 @@ def _try_hash(g, t):
 # ----------------------------------------------------------------------------- F6 bản đồ chế độ
 
 def fig_regime():
-    fig, (a, b) = plt.subplots(1, 2, figsize=(FULL_W, 2.3), gridspec_kw={"wspace": 0.25})
+    fig, (a, b) = plt.subplots(1, 2, figsize=(FULL_W, 2.5), gridspec_kw={"wspace": 0.25})
     rates = [1200, 1800, 2400, 3600, 4800, 9600]
     for arm in ("none", "perm_ext", "q2", "q4", "q8", "wa", "wa_ext"):
         xs, ys, lo, hi = [], [], [], []
@@ -391,7 +398,7 @@ def fig_regime():
     a.set_title("(a) Policy × link rate (B1), QI-KAN 19.5k", loc="left")
     if not a.lines:
         pending(a)
-    a.legend(loc="lower right", fontsize=5.5, ncol=1)
+    a.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), fontsize=5.5, ncol=3, columnspacing=0.8)
     ratios = [0.125, 0.25, 0.5, 1.0]
     rl = {0.125: "0p125", 0.25: "0p25", 0.5: "0p5", 1.0: "1"}
     series = [("wa", None, "QI-KAN, " + ARM["wa"][0]), ("wa_ext", None, "QI-KAN, " + ARM["wa_ext"][0]),
@@ -452,7 +459,8 @@ def fig_fits_window():
                 ax.errorbar(x, y, yerr=[[y - lo], [hi - y]], fmt=mk, color=col, mfc=col if arm != "wa" else SURF,
                             mec=col, ms=4, elinewidth=0.8, capsize=1.5, zorder=3)
                 if arm == "wa_ext" or (arm == "none" and fam == "linear" and cell(g, tag.replace("_none", "_wa_ext")) is None):
-                    labels.append((x, y, f"{FAMILY[fam][0]} {_params(g, tag)/1000:.1f}k"))
+                    short = {"qikan": "QI-KAN", "kan": "KAN"}.get(fam, FAMILY[fam][0])
+                    labels.append((x, y, f"{short} {_params(g, tag)/1000:.1f}k"))
                 any_ = True
         placed: list = []
         for x, y, t in sorted(labels, key=lambda z: -z[1]):
@@ -547,8 +555,9 @@ def fig_robustness():
         for i, (gk, _) in enumerate(geos):
             errdot(c, i, cell("C1", f"{gk}_{arm}"), "acc_final", arm, dx=(k - 2.5) * 0.12,
                    label=ARM[arm][0] if i == 0 else None)
-        errdot(c, -1, cell("E3", f"{arm}_r2400") if arm != "wa_ext" else cell("A1", "r2400_wa_ext"),
-               "acc_final", arm, dx=(k - 2.5) * 0.12)
+        ref = {"wa_ext": cell("A1", "r2400_wa_ext"), "q4": cell("B1", "r2400_q4")}.get(arm) \
+            if arm in ("wa_ext", "q4") else cell("E3", f"{arm}_r2400")
+        errdot(c, -1, ref, "acc_final", arm, dx=(k - 2.5) * 0.12)
     c.set_xticks([-1, 0, 1, 2], ["Planet, 4 stations"] + [l for _, l in geos], fontsize=6)
     c.set_ylabel("acc@7d (%)")
     c.set_ylim(0, 100)
@@ -570,7 +579,7 @@ def fig_robustness():
 # ----------------------------------------------------------------------------- F9 horizon 14 ngày
 
 def fig_horizon():
-    fig, ax = plt.subplots(figsize=(COL_W, 2.2))
+    fig, ax = plt.subplots(figsize=(COL_W, 2.5))
     for arm in ("none", "perm", "q4", "q8", "wa", "wa_ext"):
         band = curve_band("C4", f"{arm}")
         if band is None:
@@ -586,7 +595,8 @@ def fig_horizon():
     ax.set_ylim(0, 100)
     ax.set_xlabel("time (days)")
     ax.set_ylabel("test accuracy (%)")
-    ax.legend(loc="lower right", fontsize=5.5)
+    ax.text(7, 101, "7 d", ha="center", va="bottom", fontsize=6, color=INK2)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), fontsize=5.5, ncol=2, columnspacing=0.8)
     save(fig, "fig09_horizon_14d")
 
 
@@ -612,6 +622,10 @@ def fig_central():
             ax.errorbar(xs, ys, yerr=[np.subtract(ys, lo), np.subtract(hi, ys)], color=col, marker=mk, ms=4,
                         lw=1.0, capsize=1.5, label=lab, mec=SURF, mew=0.4)
         ax.set_xscale("log")
+        lo_x, hi_x = ax.get_xlim()
+        tk = [t for t in (5, 10, 20, 50, 100, 200, 500) if lo_x <= t <= hi_x]
+        ax.set_xticks(tk, [str(t) for t in tk])
+        ax.minorticks_off()
         ax.set_xlabel("trainable parameters (thousands, log)")
         ax.set_title(title + ", centralised", loc="left")
         if not ax.lines:

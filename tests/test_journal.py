@@ -55,6 +55,44 @@ def test_error_feedback_disabled_sends_plain_codec_and_keeps_no_residual():
     assert torch.count_nonzero(ef_on.residual) > 0
 
 
+def _uplink_replica_error(level_name: str, server_ef: bool, rounds: int = 40) -> float:
+    """Mô phỏng đúng bước UP của sim.py: server nén Δ = g − bản sao đã theo dõi."""
+    torch.manual_seed(0)
+    n = 20_000
+    lv = LEVEL_BY_NAME[level_name]
+    g, view, ef = torch.randn(n), torch.zeros(n), ErrorFeedback(n, enabled=server_ef)
+    for _ in range(rounds):
+        g = g + 0.05 * torch.randn(n)
+        view = view + ef.compress(g - view, lv)
+    return float((g - view).norm() / g.norm())
+
+
+def test_server_ef_double_counts_residual_amendment5():
+    # Amendment 5: Δ_up = g − view đã chứa phần chưa gửi; EF server cộng residual lần hai.
+    # Với top-k bản sao trên vệ tinh phân kỳ; bỏ EF server thì hội tụ. q8 gần như không đổi.
+    assert _uplink_replica_error("topk20_q8", server_ef=True) > 10.0
+    assert _uplink_replica_error("topk20_q8", server_ef=False) < 0.1
+    assert _uplink_replica_error("q8", server_ef=True) < 0.01
+
+
+def test_extend_adds_only_new_jobs_without_repacking(tmp_path):
+    pj = _load("plan_journal")
+    base = tmp_path / "cfg"
+    base.mkdir()
+    (base / "a.yaml").write_text("group: A\nwave: 1\ncells:\n  - product: {arm: [wa, q8]}\nseeds: [0, 1]\n",
+                                 encoding="utf-8")
+    plan = pj.build(base, workers=4, target_h=9.0)
+    old_shards = json.dumps(plan["shards"], sort_keys=True)
+    (base / "b.yaml").write_text("group: B\nwave: 5\ncells:\n  - product: {ef: [client], arm: [wa, q8]}\n"
+                                 "  - product: {arm: [wa]}\nseeds: [0, 1]\n", encoding="utf-8")
+    made = pj.extend(plan, base, ["b.yaml"], workers=4, target_h=9.0)
+    assert made and all(s.startswith("w5s") for s in made)
+    new_jobs = [r for s in made for r in plan["shards"][s]["jobs"]]
+    assert len(new_jobs) == 4 == len(set(new_jobs))           # (wa, q8) × ef=client × 2 seed; "wa" trùng A
+    assert json.dumps({k: v for k, v in plan["shards"].items() if k not in made}, sort_keys=True) == old_shards
+    assert "B" in plan["groups"] and len(plan["groups"]["B"]["cells"]) == 3
+
+
 def test_margin_float_equals_suffix():
     a, b = build_scheduler("window_aware", "prereg", 0.1), build_scheduler("window_aware_m10")
     assert a.margin == b.margin == 0.1 and a.name == b.name

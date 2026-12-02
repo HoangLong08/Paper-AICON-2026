@@ -1,0 +1,9 @@
+group: F2
+wave: 5
+note: >
+  THĂM DÒ / ĐỘ NHẠY (Amendment 5). Như F1, trên RESISC45 (R2 dưới EF đã sửa).
+base: {features: results/features_resisc45/features_resnet18.npz, budget: 25000}
+cells:
+  - product: {family: [qikan], ef: [client], arm: [wa, wa_ext, perm, q8, q4, tk20]}
+  - product: {family: [qikan], ef: [none], arm: [wa_ext, tk20]}
+  - product: {family: [linear], ef: [client], arm: [wa_ext, q4, tk20]}

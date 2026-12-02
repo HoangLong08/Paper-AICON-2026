@@ -407,9 +407,60 @@ def add_missing(plan: dict, runs_dir: Path, waves: list[int], workers: int, targ
     return sorted(new)
 
 
+def extend(plan: dict, cfg_dir: Path, files: list[str], workers: int, target_h: float) -> list[str]:
+    """Nối nhóm MỚI (file yaml) vào plan đã chạy mà KHÔNG đóng gói lại shard cũ.
+
+    cfg/job đã có (trùng cfg_hash) được dùng lại; chỉ job chưa có trong plan được
+    đóng gói vào shard `w<wave>s*` mới. Dùng cho wave hiệu chỉnh (Amendment 5)."""
+    new_jobs: list[str] = []
+    for name in files:
+        f = cfg_dir / name
+        y = yaml.safe_load(f.read_text(encoding="utf-8"))
+        grp, wave = y["group"], int(y["wave"])
+        if grp in plan["groups"]:
+            raise SystemExit(f"group {grp} đã có trong plan")
+        seeds = y.get("seeds", list(range(16)))
+        base = y.get("base", {})
+        cells = []
+        for tag, params in expand_cells(y["cells"]):
+            run = resolve(base, params)
+            h = cfg_hash(run)
+            plan["cfgs"].setdefault(h, run)
+            cells.append({"tag": tag, "cfg_hash": h, "params": params, "seeds": seeds})
+            for s in seeds:
+                rid = f"{h}_s{s}"
+                if rid not in plan["jobs"]:
+                    plan["jobs"][rid] = {"rid": rid, "cfg_hash": h, "seed": s, "tags": [], "groups": [],
+                                         "wave": wave, "est_s": round(est_cost(run), 1)}
+                    new_jobs.append(rid)
+                j = plan["jobs"][rid]
+                if tag not in j["tags"]:
+                    j["tags"].append(tag)
+                if grp not in j["groups"]:
+                    j["groups"].append(grp)
+        tags = [c["tag"] for c in cells]
+        dup = {t for t in tags if tags.count(t) > 1}
+        if dup:
+            raise SystemExit(f"{f.name}: tag trùng {sorted(dup)}")
+        plan["groups"][grp] = {"wave": wave, "file": f.name, "cells": cells, "note": y.get("note", "")}
+    by_wave: dict[int, list[str]] = {}
+    for r in new_jobs:
+        by_wave.setdefault(plan["jobs"][r]["wave"], []).append(r)
+    made = []
+    for w, keys in sorted(by_wave.items()):
+        if any(s.startswith(f"w{w}s") for s in plan["shards"]):
+            raise SystemExit(f"wave {w} đã có shard; dùng số wave mới")
+        new = pack(keys, {r: plan["jobs"][r]["est_s"] for r in keys}, workers, target_h * 3600, f"w{w}")
+        plan["shards"].update(new)
+        made += sorted(new)
+    print(f"[ext ] {len(new_jobs)} job mới -> shard {made}")
+    return made
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cfg-dir", default="configs/journal")
+    ap.add_argument("--extend", default="", help="nối nhóm mới vào plan hiện có, vd. f1_efcorr.yaml,f2_efcorr.yaml")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--target-h", type=float, default=10.0)
     ap.add_argument("--summary", action="store_true")
@@ -417,7 +468,10 @@ def main() -> None:
     ap.add_argument("--waves", default="1", help="danh sách wave cho --missing, vd. 1,2")
     ap.add_argument("--exclude-shards", default="", help="shard đang chạy, vd. w1s5,w2s0")
     args = ap.parse_args()
-    if args.missing:
+    if args.extend:
+        plan = json.loads(PLAN.read_text(encoding="utf-8"))
+        extend(plan, ROOT / args.cfg_dir, [f for f in args.extend.split(",") if f], args.workers, args.target_h)
+    elif args.missing:
         plan = json.loads(PLAN.read_text(encoding="utf-8"))
         add_missing(plan, ROOT / args.missing, [int(w) for w in args.waves.split(",")], args.workers, args.target_h,
                     [s for s in args.exclude_shards.split(",") if s])
