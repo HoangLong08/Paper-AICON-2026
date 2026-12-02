@@ -188,7 +188,11 @@ def build() -> None:
     M["headerBytes"] = "12"
 
     # ---------------------------------------------------------------- chiến dịch, tất định
-    M["nRunsMain"] = thou(sum(DET["runs_per_cpu"].values()))
+    # nRunsMain: số job DUY NHẤT của chiến dịch chính (wave 1–4; shard m1 đóng gói lại nên có job trùng)
+    # nRunsAll: số dòng kết quả đã gộp (gồm job chạy hai lần và wave 5/6 khi đã về)
+    M["nRunsMain"] = thou(len({j for k, s in rsj.PLAN["shards"].items() if not k.startswith(("w0", "w5", "w6"))
+                               for j in s["jobs"]}))
+    M["nRunsAll"] = thou(sum(DET["runs_per_cpu"].values()))
     M["nConfigs"] = thou(len({c["cfg_hash"] for g in rsj.PLAN["groups"].values() for c in g["cells"]
                               if g.get("wave", 1) <= 4}))
     M["nRunsWaveFive"] = thou(sum(len(s["jobs"]) for k, s in rsj.PLAN["shards"].items() if k.startswith("w5")))
@@ -297,12 +301,35 @@ def build() -> None:
     A("upOkQEightLow", "A1", "r1200_q8", "up_ok_frac", d=0)
 
     # ---------------------------------------------------------------- F1/F2 (wave 5), A6, A7
+    FC = (("wa", "Wa"), ("wa_ext", "WaExt"), ("perm", "Perm"), ("q8", "QEight"), ("q4", "QFour"),
+          ("tk20", "TkTwenty"), ("tk5", "TkFive"))
+    for a, k in FC:
+        for pre, t in (("", f"r2400_efclient_{a}"), ("Low", f"r1200_efclient_{a}"), ("High", f"r9600_efclient_{a}"),
+                       ("One", f"gssvalbard_efclient_{a}")):
+            if cellrow("F1", t) is None:
+                continue
+            A(f"accFc{pre}{k}", "F1", t)
+            A(f"aucFc{pre}{k}", "F1", t, "acc_auc_norm")
+            A(f"sdFc{pre}{k}", "F1", t, stat="std")
+    for a, k in (("wa_ext", "WaExt"), ("tk20", "TkTwenty"), ("tk5", "TkFive")):  # không EF ở cả hai phía
+        for pre, r in (("", 2400), ("Low", 1200), ("High", 9600)):
+            A(f"accFn{pre}{k}", "F1", f"r{r}_efnone_{a}")
+    # Tương phản thăm dò dưới client EF, seed 0–15 (không hiệu chỉnh)
+    for pre, r in (("fc", "r2400"), ("fcLow", "r1200"), ("fcOne", "gssvalbard")):
+        for a, k in (("wa", "Wa"), ("wa_ext", "WaExt"), ("tk20", "TkTwenty"), ("tk5", "TkFive"), ("perm", "Perm")):
+            if cellrow("F1", f"{r}_efclient_{a}") is None:
+                continue
+            P(f"{pre}{k}VsQFour", "F1", f"{r}_efclient_{a}", f"{r}_efclient_q4")
+            P(f"{pre}{k}VsQFourAuc", "F1", f"{r}_efclient_{a}", f"{r}_efclient_q4", "acc_auc_norm")
+    P("fcWaVsQEight", "F1", "r2400_efclient_wa", "r2400_efclient_q8")
+    P("fcWaVsQEightAuc", "F1", "r2400_efclient_wa", "r2400_efclient_q8", "acc_auc_norm")
+    P("fcLowPermVsWa", "F1", "r1200_efclient_perm", "r1200_efclient_wa")
     for a, k in (("wa", "Wa"), ("wa_ext", "WaExt"), ("perm", "Perm"), ("q8", "QEight"), ("q4", "QFour"),
                  ("tk20", "TkTwenty")):
-        A("accFc" + k, "F1", f"r2400_efclient_{a}")
-        A("aucFc" + k, "F1", f"r2400_efclient_{a}", "acc_auc_norm")
-        A("accFcOne" + k, "F1", f"gssvalbard_efclient_{a}")
-        A("accFcLow" + k, "F1", f"r1200_efclient_{a}")
+        A("accResFc" + k, "F2", f"qikan_efclient_{a}")
+        A("aucResFc" + k, "F2", f"qikan_efclient_{a}", "acc_auc_norm")
+    for a, k in (("wa_ext", "WaExt"), ("q4", "QFour"), ("tk20", "TkTwenty")):
+        A("accResFcLin" + k, "F2", f"linear_efclient_{a}")
     a6 = CONF.get("A6", {}).get("family", {})
     for code, pre in (("R1b-c", "aSixROneB"), ("R2-c", "aSixRTwo"), ("R2x-c", "aSixRTwoX"), ("H5-c", "aSixHFive"),
                       ("H7-c", "aSixHSeven")):
@@ -310,6 +337,10 @@ def build() -> None:
         ok = d is not None and d.get("verdict") not in (None, "PENDING")
         T(pre, d["test"] if ok else None, 5)
         M[pre + "Verdict"] = d["verdict"].lower() if ok else pend(5)
+        for m, mk in (("acc_final", "Acc"), ("acc_auc_norm", "Auc"), ("acc_last24h", "Last")):
+            om = (d or {}).get("other_metrics", {}).get(m) if ok else None
+            if om is not None:
+                T(pre + mk, {k: v for k, v in om.items() if k != "p_holm"}, 5)
     a7 = CONF.get("A7", {})
     for code, pre in (("R1b-r", "aSevROneB"), ("R2-r", "aSevRTwo"), ("H5-r", "aSevHFive")):
         d = a7.get("A7_1", {}).get(code)

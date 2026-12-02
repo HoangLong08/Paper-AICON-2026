@@ -55,7 +55,8 @@ Yêu cầu: chạy lại thực nghiệm n=16 + ablation A–D, vẽ hình IEEE,
 |---|---|---|
 | W0 | cổng, nấc 2 | xong; canary_ref chốt |
 | 1–4 | w1s0–s5, w2s0–s3, m1s0–s9 | **xong, gộp đủ 100 % (4.630 job)**; thống kê/hình/bảng/results book v1 ở commit `8fdac67` |
-| 5 | w5s0–s4 (Amendment 5: EF server cộng residual hai lần → độ nhạy `ef=client`/`none`, 672 job) | đẩy 16:45 02/12, dự kiến xong ~01:30 03/12. Khi xong: `fetch_kaggle_results.py --raw p5-j-w5sN` ×5 → `merge_journal.py` → thống kê/bảng/hình → điền mục 4 của `journal/REPORT.md` → ARS outline → `build_journal_pack.py` → publish trang báo cáo |
+| 5 | w5s0–s4 (Amendment 5: EF server cộng residual hai lần → độ nhạy `ef=client`/`none`, 672 job) | **xong, gộp lúc 23:54 02/12** (canary identical, 0 lệch, commit `8fdac67`). **A6: cả 5 phán quyết GIỮ**, nhưng R1b-c và R2-c ngược dấu trên AUC (đối chứng hoán vị học nhanh hơn WA). Thăm dò dưới client EF: WA (thang prereg) thua q8 4,4 điểm ở 2,4 kbps. Ở 1,2 kbps và với 1 trạm, lợi thế của WA biến mất, còn top-k cố định là tốt nhất. Đã viết vào VI-B của `journal/main.tex`. |
+| 6 | w6s0–s3 (Amendment 7, seed 16–31, `ef=client`, 480 job) | đẩy khoảng 23:54 02/12, **đang RUNNING**. Mỗi shard tối đa khoảng 7,7 h, nên dự kiến xong khoảng 08:00 03/12. Lưu ý: so sánh A7-2 dùng q4, trong khi dưới client EF top-k mạnh hơn ở 1,2 kbps và với 1 trạm. Điều này đã ghi trong bài. |
 
 **Wave 6 (Amendment 7, commit `e45c99a`, 02/12 19:15).**
 - Khẳng định trên seed 16–31, `ef=client`. Nhóm G1/G2: 30 cell × 16 seed = 480 job, shard `w6s0..s3` (≤ 7,7 h mỗi shard). Notebook đã build `dirty=False`.
