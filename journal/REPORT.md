@@ -1,9 +1,13 @@
 # Paper #5, bản journal: báo cáo kết quả thực nghiệm
 
 *Window-aware compression cho federated learning qua chòm vệ tinh LEO.*
-Phiên bản 1 · 02/12/2026 · 4.630 run đã gộp; wave hiệu chỉnh 5 (672 run) đang chạy.
+Phiên bản 1.1 · 02/12/2026 · 4.630 run đã gộp; wave hiệu chỉnh 5 (672 run) đang chạy. Đã qua một vòng review phương pháp ARS (mục 10, toàn văn ở `REVIEW_ARS.md`) và đã sửa theo đó.
 
-Mọi con số trong báo cáo này sinh tự động từ `results/j/` bằng các script nêu ở mục 9. Accuracy tính theo %, mean qua 16 seed. Khoảng tin cậy là bootstrap 95 % (2.000 lần). Kiểm định dùng Wilcoxon ghép cặp theo seed, hiệu chỉnh Holm trong từng family. Δ là hiệu mean ghép cặp, đơn vị điểm phần trăm.
+Mọi con số trong báo cáo này sinh tự động từ `results/j/` bằng các script nêu ở mục 9. Accuracy tính theo %, mean qua 16 seed.
+- Khoảng tin cậy: bootstrap 95 % theo seed (2.000 lần).
+- Kiểm định: Wilcoxon signed-rank ghép cặp theo seed, hai phía. Cặp có hiệu bằng 0 bị bỏ; dùng phân phối null chính xác khi không có ties. Hiệu chỉnh Holm trong từng family.
+- Δ là hiệu mean ghép cặp, đơn vị điểm phần trăm. Với các kiểm định khẳng định có thêm ước lượng Hodges–Lehmann, tức đúng estimand của signed-rank, kèm CI chính xác.
+- Trong bảng, dấu ± là độ lệch chuẩn qua seed.
 
 ---
 
@@ -14,7 +18,7 @@ Mọi con số trong báo cáo này sinh tự động từ `results/j/` bằng c
 | Kiểm định | Câu hỏi | Kết quả | Phán quyết |
 |---|---|---|---|
 | R1a (lặp lại H1a) | Window-aware (WA) thắng mức cố định tốt nhất ở 2,4 kbps? | best fixed = q8. acc@7d Δ = +0,65 [−0,65; +1,99], p_Holm = 0,43. AUC Δ = −18,1, có ý nghĩa và **ngược chiều**. Sàn nhiễu 2σ = 4,3 | **Không xác nhận** (như bản hội nghị) |
-| R1b (lặp lại H1b) | WA thắng đối chứng hoán vị lịch? | acc@7d +6,6 [3,8; 9,2], p_Holm = 8,5e-4, r = 0,91; AUC +3,4; last-24h +3,5 | **Xác nhận** |
+| R1b (lặp lại H1b) | WA thắng đối chứng hoán vị lịch? | acc@7d +6,6 [3,8; 9,2], p_Holm = 8,5e-4, r = 0,91; AUC +3,4; last-24h +3,5 | **Xác nhận**, nhưng đây là kiểm tra thao tác ("thông tin cửa sổ sai thì hại"), không đo giá trị của thông tin (mục 3.1) |
 | R2 | Cơ chế H1b có lặp lại trên RESISC45 (45 lớp)? | WA − perm +13,1 [10,5; 15,7]; WA-Pareto − perm-Pareto +14,0 [10,0; 18,6]; p_Holm = 6,1e-5 | **Xác nhận** |
 | H5 | Thang Pareto thắng thang prereg về AUC? (kiểm trên seed 5–15) | AUC +9,2 [7,8; 10,8], p_Holm = 0,003; acc@7d +3,3; **last-24h −5,6** (ngược chiều) | **Xác nhận** (AUC), kèm cái giá về ổn định |
 | H7 | Head linear thắng QI-KAN nén tốt nhất ở mọi tỉ số uplink? (kiểm trên seed 8–15) | Δ +4,9 đến +6,7 ở cả 4 tỉ số 1/8, 1/4, 1/2, 1; p_Holm = 0,031 (sàn của n = 8) | **Xác nhận**, không có điểm giao cắt |
@@ -29,7 +33,9 @@ Mọi con số trong báo cáo này sinh tự động từ `results/j/` bằng c
    - Server nén Δ = g − bản sao vệ tinh đang giữ, mà Δ đó *đã* chứa phần chưa gửi. EF server cộng phần dư thêm lần nữa, tức bù sai số **hai lần**.
    - Với top-k, mô hình trên vệ tinh phân kỳ: sai số bản sao 126 lần sau 40 lượt uplink. Với q8 hầu như vô hại.
    - Hệ quả: **mọi baseline top-k (ở E3, R1, E4 và bản hội nghị) đo lỗi này, không đo top-k.** Tắt EF thì top-20 % đạt 88,0 % và AUC 85,2, cao nhất trong mọi arm QI-KAN ở 2,4 kbps.
-   - Wave 5 đang chạy lại các so sánh cốt lõi với thiết kế đúng (Amendment 5, phân tích độ nhạy).
+   - **Lỗi cũng thổi phồng chính WA.** acc@7d của WA prereg là 85,7 dưới thiết kế lỗi, nhưng chỉ 80,6 dưới thiết kế đúng (`ef=client`), độ lệch chuẩn qua seed tăng từ 2,2 lên 7,0. Ở 2,4 kbps, WA dưới thiết kế đúng thấp hơn q8 khoảng 4,4 điểm.
+   - Wave 5 đang chạy lại các so sánh cốt lõi với thiết kế đúng (Amendment 5).
+   - **Amendment 6** được commit lúc 17:15, *trước* khi có output wave 5. Nó định trước cách ánh xạ kết quả sang GIỮ / HẠ MỨC / RÚT cho từng phán quyết R1b, R2, H5, H7. Mọi phát biểu thực chất về WA trong bài sẽ dựa trên family hiệu chỉnh này (Bảng `tab_A6`).
 3. **Ở 2,4 kbps, một mức cố định chọn đúng (q4) tốt ngang hoặc hơn WA.**
    - So với WA-Pareto: acc ngang nhau (88,8 vs 88,8), nhưng AUC cao hơn 10,2 điểm và last-24h cao hơn 13,1 điểm.
    - q4 không nằm trong family R1 đã định trước, nên đây là phát hiện thăm dò.
@@ -72,13 +78,21 @@ Số liệu bản hội nghị **giữ nguyên làm bản ghi** và không trộ
   - 20 vệ tinh Planet Flock từ TLE thật, 4 trạm mặt đất, mặt nạ 10°, 7 ngày, SGP4.
   - FedBuff K = 4, Dirichlet α = 0,5.
   - Downlink 2,4 kbps, uplink = downlink/4, overhead 10 s mỗi pass.
-- **Lưới:** 19 nhóm, 359 cell × 16 seed = 4.630 run duy nhất sau khử trùng lặp, cộng wave 5 thêm 672 run. Cấu hình ở `configs/journal/*.yaml`, kế hoạch ở `configs/journal/_plan.json`.
+- **Lưới:**
+  - 19 nhóm khai báo 359 dòng cell. Nhiều nhóm dùng chung một cấu hình, nên chỉ còn 292 cấu hình duy nhất.
+  - Số run: 289 cấu hình × 16 seed + 3 cấu hình cổng W0 (1 ngày) × 2 seed = **4.630 run duy nhất**.
+  - Wave 5 thêm 672 run.
+  - Cấu hình ở `configs/journal/*.yaml`, kế hoạch ở `configs/journal/_plan.json`.
+- **Seed điều khiển gì:** phân hoạch dữ liệu, khởi tạo và thứ tự SGD. **Mọi seed dùng chung một lịch pass SGP4** (một snapshot TLE, một mốc bắt đầu). Vì vậy suy diễn là có điều kiện trên một lịch pass đã thực hiện (mục 7).
 - **Tài nguyên:** Kaggle CPU (4 vCPU, tối đa 5 notebook song song). 20 notebook sản xuất trong 4 lượt, mỗi notebook ≤ 11 giờ, cộng 8 notebook cổng W0. GPU chỉ dùng 397 s, để trích đặc trưng RESISC45.
 - **Tất định:**
   - `src/determinism.py`: `MKL_CBWR=COMPATIBLE,STRICT`, `ATEN_CPU_CAPABILITY=avx2`, oneDNN ISA AVX2, tắt mkldnn, 1 thread, mỗi run một process mới.
   - Mỗi dòng kết quả ghi model CPU và `curve_sha256`.
   - Cổng W0 cần leo thang tới nấc 2. Nấc 0 lệch giữa Intel và AMD; nấc 1 (tắt mkldnn) không đổi kết quả; nấc 2 cho 8/8 notebook trùng sha từng byte.
   - Từ đó mọi notebook chạy canary trước, so với sha tham chiếu (`configs/journal/canary_ref.json`).
+  - **Phạm vi đã kiểm:** cả 4.630 run chạy trên Intel Xeon @ 2,20 GHz, torch 2.11.0+cpu, glibc 2.39, kernel AVX2. Tất định chéo hãng CPU **chưa được chứng minh**.
+  - Đặc trưng RESISC45 được trích một lần trên GPU, ngoài nhánh CPU đã ghim, và phân phối kèm sha256 `4f341a48…`.
+  - Câu chữ trong bài nên là "bit-identical giữa các notebook cùng model CPU dưới stack đã ghim", không dùng "cross-machine".
 - **Preregistration:** `docs/preregistration.md`.
   - Amendment 4 (30/11/2026) viết và commit **trước** mọi run journal.
   - Amendment 5 (02/12/2026) ghi lỗi EF và wave 5 **trước** khi chạy wave 5.
@@ -103,7 +117,11 @@ Số liệu bản hội nghị **giữ nguyên làm bản ghi** và không trộ
 | top-20 % / 10 % / 5 % / 2 % | +60 đến +75 | +31 đến +45 | +53 đến +68 |
 
 - **R1a không xác nhận.** Cả ba điều kiện đều trượt: primary không có ý nghĩa, AUC ngược chiều có ý nghĩa, và Δ nhỏ hơn 2σ = 4,3.
-- **R1b xác nhận.** Thông tin về độ dài cửa sổ có giá trị thật: cùng thang nén, nếu xáo lịch pass thì kém hơn trên cả ba tiêu chí.
+- **R1b xác nhận, nhưng phải hiểu cho đúng.**
+  - Đối chứng hoán vị đưa cho scheduler độ dài cửa sổ **sai**: lấy từ pass khác. Nên tương phản này đo cái hại của thông tin sai. Nó là một **kiểm tra thao tác**: scheduler thực sự dùng thông tin nó nhận.
+  - **Giá trị** của thông tin cửa sổ phải đo bằng hiệu giữa chính sách tốt nhất *có* thông tin và chính sách tốt nhất *không có* thông tin (mức cố định tốt nhất).
+  - Ở 2,4 kbps hiệu đó âm: q4 cố định đạt 88,7 so với WA 85,7, và AUC 83,3 so với 64,2.
+  - Bài journal không được viết "giá trị của thông tin cửa sổ đã được xác nhận".
 - Oracle (biết trước độ dài cửa sổ) trùng WA **từng bit**. Lý do: không có nhiễu dự báo, nên dự báo SGP4 chính là oracle. Vì vậy oracle được báo riêng, ngoài family.
 - **Cảnh báo:** các Δ khổng lồ so với top-k là sản phẩm của lỗi EF (mục 4), không phải bằng chứng cho WA. Khi viết bài không được dùng chúng làm luận điểm.
 
@@ -140,13 +158,16 @@ Chọn arm tốt nhất trên seed 0–7, kiểm định trên seed 8–15 (n = 
 | Tỉ số uplink | Linear tốt nhất (mean 16 seed) | QI-KAN nén tốt nhất | Δ kiểm định |
 |---|---|---|---|
 | 1/8 | WA-Pareto 93,6 | WA prereg 86,5 | +6,7 [5,6; 7,8] |
-| 1/4 | WA-Pareto 93,6 | q4 88,8 | +4,9 [4,4; 5,4] |
+| 1/4 | WA-Pareto 93,6 | q4 88,7 | +4,9 [4,4; 5,4] |
 | 1/2 | không nén 93,7 | WA-Pareto 88,5 | +5,5 [5,1; 6,0] |
 | 1 | không nén 93,6 | q8 88,6 | +5,1 [4,5; 5,6] |
 
 - Cả 4 tỉ số đều xác nhận, với p_Holm = 0,031. Đây là giá trị nhỏ nhất đạt được với n = 8 và Holm 4 phép thử.
 - Dự đoán ghi trước được xác nhận: ở 1/8, linear fp32 (20,5 KB) không còn lọt cửa sổ median 12,8 KiB. Linear không nén rơi xuống 76,3 %, nên arm linear tốt nhất phải là bản nén.
 - **Không có điểm giao cắt.** Khoảng cách 5 điểm gần như bằng khoảng cách ở chế độ tập trung (linear 94,8 so với QI-KAN 89,6). Nói cách khác, H7 phần lớn phản ánh **năng lực của head**. Cửa sổ chỉ quyết định thêm ở tỉ số 1/8.
+- **Câu chữ cho bài:** "head linear nhỏ thắng QI-KAN *ở cấu hình mặc định* (n_freq = 3) ở mọi tỉ số uplink".
+  - H7 không cô lập được hiệu ứng "lọt cửa sổ", vì hai arm khác nhau cả họ head, kích thước lẫn cách nén.
+  - Muốn cô lập thì phải giữ nguyên head và chỉ đổi việc bản cập nhật có lọt hay không. Ví dụ MLP 19,4k không nén so với có nén: 71,5 so với 94,0 ở 2,4 kbps (B3).
 
 ---
 
@@ -178,6 +199,7 @@ Chọn arm tốt nhất trên seed 0–7, kiểm định trên seed 8–15 (n = 
 | q8 | 85,0 | | | 84,9 |
 
 **Đọc kết quả:**
+- **Lỗi thổi phồng acc@7d của chính WA prereg** khoảng 5 điểm: 85,7 dưới thiết kế lỗi, 80,6 dưới thiết kế đúng, và độ lệch chuẩn qua seed tăng từ 2,2 lên 7,0. Ở 2,4 kbps, WA prereg vốn dùng top-k cho 22 % số lượt uplink.
 - Lỗi giải thích hoàn toàn "top-k phân kỳ muộn" của bản hội nghị.
 - Ngay cả EF client đúng cũng làm hại top-k trong FedBuff bất đồng bộ (69,6 so với 88,0), có lẽ vì residual tích luỹ trên mô hình cũ.
 - Với WA, lỗi chỉ giải thích một phần độ hụt AUC:
@@ -187,13 +209,27 @@ Chọn arm tốt nhất trên seed 0–7, kiểm định trên seed 8–15 (n = 
 **Wave 5 (đang chạy, 5 notebook, dự kiến xong khoảng 01:30 ngày 03/12/2026):**
 - Chạy lại các so sánh cốt lõi dưới `ef=client`: rate 1,2 / 2,4 / 9,6 kbps × {WA, WA-Pareto, permuted, q8, q4, top-20 %, top-5 %}.
 - Thêm `ef=none` cho WA-Pareto và top-k; một trạm mặt đất; RESISC45.
-- Kết quả sẽ vào Bảng `tab_F1`, `tab_F2` và Hình 12. Phán quyết R1/R2/H5/H7 **không đổi**: chúng được tính đúng trên thiết kế định trước và báo kèm cảnh báo.
+- Kết quả sẽ vào Bảng `tab_F1`, `tab_F2`, `tab_A6` và Hình 12.
+
+**Amendment 6.** Commit `0195f5b` lúc 17:15, khi 5 notebook wave 5 còn RUNNING và chưa tải gì về.
+- Phán quyết Amendment 4 giữ nguyên làm **bản ghi**. Mọi phát biểu thực chất về WA dựa trên family hiệu chỉnh (Holm, m = 5, ngưỡng như cũ), mỗi mã bị ánh xạ cơ học sang **GIỮ / HẠ MỨC / RÚT**.
+- Năm mã trong family:
+  - **R1b-c:** WA − permuted, EuroSAT 2,4 kbps.
+  - **R2-c:** WA − permuted, RESISC45.
+  - **R2x-c:** WA-Pareto − permuted, RESISC45.
+  - **H5-c:** Pareto − prereg về AUC, seed 5–15.
+  - **H7-c:** linear không nén − QI-KAN tốt nhất dưới `ef=client`, tỉ số 1/4, seed 8–15.
+- Báo kèm (mô tả):
+  - mỗi baseline ở chế độ EF tốt nhất của nó (chọn bằng seed 0–7);
+  - mức nén uplink và tỉ lệ gửi hỏng của permuted, tức mức phơi nhiễm với lỗi;
+  - dấu của AUC và last-24h cạnh chỉ số chính.
+- **Đọc trước khi có số:** bài journal chỉ được viết "đã xác nhận" cho mã nào được GIỮ. Thầy nên chuẩn bị sẵn văn bản cho cả hai khả năng.
 
 ---
 
 ## 5. Kết quả thăm dò
 
-*(Không có kiểm định khẳng định. Mô tả bằng mean ± CI. Mọi bảng đều dán nhãn "Exploratory".)*
+*(Không có kiểm định khẳng định. Mô tả bằng mean ± CI. Mọi bảng và caption đều dán nhãn "Exploratory". Toàn bộ mục này chạy trên thiết kế EF lỗi, nên mọi arm có mức top-k đều bị ảnh hưởng. Có 858 tương phản ghép cặp không hiệu chỉnh xuyên các nhóm, nên vài CI không chứa 0 là chuyện có thể xảy ra do ngẫu nhiên. Các "chế độ mà WA thắng" dưới đây là **sinh giả thuyết**; muốn thành đóng góp thì phải có kiểm định định trước trên seed mới và thiết kế EF đúng (mục 6).)*
 
 ### 5.1 Cơ chế: vì sao WA hành xử như vậy (A1–A3; Hình 5; Bảng `tab_A1`, `tab_A2`, `tab_A3`)
 
@@ -274,7 +310,9 @@ Cả lợi ích về acc lẫn độ hụt AUC đều đến từ WA trên **upl
   - với q8, K = 2 cho 87,9 và K = 8 cho 88,7, so với 85,0.
 - Ở K = 8 độ hụt AUC của WA gần biến mất: 82,4 so với 64,2.
 - Bỏ trọng số staleness thì hại, nặng nhất với q8 (68,4).
-- **Nên báo trung thực**: cấu hình cơ sở K = 4 được chọn từ bản hội nghị, không phải tối ưu.
+- **Nên báo trung thực**:
+  - Cấu hình cơ sở K = 4 được chọn từ bản hội nghị, không phải tối ưu. Mọi phán quyết khẳng định có điều kiện trên K = 4.
+  - C2 không có arm permuted, nên chưa biết R1b có đứng ở K khác không.
 
 **C3, sai số dự báo độ dài cửa sổ × margin:**
 - WA vững với sai số σ đến 60 s: acc 84,7–86,7.
@@ -343,31 +381,54 @@ Cả lợi ích về acc lẫn độ hụt AUC đều đến từ WA trên **upl
 **E1b, quét siêu tham số ở 19,5k:**
 - Learning rate {3e-4, 1e-3, 3e-3} không đổi thứ hạng: QI-KAN tốt nhất 89,7, KAN 87,7, MLP 95,0, linear 94,8.
 - **n_freq của QI-KAN: 1 → 93,9; 3 (mặc định) → 89,6; 5 → 63,7; 8 → 21,1.**
+  - Số tham số đã khớp lại theo ngân sách: 19.350, 20.362, 18.248 và 20.828 (Bảng `tab_E1c`).
+  - Mọi run FL của QI-KAN dùng n_freq = 3. Chưa có run FL nào với n_freq = 1.
 - Phát hiện âm tính của H2 (QI-KAN thua MLP) đứng vững, nhưng khoảng cách co từ 5,3 xuống 1,0 điểm khi n_freq = 1. Với n_freq = 1, QI-KAN gần như chỉ là một lớp đặc trưng sin/cos, nên phần "quantum-inspired" không đóng góp gì thêm.
 
 ---
 
 ## 6. Đề xuất câu chuyện cho bài journal
 
-*(Bản nháp. Sẽ chỉnh khi có wave 5 và dàn ý từ ARS.)*
+*(Đã chỉnh theo review ARS. Mục nào phụ thuộc wave 5 có ghi rõ.)*
 
-1. **Đóng góp 1, harness mở và tất định.** Từ TLE công khai, dùng SGP4 để có lịch pass, rồi chạy FL. Tái lập từng byte, có canary và preregistration. Đây là đóng góp chắc chắn nhất.
-2. **Đóng góp 2, bản đồ chế độ.**
-   - Khi nào lập lịch nén theo cửa sổ có ích: khi không mức cố định nào lọt phần lớn cửa sổ (rate thấp, ít trạm, uplink hẹp). Khi nào không: khi một mức cố định như q4 đã lọt.
-   - Giá trị của thông tin cửa sổ là thật, đã xác nhận trên 2 dataset (R1b, R2). Nhưng chính sách WA phải trả giá bằng ổn định (AUC, last-24h) khi kết hợp FedBuff.
-3. **Đóng góp 3, model-fits-window.** Chọn mô hình hoặc mức nén sao cho bản cập nhật lọt cửa sổ (H7, E5c, B3, D).
-4. **Kết quả âm tính trung thực.**
-   - QI-KAN không thắng MLP ở ngân sách khớp, kể cả sau khi quét n_freq.
-   - Lỗi EF được phát hiện và sửa, kèm phân tích độ nhạy.
+**Đổi khung bài.** Review của Journal-Fit Reviewer kết luận rằng khung "chúng tôi đề xuất window-aware compression" sẽ bị desk-reject. Lý do: kiểm định primary R1a không xác nhận, và q4 cố định ngang WA ở cấu hình cơ sở. Khung đề xuất:
 
-Không dùng các chuỗi cấm: "quantum advantage/speedup/supremacy", "first", "outperforms SOTA", em-dash.
+> **"When does knowing the contact window help? A preregistered, bit-reproducible study of update compression for federated learning over LEO constellations."**
+
+Trong khung này WA chỉ là một chính sách giữa các baseline. "Quantum-inspired" không xuất hiện trong tiêu đề lẫn tuyên bố đóng góp.
+
+**Đóng góp, theo thứ tự:**
+1. **Harness mở và tất định** cùng giao thức có preregistration. Tái lập từng byte trong phạm vi đã kiểm (cùng model CPU, stack đã ghim).
+2. **Bản đồ chế độ** (thăm dò, sinh giả thuyết).
+   - Ngoài các chế độ liên lạc khan hiếm, một mức cố định chọn đúng (q4) là đủ.
+   - WA chỉ có ích khi không mức cố định nào lọt phần lớn cửa sổ: rate thấp, ít trạm, uplink hẹp.
+   - Trên thiết kế lỗi, WA phải trả giá về ổn định (AUC, last-24h) khi chạy với FedBuff K = 4.
+   - **Phụ thuộc wave 5:** các chế độ này nặng top-k trên uplink nhất, nên bị lỗi EF ảnh hưởng nhiều nhất.
+3. **Quy tắc model-fits-window** trên hai dataset.
+   - Chọn head hoặc mức nén sao cho bản cập nhật *sau nén* lọt cửa sổ.
+   - Ở RESISC45 ngay cả head linear cũng phải nén.
+   - Bằng chứng cô lập nhất: MLP 19,4k không nén chỉ đạt 71,5 %, nén thì đạt 94,0 % (B3, E5c). H7 chỉ nên viết là "linear nhỏ thắng QI-KAN mặc định".
+4. **Cái bẫy EF hai lần.** Khi server nén Δ so với bản sao đã theo dõi, EF phía server là thừa và gây phân kỳ với top-k. Kèm phân tích độ nhạy.
+   - **Phải đối chiếu tài liệu trước khi nói là mới**: DoubleSqueeze, EF21-P và các phương pháp giữ bản sao trung tâm.
+   - Kiểm qua sổ trích dẫn `de-xuat/citations-verified.md`.
+5. **Kết quả âm tính** cho head kiểu KAN ở ngân sách khớp, kèm quét lr và n_freq.
+
+**R1b và R2 viết là kiểm tra thao tác**, không viết là "giá trị của thông tin cửa sổ".
+- Giá trị của thông tin = chính sách có thông tin tốt nhất − chính sách không có thông tin tốt nhất.
+- Đại lượng này chỉ ước lượng được theo từng chế độ, và hiện đều là thăm dò.
+
+**Dàn ý chi tiết:** xem `journal/OUTLINE.md`. Dàn ý này dựng bằng skill academic-paper ở chế độ outline, sau khi có wave 5.
+
+**Ràng buộc chung:**
+- Không dùng các chuỗi cấm: "quantum advantage/speedup/supremacy", "first", "outperforms SOTA", em-dash.
+- Không viết phần tóm tắt và đóng góp về WA trước khi có Bảng `tab_A6`. Chuẩn bị văn bản cho cả hai kết cục.
 
 ---
 
 ## 7. Hạn chế
 
 **Đã xử lý so với bản hội nghị:**
-- Seed không đồng đều;
+- seed không đồng đều;
 - harness không tất định;
 - chỉ một dataset;
 - chưa giải thích được độ hụt AUC (nay có A2, C2, E2);
@@ -377,12 +438,34 @@ Không dùng các chuỗi cấm: "quantum advantage/speedup/supremacy", "first",
 - sai số dự báo cửa sổ (nay có C3).
 
 **Còn lại:**
-1. Tất định mới kiểm trên một họ CPU (Intel Xeon @ 2,20 GHz). Chưa có run AMD nào qua canary.
-2. Lỗi EF server: wave 5 đo độ nhạy. Các phán quyết khẳng định giữ nguyên trên thiết kế gốc.
-3. Mô phỏng liên kết đơn giản: dung lượng = rate × (thời lượng − 10 s), không có fading, không mất gói, không tranh chấp trạm.
-4. Đặc trưng đông lạnh (ResNet18); chỉ huấn luyện head.
-5. K = 4 của FedBuff không tối ưu (C2).
-6. q4 cố định không có trong family R1 định trước. So sánh WA với q4 là thăm dò.
+1. **Tất định** mới kiểm trên một model CPU (Intel Xeon @ 2,20 GHz) với torch 2.11.0+cpu. Chưa có run AMD nào qua canary.
+2. **Lỗi EF server.** Wave 5 cùng Amendment 6 đo lại các phán quyết dưới thiết kế đúng. Thiết kế gốc giữ làm bản ghi.
+3. **Thiết kế "đúng" cũng có lựa chọn.**
+   - EF client vẫn làm hại top-k trong FedBuff bất đồng bộ (69,6 so với 88,0 khi tắt EF).
+   - Amendment 6 báo kèm so sánh với chế độ EF tốt nhất của từng baseline. Wave 5 chỉ có `ef=none` cho WA-Pareto, top-k và (từ A3) q8.
+   - Việc chọn `ef=client` làm chuẩn được quyết định *sau* khi đã thấy A3.
+4. **Một lịch pass duy nhất.** 16 seed dùng chung một lịch SGP4, nên suy diễn có điều kiện trên lịch đó. Các cú sụt đồng bộ trong ngày cuối chính là dấu hiệu.
+   - Cách sửa: thêm nhân tố lịch, ví dụ 4 mốc bắt đầu × 4 seed.
+5. **acc@7d là một thời điểm.** Kết luận có thể đổi theo cửa sổ đánh giá (H5: acc +3,3 nhưng last-24h −5,6).
+   - Mọi tương phản khẳng định trong bài nên báo kèm last-24h và AUC.
+   - Không chọn "người thắng" thăm dò chỉ bằng acc@7d.
+6. **Mô phỏng liên kết đơn giản:** dung lượng = rate × (thời lượng − 10 s), không fading, không mất gói, không tranh chấp trạm. Với venue lý thuyết truyền thông đây là điểm yếu lớn.
+7. **Đặc trưng đông lạnh** (ResNet18); chỉ huấn luyện head.
+8. **FedBuff K = 4 không tối ưu** (C2). Mọi phán quyết có điều kiện trên K = 4.
+9. **q4 cố định nằm ngoài family R1 định trước.** So sánh WA với q4 là thăm dò. Câu "WA thắng ở chế độ khan hiếm" cũng là thăm dò.
+10. **Seed đã lộ ở bản hội nghị** (để kiểm tính held-out của H5 và H7):
+
+| Thí nghiệm hội nghị | Arm | Seed đã thấy |
+|---|---|---|
+| E3 (+ E3b) | WA prereg, permuted, q8, top-k, none, oracle; ở 2,4 kbps | 0–7 ở 4 rate; 8–15 chỉ ở 2,4 kbps |
+| E6 (thang mở rộng) | WA-Pareto, WA prereg, q4, permuted-Pareto, q2; ở 1,2 và 2,4 kbps | 0–4 |
+| E5c (họ head) | linear, MLP, KAN, QI-KAN × {không nén, WA prereg}; tỉ số 1/4 | 0–7 |
+| E2, E4 | WA, none, top-20 % | 0–4 |
+
+Hệ quả cho seed kiểm định:
+- **H5 (seed 5–15):** WA-Pareto chưa từng chạy ở các seed này, nên so sánh Pareto với prereg là held-out thật.
+- **H7 (seed 8–15):** head linear chưa từng chạy ở seed 8–15. QI-KAN WA prereg ở 1/4 đã chạy (E3b), nhưng không được so với linear.
+- Tỉ số 1/8, 1/2 và 1 chưa từng chạy ở hội nghị.
 
 ---
 
@@ -403,7 +486,16 @@ Không dùng các chuỗi cấm: "quantum advantage/speedup/supremacy", "first",
 | `fig11_seed_spread` | Giá trị từng seed ở 2,4 kbps | một cột |
 | `fig12_ef_correction` | Ba chế độ EF (both / client / none), EuroSAT và RESISC45 | toàn trang |
 
-Có 19 bảng LaTeX (booktabs, `adjustbox`), cộng `macros.tex` cho số trong văn xuôi. `journal/results_book.pdf` (IEEEtran) gom mọi hình và bảng, kèm caption nháp tiếng Anh.
+Có 23 bảng LaTeX (booktabs, `adjustbox`), cộng `macros.tex` cho số trong văn xuôi. Các bảng mới sau review:
+- `tab_A6`: family hiệu chỉnh của Amendment 6.
+- `tab_stability`: acc@7d / AUC / last-24h cho mọi bối cảnh mà văn xuôi dựa vào.
+- `tab_E1c`: quét n_freq kèm số tham số.
+
+`tab_confirmatory` nay có CI bootstrap, Hodges–Lehmann với CI chính xác, r_rb và các chỉ số phụ của H5.
+
+`journal/results_book.pdf` (IEEEtran, 14 trang) gom mọi hình và bảng, kèm caption nháp tiếng Anh. Mở đầu sách là mục định nghĩa: quy ước chiều, công thức dung lượng, chỉ số, thống kê và phạm vi tất định.
+
+Mọi caption của hình hoặc bảng thăm dò đều dán nhãn. Mọi hình và bảng có arm top-k đều có cảnh báo lỗi EF. Hình 3 chọn "mức cố định tốt nhất" trong *mọi* mức đã chạy, nên ở 1,2 và 2,4 kbps đó là 4-bit.
 
 Mọi hình đều có PDF vector và PNG 300 dpi. Bảng màu an toàn cho người mù màu (validator của skill dataviz). Chữ 8 pt cho khổ cột 3,5 in và toàn trang 7,16 in.
 
@@ -424,3 +516,54 @@ python scripts/check_paper.py journal/results_book.tex journal/tables/*.tex   # 
 - Mỗi run ghi `cfg_hash`, seed, model CPU và `curve_sha256`.
 - Kết quả gộp nằm ở `results/j/runs/{metrics.csv, curves.csv.gz, determinism.csv, coverage.csv, manifests/}`.
 - Commit chứa bản v1 (4.630 run): `8fdac67`. Wave 5 chạy từ commit này (`dirty=False`).
+- Amendment 6 (quy tắc ánh xạ, trước output wave 5): commit `0195f5b`.
+
+---
+
+## 10. Review phương pháp (ARS academic-paper-reviewer, methodology-focus)
+
+Toàn văn ở `journal/REVIEW_ARS.md`.
+
+**Panel:** 2 ghế (Journal-Fit Reviewer và Methodology Reviewer). Mỗi ghế chạy trong một ngữ cảnh mới và cam kết tiêu chí chấm trước khi thấy bài. Bộ kiểm hợp đồng ARS đều PASS.
+
+**Quyết định cơ học:** **major revision**.
+- D1 (phương pháp) bị chấm block, loại sửa được: lỗi đã công bố nhưng các kết quả bị ảnh hưởng chưa được chạy lại hay lượng hoá.
+- D2 (trình bày) bị chấm block, vì một số phát biểu không truy được về bảng hoặc hình.
+
+**Những gì đã sửa ngay:**
+
+| Phát hiện | Nguồn | Đã làm |
+|---|---|---|
+| Phán quyết khẳng định dựa trên bản lỗi; phần hiệu chỉnh chỉ là thăm dò | Methodology W1 | Amendment 6 trước output wave 5; Bảng `tab_A6` |
+| Lỗi thổi phồng chính acc của WA, nhưng văn bản không nói | Methodology W2 | Sửa mục 0, mục 4, tóm tắt của results book |
+| R1b/R2 là kiểm tra thao tác, không phải giá trị thông tin | Methodology W4 | Sửa mục 3.1 và mục 6 |
+| Bản đồ chế độ ghép hậu nghiệm | Methodology W5 | Dán nhãn sinh giả thuyết (mục 5, mục 6) |
+| H7 không cô lập "lọt cửa sổ" | Methodology W6 | Sửa câu chữ (mục 3.4) |
+| Một lịch pass; acc@7d là một thời điểm; K = 4 | Methodology W7, W8, W15 | Ghi vào hạn chế; `tab_stability` |
+| Phạm vi tất định | Methodology W9, Journal-Fit W14 | Sửa caption và mục 2 (tên phiên bản) |
+| Seed hội nghị đã lộ | Methodology W11 | Bảng ở mục 7 |
+| Estimand/quy ước kiểm định; ± không định nghĩa | Methodology W12–W13, Journal-Fit W5–W6 | Hodges–Lehmann + CI chính xác; ± định nghĩa ở mọi caption |
+| Cờ exploratory sai trong `paired_explore.csv` | Methodology W14 | Sửa mã |
+| AUC/last-24h vắng khỏi bảng | Journal-Fit W1–W2 | `tab_stability`; H5 phụ trong `tab_confirmatory`; q4 trong Hình 6b |
+| "Best fixed" sai ở Hình 3 | Journal-Fit W3 | Vẽ lại với mọi mức cố định (4-bit) |
+| Bôi đậm top-k trong `tab_R1` | Journal-Fit W4 | Bỏ đậm, thêm dấu † và cảnh báo ở mọi bảng có top-k |
+| Nhãn exploratory thiếu; thứ tự sách | Journal-Fit W7, W12 | Đã dán nhãn; mục "Setting" lên đầu; thêm `tab_E3` |
+| Màu duy nhất phân biệt mức nén | Journal-Fit W9 | Gạch chéo cho top-k ở Hình 5b |
+| Hình 9 khó đọc; Hình 10b thiếu nhãn | Journal-Fit W10 | Làm trơn 6 h; thêm tick |
+| Hàng n_freq lệch cột | Journal-Fit W11 | Bảng riêng `tab_E1c` |
+| Số run không khớp phép nhân | Journal-Fit W13 | Đối soát ở mục 2 |
+| Định nghĩa AUC; quy ước chiều | Journal-Fit W15 | Mục định nghĩa ở đầu results book |
+| Khung "phương pháp" không được bằng chứng ủng hộ | Journal-Fit W16 | Đổi tiêu đề sách; khung mới ở mục 6 |
+
+**Còn mở, cần thầy hoặc bạn quyết** (đều cần thêm run):
+- (a) Một **wave 6 khẳng định** trên seed mới 16–31, dưới thiết kế đúng: lặp lại R1b, R2, H5 và kiểm định định trước bản đồ chế độ (1 trạm, 2 trạm, 1,2 kbps, uplink 1/8; WA so với q4, q8 và top-k ở chế độ EF tốt nhất).
+- (b) **Nhân tố lịch pass**: nhiều mốc bắt đầu.
+- (c) **QI-KAN n_freq = 1 trong FL**, và arm permuted ở K = 2 và K = 8.
+
+**Phụ lục tư vấn:**
+- Kiểm phát biểu của reviewer so với bài: 3/33 phát hiện bị mâu thuẫn một phần.
+  - H7 ở tỉ số 1 không dùng top-k.
+  - B3 có MLP.
+  - AUC của H5 có trong bảng khẳng định.
+  - Cả ba không đổi kết luận chính.
+- Kiểm từ viết tắt: các từ viết tắt cần định nghĩa ở lần dùng đầu trong bài (WA, EF, AUC, KAN, TLE, SGP4, …).

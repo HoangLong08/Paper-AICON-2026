@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\caption{Amendment~6: the confirmatory contrasts recomputed under the correct error-feedback design (client-side EF only; wave~5), one Holm family of five tests, same thresholds as Table~\ref{tab:confirm}. Rule fixed before any wave-5 output was seen: keep if the threshold is met, qualify if the mean difference has the predicted sign but the threshold is not met, withdraw otherwise. $^\ast$: the sign differs on another metric (AUC, last 24\,h or acc@7d).}
+\label{tab:A6}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llcccccc}
+\toprule
+Test & Statement & Seeds & $\Delta$ [95\% CI] & HL [CI] & $r_\mathrm{rb}$ & $p_\mathrm{Holm}$ & Verdict \\
+\midrule
+R1b-c & EuroSAT 2.4\,kbps: WA $>$ permuted, acc@7d & 0--15 & -- & -- & -- & -- & pending (wave 5) \\
+R2-c & RESISC45: WA $>$ permuted, acc@7d & 0--15 & -- & -- & -- & -- & pending (wave 5) \\
+R2x-c & RESISC45: WA (Pareto) $>$ permuted (prereg.), acc@7d & 0--15 & -- & -- & -- & -- & pending (wave 5) \\
+H5-c & WA (Pareto) $>$ WA (prereg.), AUC & 5--15 & -- & -- & -- & -- & pending (wave 5) \\
+H7-c & uplink 1/4: linear (uncompr.) $>$ best QI-KAN, acc@7d & 8--15 & -- & -- & -- & -- & pending (wave 5) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}

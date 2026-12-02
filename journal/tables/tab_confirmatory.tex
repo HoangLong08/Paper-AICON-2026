@@ -1,23 +1,25 @@
 \begin{table*}[t]
 \centering
-\caption{Confirmatory tests of the journal extension (preregistration Amendment 4). $\Delta$ in accuracy points (AUC points for H5); seeds used for the test in column 3 (H5 and H7 use seeds not seen when the hypothesis was formed).}
+\caption{Confirmatory tests of the journal extension (preregistration Amendment~4), computed on the preregistered design. $\Delta$: mean paired difference in accuracy points (AUC points for the H5 primary row) with seed-level bootstrap 95\% CI; HL: Hodges--Lehmann estimate (the estimand of the signed-rank test) with its exact signed-rank CI ($\geq$95\%); $r_\mathrm{rb}$: matched-pairs rank-biserial. Two-sided Wilcoxon signed-rank (pairs with zero difference dropped; exact null when there are no ties), Holm within each test family. A test is confirmed when $\Delta$ has the predicted sign, $p_\mathrm{Holm}<0.05$ and $|r_\mathrm{rb}|>0.5$; R1a also needs AUC not significantly against and $\Delta > 2\sigma = 4.3$ points. H5 and H7 are tested on seeds not seen when the hypothesis was formed. The server-side error-feedback defect (Amendment~5) affects every arm with top-$k$ levels; Table~\ref{tab:A6} gives the same tests under the correct design.}
 \label{tab:confirm}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{adjustbox}{max width=\textwidth}
-\begin{tabular}{llcccc}
+\begin{tabular}{llcccccc}
 \toprule
-Test & Statement & Seeds & $\Delta$ & $p_\mathrm{Holm}$ & Confirmed \\
+Test & Statement & Seeds & $\Delta$ [95\% CI] & HL [CI] & $r_\mathrm{rb}$ & $p_\mathrm{Holm}$ & Confirmed \\
 \midrule
-R1a & WA $>$ best fixed (Fixed 8-bit), acc@7d & 0--15 & +0.65 & 0.433 & no \\
-R1b & WA $>$ permuted control, acc@7d & 0--15 & +6.62 & 8.5e-04 & yes \\
-R2 & RESISC45: WA $>$ permuted (prereg.) & 0--15 & +13.11 & 6.1e-05 & yes \\
-R2 & RESISC45: WA $>$ permuted (Pareto) & 0--15 & +13.98 & 6.1e-05 & yes \\
-H5 & WA Pareto $>$ WA prereg., AUC & 5--15 & +9.24 & 0.003 & yes \\
-H7 & uplink 1/8: best linear (wa-ext) $>$ best QI-KAN (wa) & 8--15 & +6.65 & 0.031 & yes \\
-H7 & uplink 1/4: best linear (wa-ext) $>$ best QI-KAN (q4) & 8--15 & +4.88 & 0.031 & yes \\
-H7 & uplink 1/2: best linear (none) $>$ best QI-KAN (wa-ext) & 8--15 & +5.50 & 0.031 & yes \\
-H7 & uplink 1: best linear (none) $>$ best QI-KAN (q8) & 8--15 & +5.08 & 0.031 & yes \\
+R1a & WA $>$ best fixed (Fixed 8-bit), acc@7d & 0--15 & +0.65 [$-$0.7, +2.0] & +0.8 [$-$1.0, +2.3] & +0.24 & 0.433 & no \\
+R1b & WA $>$ permuted control, acc@7d & 0--15 & +6.62 [+3.8, +9.2] & +6.8 [+3.5, +10.1] & +0.91 & 8.5e-04 & yes \\
+R2 & RESISC45: WA $>$ permuted (prereg.) & 0--15 & +13.11 [+10.5, +15.7] & +13.0 [+9.9, +16.3] & +1.00 & 6.1e-05 & yes \\
+R2 & RESISC45: WA $>$ permuted (Pareto) & 0--15 & +13.98 [+10.0, +18.6] & +11.8 [+8.5, +19.8] & +1.00 & 6.1e-05 & yes \\
+H5 & WA Pareto $>$ WA prereg., AUC (primary) & 5--15 & +9.24 [+7.8, +10.8] & +9.2 [+7.6, +11.1] & +1.00 & 0.003 & yes \\
+H5 & \quad same, acc@7d (secondary) & 5--15 & +3.29 [+2.4, +4.2] & +3.3 [+2.0, +4.5] & +1.00 & 0.003 & -- \\
+H5 & \quad same, last 24\,h (secondary) & 5--15 & $-$5.57 [$-$7.5, $-$3.8] & $-$5.5 [$-$7.9, $-$3.0] & $-$1.00 & 0.003 & -- \\
+H7 & uplink 1/8: best linear (wa-ext) $>$ best QI-KAN (wa) & 8--15 & +6.65 [+5.6, +7.8] & +6.7 [+5.0, +8.3] & +1.00 & 0.031 & yes \\
+H7 & uplink 1/4: best linear (wa-ext) $>$ best QI-KAN (q4) & 8--15 & +4.88 [+4.4, +5.4] & +4.8 [+4.1, +5.6] & +1.00 & 0.031 & yes \\
+H7 & uplink 1/2: best linear (none) $>$ best QI-KAN (wa-ext) & 8--15 & +5.50 [+5.1, +5.9] & +5.4 [+4.9, +6.1] & +1.00 & 0.031 & yes \\
+H7 & uplink 1: best linear (none) $>$ best QI-KAN (q8) & 8--15 & +5.08 [+4.5, +5.5] & +5.3 [+4.3, +5.7] & +1.00 & 0.031 & yes \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}

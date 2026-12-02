@@ -287,6 +287,84 @@ def sensitivity_F(C: Cells) -> dict:
     return out
 
 
+def confirm_A6(C: Cells) -> dict:
+    """Amendment 6: family hiệu chỉnh (ef=client), Holm m = 5, quy tắc GIỮ / HẠ MỨC / RÚT."""
+    if "F1" not in PLAN["groups"]:
+        return {"skipped": "chưa có nhóm F1"}
+    all16, s5, s8 = list(range(16)), list(range(5, 16)), list(range(8, 16))
+    spec = {
+        "R1b-c": (C.h("F1", "r2400_efclient_wa"), C.h("F1", "r2400_efclient_perm"), "acc_final", all16),
+        "R2-c": (C.h("F2", "qikan_efclient_wa"), C.h("F2", "qikan_efclient_perm"), "acc_final", all16),
+        "R2x-c": (C.h("F2", "qikan_efclient_wa_ext"), C.h("F2", "qikan_efclient_perm"), "acc_final", all16),
+        "H5-c": (C.h("F1", "r2400_efclient_wa_ext"), C.h("F1", "r2400_efclient_wa"), "acc_auc_norm", s5),
+    }
+    qk = {a: C.h("F1", f"r2400_efclient_{a}") for a in ("wa", "wa_ext", "q8", "q4")}
+    have = {a: h for a, h in qk.items() if len(C.series(h, "acc_final", list(range(8)))) == 8}
+    # chỉ chọn khi ĐỦ cả bốn ứng viên (chọn trên tập thiếu = chọn sai luật định trước)
+    best_q = max(have, key=lambda a: C.series(have[a], "acc_final", list(range(8))).mean()) \
+        if len(have) == len(qk) else None
+    if best_q:
+        spec["H7-c"] = (C.h("B2", "u0p25_linear_none"), qk[best_q], "acc_final", s8)
+    res, praw = {}, {}
+    for k, (ha, hb, mt, seeds) in spec.items():
+        t = C.pair(ha, hb, mt, seeds)
+        side = {m: C.pair(ha, hb, m, seeds) for m in F_METRICS if m != mt}
+        res[k] = {"metric": mt, "seeds": seeds, "test": t, "other_metrics": side,
+                  "sign_disagreement": bool(any(np.sign(v.get("mean_diff", np.nan)) != np.sign(t.get("mean_diff", np.nan))
+                                                for v in side.values() if np.isfinite(v.get("mean_diff", np.nan))))}
+        praw[k] = t.get("p_raw", float("nan"))
+    ph = holm(praw)
+    for k in res:
+        t = res[k]["test"]
+        t["p_holm"] = ph[k]
+        md = t.get("mean_diff", float("nan"))
+        if not np.isfinite(md):
+            res[k]["verdict"] = "PENDING"
+        elif passes(t):
+            res[k]["verdict"] = "KEEP"
+        elif md > 0:
+            res[k]["verdict"] = "QUALIFY"
+        else:
+            res[k]["verdict"] = "WITHDRAW"
+    return {"family": res, "h7_best_qikan_client": best_q,
+            "rule": "KEEP: đạt ngưỡng Amendment 4 trong family Holm m=5; QUALIFY: cùng chiều, không đạt; "
+                    "WITHDRAW: mean Δ ngược chiều"}
+
+
+def describe_A6(C: Cells, m: pd.DataFrame) -> dict:
+    """Báo kèm (mô tả) của Amendment 6: (i) baseline ở chế độ EF tốt nhất; (ii) phơi nhiễm của permuted."""
+    if "F1" not in PLAN["groups"]:
+        return {}
+    out: dict = {"best_ef_baselines": {}, "uplink_mix": {}}
+    sel, test = list(range(8)), list(range(8, 16))
+    for r in (1200, 2400, 9600):
+        h_wa = C.h("F1", f"r{r}_efclient_wa")
+        for a in ("q8", "q4", "tk20", "tk5", "wa_ext", "perm"):
+            h_c = C.h("F1", f"r{r}_efclient_{a}")
+            cand = {"client": h_c, "none": _variant(h_c, ef="none")}
+            cand = {k: h for k, h in cand.items() if len(C.series(h, "acc_final", sel))}
+            if not cand:
+                continue
+            best = max(cand, key=lambda k: C.series(cand[k], "acc_final", sel).mean())
+            out["best_ef_baselines"][f"r{r}_{a}"] = {"best_mode": best,
+                                                    "test": C.pair(h_wa, cand[best], "acc_final", test)}
+    for tag in ("r2400_efclient_wa", "r2400_efclient_perm", "r2400_efclient_wa_ext"):
+        h = C.h("F1", tag)
+        r = m[m.cfg_hash == h]
+        if r.empty:
+            continue
+        tot: dict = {}
+        for js in r["level_hist_up"].dropna():
+            for k, v in json.loads(js).items():
+                tot[k] = tot.get(k, 0) + v
+        s = sum(tot.values()) or 1
+        out["uplink_mix"][tag] = {"share": {k: v / s for k, v in sorted(tot.items(), key=lambda kv: -kv[1])},
+                                  "topk_share": sum(v for k, v in tot.items() if k.startswith("topk")) / s,
+                                  "up_ok_frac": float(r.up_ok.sum() / max(r.up_try.sum(), 1)),
+                                  "down_ok_frac": float(r.down_ok.sum() / max(r.down_try.sum(), 1))}
+    return out
+
+
 # ----------------------------------------------------------------------------- thăm dò
 
 def _p(c, k, default=None):
@@ -337,7 +415,10 @@ def explore(C: Cells) -> pd.DataFrame:
                                  "n": t.get("n"), "ref_mean": t.get("ref_mean"), "other_mean": t.get("other_mean"),
                                  "delta_ref_minus_other": t.get("mean_diff"), "ci95_lo": t.get("ci95_lo"),
                                  "ci95_hi": t.get("ci95_hi"), "p_raw": t.get("p_raw"), "p_holm": t.get("p_holm"),
-                                 "rank_biserial": t.get("rank_biserial"), "exploratory": g not in ("E3",)})
+                                 "rank_biserial": t.get("rank_biserial"),
+                                 # chỉ E3 @2,4 kbps trùng family R1 (khẳng định); mọi tầng khác là thăm dò.
+                                 # p của R1 đọc từ confirmatory.json, không từ file này.
+                                 "exploratory": not (g == "E3" and str(s) in ("2400", "2400.0"))})
     return pd.DataFrame(rows)
 
 
@@ -373,7 +454,8 @@ def main() -> None:
     cells.to_csv(OUT / "cells.csv", index=False)
     print(f"[cell] {len(cells)} cell, đủ seed: {(cells.n == cells.n_expected).sum()}")
     conf = {}
-    for name, fn in (("R1", confirm_R1), ("R2", confirm_R2), ("H5", confirm_H5), ("H7", confirm_H7)):
+    for name, fn in (("R1", confirm_R1), ("R2", confirm_R2), ("H5", confirm_H5), ("H7", confirm_H7),
+                     ("A6", confirm_A6)):
         try:
             conf[name] = fn(C)
         except KeyError as e:
@@ -383,6 +465,8 @@ def main() -> None:
         sens = sensitivity_F(C)
     except KeyError as e:
         sens = {"skipped": f"thiếu cell {e}"}
+    if "skipped" not in sens:
+        sens["A6_describe"] = describe_A6(C, m)
     (OUT / "sensitivity_F.json").write_text(json.dumps(jsonable(sens), indent=1, ensure_ascii=False),
                                             encoding="utf-8")
     print(f"[sens] F: {'skipped: ' + sens['skipped'] if 'skipped' in sens else 'ok'}")
@@ -395,6 +479,9 @@ def main() -> None:
                                                              "paired_explore.csv", "determinism.json",
                                                              "sensitivity_F.json"]})
     for k, v in conf.items():
+        if k == "A6" and "family" in v:
+            print(f"[conf] A6: " + ", ".join(f"{c}={d['verdict']}" for c, d in v["family"].items()))
+            continue
         brief = {kk: vv for kk, vv in v.items() if kk.endswith("confirmed") or kk in ("best_fixed", "skipped",
                                                                                       "crossover_smallest_ratio_where_qikan_wins")}
         print(f"[conf] {k}: {brief}")

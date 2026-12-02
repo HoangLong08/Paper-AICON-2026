@@ -56,6 +56,10 @@ def pfmt(p):
 
 def table(name, caption, label, colspec, header, rows, note=None, wide=False):
     env = "table*" if wide else "table"
+    if any("$\\pm$" in r for r in rows) and "s.d." not in caption:
+        caption += " Entries: mean $\\pm$ s.d. over seeds."
+    import re
+    rows = [re.sub(r"(?<=[\s\[(])-(?=\d)", "$-$", r) for r in rows]   # dấu trừ toán học, không phải gạch nối
     L = [f"\\begin{{{env}}}[t]", "\\centering", f"\\caption{{{caption}}}", f"\\label{{{label}}}", "\\footnotesize",
          "\\setlength{\\tabcolsep}{4pt}",
          f"\\begin{{adjustbox}}{{max width=\\{'textwidth' if wide else 'linewidth'}}}",
@@ -86,54 +90,133 @@ def tab_R1():
             t = r1["family"][mt].get(a, {})
             d = t.get("mean_diff")
             ds = "--" if d is None else f"{100*d:+.1f}"
-            if d is not None and abs(d) > sig2 and (t.get("p_holm") or 1) < 0.05:
+            if d is not None and abs(d) > sig2 and (t.get("p_holm") or 1) < 0.05 and not a.startswith("tk"):
                 ds = f"\\textbf{{{ds}}}"
             cols += [pm(r, mt), f"{ds} ({pfmt(t.get('p_holm'))})"]
-        rows.append(f"{LABEL[a]} & " + " & ".join(cols))
+        rows.append(f"{LABEL[a]}{'$^\\dagger$' if a.startswith('tk') else ''} & " + " & ".join(cols))
     v = (f"R1a (window-aware beats best fixed = {LABEL[r1['best_fixed']]}): "
          f"\\textbf{{{'confirmed' if r1['R1a_confirmed'] else 'not confirmed'}}}; "
          f"R1b (beats permuted control): \\textbf{{{'confirmed' if r1['R1b_confirmed'] else 'not confirmed'}}}. "
-         f"Bold: $|\\Delta| > 2\\sigma = {100*sig2:.1f}$ points and $p_\\mathrm{{Holm}}<0.05$.")
+         f"Bold: $|\\Delta| > 2\\sigma = {100*sig2:.1f}$ points and $p_\\mathrm{{Holm}}<0.05$. "
+         f"$^\\dagger$Top-$k$ arms run with the preregistered error-feedback design, which counts the server "
+         f"residual twice (Amendment~5); their gaps measure that implementation error, are never bold, and are not "
+         f"evidence for window-aware scheduling (Table~\\ref{{tab:F2}}).")
     table("tab_R1", "Replication of H1 at 2.4\\,kbps (confirmatory, $n=16$ seeds, deterministic harness). "
           "Accuracy in \\%, mean $\\pm$ s.d.; $\\Delta$ = window-aware $-$ arm, paired Wilcoxon, Holm over 7 arms "
           "per metric ($p_\\mathrm{Holm}$ in parentheses).", "tab:R1",
           "lcccccc", "Arm & acc@7d & $\\Delta$ & AUC & $\\Delta$ & last 24\\,h & $\\Delta$", rows, v, wide=True)
 
 
+def _conf_row(code, stmt, seeds, t, ok, scale=100):
+    if not t or t.get("mean_diff") is None:
+        return None
+    ci = f"[{scale*t['ci95_lo']:+.1f}, {scale*t['ci95_hi']:+.1f}]" if t.get("ci95_lo") is not None else ""
+    hl = (f"{scale*t['hl']:+.1f} [{scale*t['hl_lo']:+.1f}, {scale*t['hl_hi']:+.1f}]"
+          if t.get("hl") is not None and t.get("hl_lo") is not None else "--")
+    rb = f"{t['rank_biserial']:+.2f}" if t.get("rank_biserial") is not None else "--"
+    return (f"{code} & {stmt} & {seeds} & {scale*t['mean_diff']:+.2f} {ci} & {hl} & {rb} & {pfmt(t.get('p_holm'))} "
+            f"& {ok}")
+
+
 def tab_confirm():
     rows = []
+    yn = lambda b: "yes" if b else "no"
     r1 = CONF.get("R1", {})
     if "family" in r1:
-        t = r1["family"]["acc_final"][r1["best_fixed"]]
-        rows.append(f"R1a & WA $>$ best fixed ({LABEL[r1['best_fixed']]}), acc@7d & 0--15 & {100*t['mean_diff']:+.2f} "
-                    f"& {pfmt(t['p_holm'])} & {'yes' if r1['R1a_confirmed'] else 'no'}")
-        t = r1["family"]["acc_final"]["perm"]
-        rows.append(f"R1b & WA $>$ permuted control, acc@7d & 0--15 & {100*t['mean_diff']:+.2f} & {pfmt(t['p_holm'])} "
-                    f"& {'yes' if r1['R1b_confirmed'] else 'no'}")
+        rows.append(_conf_row("R1a", f"WA $>$ best fixed ({LABEL[r1['best_fixed']]}), acc@7d", "0--15",
+                              r1["family"]["acc_final"][r1["best_fixed"]], yn(r1["R1a_confirmed"])))
+        rows.append(_conf_row("R1b", "WA $>$ permuted control, acc@7d", "0--15", r1["family"]["acc_final"]["perm"],
+                              yn(r1["R1b_confirmed"])))
     r2 = CONF.get("R2", {})
     for k, lab in (("wa_vs_perm", "RESISC45: WA $>$ permuted (prereg.)"),
                    ("waext_vs_permext", "RESISC45: WA $>$ permuted (Pareto)")):
         t = r2.get("tests", {}).get(k)
-        if t and t.get("mean_diff") is not None:
-            rows.append(f"R2 & {lab} & 0--15 & {100*t['mean_diff']:+.2f} & {pfmt(t.get('p_holm'))} & "
-                        f"{'yes' if r2['R2_confirmed'][k] else 'no'}")
+        if t:
+            rows.append(_conf_row("R2", lab, "0--15", t, yn(r2["R2_confirmed"][k])))
     h5 = CONF.get("H5", {})
-    t = h5.get("tests", {}).get("acc_auc_norm")
-    if t and t.get("mean_diff") is not None:
-        rows.append(f"H5 & WA Pareto $>$ WA prereg., AUC & 5--15 & {100*t['mean_diff']:+.2f} & {pfmt(t.get('p_holm'))} "
-                    f"& {'yes' if h5['H5_confirmed'] else 'no'}")
+    for mt, lab, ok in (("acc_auc_norm", "WA Pareto $>$ WA prereg., AUC (primary)", yn(h5.get("H5_confirmed"))),
+                        ("acc_final", "\\quad same, acc@7d (secondary)", "--"),
+                        ("acc_last24h", "\\quad same, last 24\\,h (secondary)", "--")):
+        rows.append(_conf_row("H5", lab, "5--15", h5.get("tests", {}).get(mt), ok))
     h7 = CONF.get("H7", {}).get("by_ratio", {})
     for u, lab in (("0p125", "1/8"), ("0p25", "1/4"), ("0p5", "1/2"), ("1", "1")):
         d = h7.get(u)
-        if d and d["test"].get("mean_diff") is not None:
-            rows.append(f"H7 & uplink {lab}: best linear ({d['best_linear'].replace('_', '-')}) $>$ best QI-KAN "
-                        f"({d['best_qikan'].replace('_', '-')}) & 8--15 & {100*d['test']['mean_diff']:+.2f} & "
-                        f"{pfmt(d['test'].get('p_holm'))} & {'yes' if d['H7_confirmed'] else 'no'}")
+        if d:
+            rows.append(_conf_row("H7", f"uplink {lab}: best linear ({d['best_linear'].replace('_', '-')}) $>$ best "
+                                  f"QI-KAN ({d['best_qikan'].replace('_', '-')})", "8--15", d["test"],
+                                  yn(d["H7_confirmed"])))
+    rows = [r for r in rows if r]
     if rows:
-        table("tab_confirmatory", "Confirmatory tests of the journal extension (preregistration Amendment 4). "
-              "$\\Delta$ in accuracy points (AUC points for H5); seeds used for the test in column 3 "
-              "(H5 and H7 use seeds not seen when the hypothesis was formed).", "tab:confirm",
-              "llcccc", "Test & Statement & Seeds & $\\Delta$ & $p_\\mathrm{Holm}$ & Confirmed", rows, wide=True)
+        sig2 = r1.get("floor_2sigma", float("nan"))
+        table("tab_confirmatory", "Confirmatory tests of the journal extension (preregistration Amendment~4), computed "
+              "on the preregistered design. $\\Delta$: mean paired difference in accuracy points (AUC points for the "
+              "H5 primary row) with seed-level bootstrap 95\\% CI; HL: Hodges--Lehmann estimate (the estimand of the "
+              "signed-rank test) with its exact signed-rank CI ($\\geq$95\\%); $r_\\mathrm{rb}$: matched-pairs "
+              "rank-biserial. Two-sided Wilcoxon signed-rank (pairs with zero difference dropped; exact null when "
+              "there are no ties), Holm within each test family. A test is confirmed when $\\Delta$ has the predicted "
+              "sign, $p_\\mathrm{Holm}<0.05$ and $|r_\\mathrm{rb}|>0.5$; R1a also needs AUC not significantly "
+              f"against and $\\Delta > 2\\sigma = {100*sig2:.1f}$ points. H5 and H7 are tested on seeds not seen when "
+              "the hypothesis was formed. The server-side error-feedback defect (Amendment~5) affects every arm "
+              "with top-$k$ levels; Table~\\ref{tab:A6} gives the same tests under the correct design.",
+              "tab:confirm", "llcccccc",
+              "Test & Statement & Seeds & $\\Delta$ [95\\% CI] & HL [CI] & $r_\\mathrm{rb}$ & $p_\\mathrm{Holm}$ "
+              "& Confirmed", rows, wide=True)
+
+
+def tab_A6():
+    a6 = CONF.get("A6", {})
+    fam = a6.get("family", {})
+    lab = {"R1b-c": "EuroSAT 2.4\\,kbps: WA $>$ permuted, acc@7d", "R2-c": "RESISC45: WA $>$ permuted, acc@7d",
+           "R2x-c": "RESISC45: WA (Pareto) $>$ permuted (prereg.), acc@7d",
+           "H5-c": "WA (Pareto) $>$ WA (prereg.), AUC", "H7-c": "uplink 1/4: linear (uncompr.) $>$ best QI-KAN, acc@7d"}
+    seeds = {"R1b-c": "0--15", "R2-c": "0--15", "R2x-c": "0--15", "H5-c": "5--15", "H7-c": "8--15"}
+    rows = []
+    for k in ("R1b-c", "R2-c", "R2x-c", "H5-c", "H7-c"):
+        d = fam.get(k)
+        if d is None or d.get("verdict") == "PENDING":
+            rows.append(f"{k} & {lab[k]} & {seeds[k]} & -- & -- & -- & -- & pending (wave 5)")
+            continue
+        flag = "$^\\ast$" if d.get("sign_disagreement") else ""
+        rows.append(_conf_row(k, lab[k] + flag, seeds[k], d["test"], d["verdict"].lower()))
+    table("tab_A6", "Amendment~6: the confirmatory contrasts recomputed under the correct error-feedback design "
+          "(client-side EF only; wave~5), one Holm family of five tests, same thresholds as "
+          "Table~\\ref{tab:confirm}. Rule fixed before any wave-5 output was seen: keep if the threshold is met, "
+          "qualify if the mean difference has the predicted sign but the threshold is not met, withdraw otherwise. "
+          "$^\\ast$: the sign differs on another metric (AUC, last 24\\,h or acc@7d).", "tab:A6", "llcccccc",
+          "Test & Statement & Seeds & $\\Delta$ [95\\% CI] & HL [CI] & $r_\\mathrm{rb}$ & $p_\\mathrm{Holm}$ "
+          "& Verdict", rows, wide=True)
+
+
+def tab_stability():
+    """eic W1: AUC và last-24h cho mọi tương phản mà văn xuôi dựa vào."""
+    spec = [("Base (2.4\\,kbps, $K{=}4$)", [("WA (prereg.)", "E3", "wa_r2400"), ("WA (Pareto)", "A1", "r2400_wa_ext"),
+                                            ("Fixed 8-bit", "E3", "q8_r2400"), ("Fixed 4-bit", "B1", "r2400_q4")]),
+            ("1.2\\,kbps", [("WA (prereg.)", "A1", "r1200_wa"), ("WA (Pareto)", "A1", "r1200_wa_ext"),
+                            ("Fixed 4-bit", "A1", "r1200_q4")]),
+            ("FedAvg (sync.)", [("WA (prereg.)", "E2", "fedavg_wa"), ("WA (Pareto)", "E2", "fedavg_wa_ext"),
+                                ("Fixed 8-bit", "E2", "fedavg_q8")]),
+            ("FedProx (sync.)", [("WA (prereg.)", "E2", "fedprox_wa"), ("Fixed 8-bit", "E2", "fedprox_q8")]),
+            ("FedBuff $K{=}2$", [("WA (prereg.)", "C2", "K2_wa"), ("WA (Pareto)", "C2", "K2_wa_ext"),
+                                 ("Fixed 8-bit", "C2", "K2_q8")]),
+            ("FedBuff $K{=}8$", [("WA (prereg.)", "C2", "K8_wa"), ("WA (Pareto)", "C2", "K8_wa_ext"),
+                                 ("Fixed 8-bit", "C2", "K8_q8")]),
+            ("1 ground station", [("WA (prereg.)", "C1", "gssvalbard_wa"), ("Permuted", "C1", "gssvalbard_perm"),
+                                  ("Fixed 8-bit", "C1", "gssvalbard_q8"), ("Fixed 4-bit", "C1", "gssvalbard_q4")]),
+            ("Uplink ratio 1/8", [("WA (prereg.)", "B2", "u0p125_wa"), ("Fixed 4-bit", "B2", "u0p125_q4")]),
+            ("Horizon 14 days", [("WA (prereg.)", "C4", "wa"), ("Permuted", "C4", "perm"), ("Fixed 8-bit", "C4", "q8"),
+                                 ("Fixed 4-bit", "C4", "q4")]),
+            ("Heads, 2.4\\,kbps", [("Linear 5.1k, uncompr.", "E5c", "linear_none"),
+                                   ("MLP 19.5k, WA (Pareto)", "E5c", "mlp_b19500_wa_ext")])]
+    rows = []
+    for setting, arms in spec:
+        for i, (lab, g, t) in enumerate(arms):
+            c = cell(g, t)
+            rows.append(f"{setting if i == 0 else ''} & {lab} & {pm(c)} & {pm(c, 'acc_auc_norm')} & "
+                        f"{pm(c, 'acc_last24h')}")
+        rows.append("\\midrule")
+    table("tab_stability", "Exploratory: accuracy at the final time, normalised AUC and mean accuracy of the last "
+          "24\\,h (\\%) for the settings the text relies on, $n=16$, preregistered error-feedback design.",
+          "tab:stability", "llccc", "Setting & Policy & acc@7d & AUC & last 24\\,h", rows[:-1], wide=True)
 
 
 # ----------------------------------------------------------------------------- thăm dò
@@ -145,7 +228,8 @@ def tab_E3():
         rows.append(f"{LABEL[a]} & " + " & ".join(pm(cell("E3", f"{a}_r{r}")) for r in rates))
     table("tab_E3", "Accuracy at day 7 (\\%) by scheduler and downlink rate (uplink = rate/4), QI-KAN 19.5k, "
           "FedBuff $K{=}4$, Dirichlet 0.5, $n=16$. The 2.4\\,kbps column is confirmatory (Table~\\ref{tab:R1}); "
-          "other rates are exploratory.", "tab:E3", "lcccc",
+          "other rates are exploratory. Top-$k$ rows use the preregistered error-feedback design, which counts the "
+          "server residual twice (Amendment~5), and measure that error.", "tab:E3", "lcccc",
           "Scheduler & 1.2\\,kbps & 2.4\\,kbps & 9.6\\,kbps & 38.4\\,kbps", rows)
 
 
@@ -241,7 +325,8 @@ def tab_B():
                      ("linear_none", "Linear, no compr."), ("linear_wa_ext", "Linear, WA (Pareto)"),
                      ("mlp_none", "MLP 19.5k, no compr."), ("mlp_wa_ext", "MLP 19.5k, WA (Pareto)")):
         rows.append(f"{lab} & " + " & ".join(pm(cell("B2", f"u{u}_{key}")) for u, _ in ratios))
-    table("tab_B2", "B2: acc@7d (\\%) by uplink/downlink rate ratio (downlink 2.4\\,kbps), $n=16$. "
+    table("tab_B2", "B2: acc@7d (\\%) by uplink/downlink rate ratio (downlink 2.4\\,kbps), $n=16$ (descriptive). "
+          "Exploratory except the H7 contrast. "
           "H7 (confirmatory, seeds 8--15) compares the best linear arm with the best compressed QI-KAN arm "
           "per ratio, Table~\\ref{tab:confirm}.", "tab:B2", "lcccc",
           "Head and policy & 1/8 & 1/4 & 1/2 & 1", rows, wide=True)
@@ -254,7 +339,8 @@ def tab_B():
 def tab_E4():
     lv = (("a0p1", "$\\alpha{=}0.1$"), ("a0p5", "$0.5$"), ("a1", "$1$"), ("ainf", "IID"), ("geo", "geo"))
     _grid("tab_E4", "Exploratory E4: label skew. acc@7d (\\%), 2.4\\,kbps, $n=16$. Fixed 8-bit is added as a baseline "
-          "(the conference version compared only against top-20\\% 8-bit).", "tab:E4", "E4",
+          "(the conference version compared only against top-20\\% 8-bit, whose collapse is the server-side "
+          "error-feedback defect of Amendment~5).", "tab:E4", "E4",
           ("wa", "wa_ext", "q8", "tk20", "none"), [k for k, _ in lv], lambda a, k: f"{k}_{a}",
           lambda a: LABEL[a], lambda k: dict(lv)[k])
 
@@ -278,15 +364,18 @@ def tab_C():
                         ("C2", "K2_{a}", "FedBuff $K{=}2$"), ("C2", "K8_{a}", "FedBuff $K{=}8$"),
                         ("C2", "swnone_{a}", "No staleness weight"), ("C4", "{a}", "Horizon 14 days")):
         cs = []
-        for a in ("wa", "wa_ext", "q8", "none"):
+        for a in ("wa", "wa_ext", "perm", "q8", "q4", "none"):
             if g == "E3":
-                c = cell("E3", f"{a}_r2400") if a != "wa_ext" else cell("A1", "r2400_wa_ext")
+                c = {"wa_ext": cell("A1", "r2400_wa_ext"), "q4": cell("B1", "r2400_q4")}.get(a) \
+                    if a in ("wa_ext", "q4") else cell("E3", f"{a}_r2400")
             else:
                 c = cell(g, tag.format(a=a))
             cs.append(pm(c))
         rows.append(f"{lab} & " + " & ".join(cs))
-    table("tab_C", "Exploratory robustness checks C1, C2 and C4: acc@7d (\\%) at the final simulated time, 2.4\\,kbps, $n=16$.",
-          "tab:C", "lcccc", "Setting & WA (prereg.) & WA (Pareto) & Fixed 8-bit & No compr.", rows, wide=True)
+    table("tab_C", "Exploratory robustness checks C1, C2 and C4: accuracy (\\%) at the final simulated time "
+          "(day 7; day 14 for the horizon row), 2.4\\,kbps, $n=16$. -- = not run.",
+          "tab:C", "lcccccc", "Setting & WA (prereg.) & WA (Pareto) & Permuted & Fixed 8-bit & Fixed 4-bit & No compr.",
+          rows, wide=True)
     rows = []
     for mg in ("0", "0p1", "0p2"):
         rows.append(f"WA prereg., margin {mg.replace('p', '.')} & " + " & ".join(
@@ -310,6 +399,7 @@ def tab_D():
         rows.append(f"{lab} & " + " & ".join(pm(cell("D", f"r9600_{fam}_{a}")) if a in ("none", "wa_ext", "q8") else "--"
                                              for a in ("none", "wa", "wa_ext", "perm", "perm_ext", "q8", "q4")))
     table("tab_D", "Second dataset (RESISC45, 45 classes): acc@7d (\\%), 2.4\\,kbps unless noted, $n=16$. "
+          "Exploratory except R2. "
           "R2 (window-aware vs.\\ permuted, QI-KAN) is confirmatory, Table~\\ref{tab:confirm}.", "tab:D",
           "lccccccc", "Head & None & WA & WA (Par.) & Perm. & Perm. (Par.) & 8-bit & 4-bit", rows, wide=True)
 
@@ -323,19 +413,24 @@ def tab_E1():
             rows.append(f"{ds} & {lab} & " + " & ".join(vals))
         rows.append("\\midrule")
     rows = rows[:-1]
-    table("tab_E1", "Centralised accuracy (\\%) of each head family at matched parameter budgets (frozen ResNet-18 features, "
+    table("tab_E1", "Exploratory E1: centralised accuracy (\\%) of each head family at matched parameter budgets (frozen ResNet-18 features, "
           "30 epochs, selection on validation), $n=16$. Budgets: EuroSAT 19.5k/80k/320k; RESISC45 25k/80k/320k "
           "(linear: 5.1k and 23.1k).", "tab:E1", "llccc", "Dataset & Head & small & 80k & 320k", rows)
     rows = []
     for fam, lab in (("linear", "Linear"), ("mlp", "MLP"), ("kan", "KAN"), ("qikan", "QI-KAN")):
         rows.append(f"{lab} & " + " & ".join(pm(cell("E1b", f"{fam}_lr{lr}"), "test_acc", 2)
                                              for lr in ("0p0003", "0p001", "0p003")))
-    rows.append("\\midrule")
-    rows.append("QI-KAN, $n_\\mathrm{freq}$ = 1 / 3 / 5 / 8 & \\multicolumn{3}{c}{" + " / ".join(
-        pm(cell("E1b", f"qikan_nf{k}"), "test_acc", 1) for k in (1, 3, 5, 8)) + "}")
     table("tab_E1b", "Exploratory E1b: fairness of the negative QI-KAN result. Centralised test accuracy (\\%) at the "
-          "19.5k budget for three Adam learning rates, and QI-KAN with 1--8 Fourier frequencies, $n=16$.",
+          "19.5k budget for three Adam learning rates, $n=16$.",
           "tab:E1b", "lccc", "Head & lr $3\\cdot10^{-4}$ & $10^{-3}$ & $3\\cdot10^{-3}$", rows)
+    rows = []
+    for k in (1, 3, 5, 8):
+        c = cell("E1b", f"qikan_nf{k}")
+        par = "--" if c is None else f"{int(round(c['params_mean'])):,}"
+        rows.append(f"{k}{' (default)' if k == 3 else ''} & {par} & {pm(c, 'test_acc', 2)}")
+    table("tab_E1c", "Exploratory E1b (continued): QI-KAN with 1--8 Fourier frequencies per edge, width re-matched "
+          "to the 19.5k budget, centralised, EuroSAT, $n=16$. Every federated QI-KAN run uses the default "
+          "$n_\\mathrm{freq}=3$.", "tab:E1c", "lcc", "$n_\\mathrm{freq}$ & Parameters & Test acc.", rows)
 
 
 def tab_E2():
@@ -378,8 +473,8 @@ def macros():
 
 
 def main():
-    for f in (tab_confirm, tab_R1, tab_E3, tab_A1, tab_A2A3, tab_F, tab_B, tab_E4, tab_E5c, tab_C, tab_D, tab_E1, tab_E2,
-              macros):
+    for f in (tab_confirm, tab_A6, tab_R1, tab_E3, tab_A1, tab_A2A3, tab_F, tab_stability, tab_B, tab_E4, tab_E5c,
+              tab_C, tab_D, tab_E1, tab_E2, macros):
         try:
             f()
         except Exception as e:

@@ -12,20 +12,61 @@
 \newcommand{\tabfile}[1]{\IfFileExists{tables/#1.tex}{\input{tables/#1}}{}}
 
 \begin{document}
-\title{Window-Aware Compression for Federated Learning over LEO Constellations:\\ Journal-Extension Results Book}
+\title{Update Compression for Federated Learning over LEO Constellations:\\ Journal-Extension Results Book}
 \author{Internal document for the authors. Every number is generated from \texttt{results/j/} (deterministic harness,
 16 seeds per cell) by the scripts named in the header of this file.}
 \maketitle
 
 \begin{abstract}
 This book collects every table and figure of the journal extension, with draft captions. The confirmatory tests
-(R1 replication of H1, R2 second-dataset mechanism gate, H5 Pareto ladder, H7 model-fits-window under the uplink
-assumption) were fixed in preregistration Amendment~4 before any run; all other material is exploratory and is
-labelled as such. Ablation A3 exposed an implementation error: server-side error feedback counts the compression
-residual twice, because the uplink delta is already taken against the tracked satellite replica. Every fixed top-$k$
-baseline therefore measures this error. The confirmatory verdicts are reported as computed on the preregistered
-design; Section~\ref{sec:efcorr} reports the sensitivity analysis with the correct design (Amendment~5).
+(R1 replication of H1, R2 second-dataset mechanism check, H5 Pareto ladder, H7 small head against the
+quantum-inspired head under the uplink assumption) were fixed in preregistration Amendment~4 before any run; all
+other material is exploratory and is labelled as such. Ablation A3 exposed an implementation error: server-side
+error feedback counts the compression residual twice, because the uplink delta is already taken against the tracked
+satellite replica. Every fixed top-$k$ baseline therefore measures this error, and the error also raises the
+day-7 accuracy of window-aware scheduling with the preregistered ladder by about 5 points (85.7\% against 80.6\%
+under the correct design). The confirmatory verdicts are reported as computed on the preregistered design;
+Section~\ref{sec:efcorr} reports the same tests under the correct design, mapped to keep, qualify or withdraw by a
+rule fixed before those runs were seen (Amendments~5 and~6).
 \end{abstract}
+
+\section{Setting, definitions and reproducibility}\label{sec:setting}
+\textbf{Directions.} Satellite convention: \emph{downlink} is satellite to ground and carries the client update;
+\emph{uplink} is ground to satellite and carries the global model delta. Uplink rate = downlink rate / 4 unless
+stated. \textbf{Capacity} of one pass of duration $d$ at rate $r$: $C = r\,(d - 10\,\mathrm{s})/8$ bytes per
+direction. \textbf{Metrics.} acc@7d: test accuracy of the global model at the last evaluation point (day 7);
+normalised AUC: area under the accuracy-versus-time curve divided by the horizon, in \%; last 24\,h: mean accuracy
+over the final simulated day. \textbf{Statistics.} Pairing unit: the seed (16 per cell; each seed fixes data
+partition, initialisation and SGD order, while all seeds share one SGP4 pass schedule). Two-sided Wilcoxon
+signed-rank, pairs with zero difference dropped, exact null when there are no ties; Holm within each declared
+family; seed-level bootstrap 95\% CI of the mean difference (2{,}000 resamples); Hodges--Lehmann estimate with exact
+signed-rank CI for confirmatory tests. In tables, $\pm$ is the standard deviation over seeds. \textbf{Determinism.}
+All 4{,}630 runs executed on Intel Xeon @\,2.20\,GHz Kaggle CPUs with torch 2.11.0 (CPU build), AVX2 kernels,
+\texttt{MKL\_CBWR=COMPATIBLE,STRICT}, oneDNN off and one thread; repeated jobs and canaries are bit-identical across
+notebooks on that CPU model. Reproducibility across CPU vendors is not established (an AMD notebook diverged before
+the pinning was adopted). RESISC45 features were extracted once on a GPU and are distributed by hash.
+
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig01_harness}
+\caption{The open harness: public TLEs are propagated with SGP4 into a deterministic pass schedule; each pass
+gives a window capacity $C = r\,(d - 10\,\mathrm{s})/8$ per direction; the scheduler picks a compression level
+that fits, the codec encodes the update, and FedBuff aggregates asynchronously.}
+\label{fig:harness}
+\end{figure*}
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig02_geometry}
+\caption{(a) Distribution of pass durations for the real Planet constellation and a Walker 4$\times$5 shell, four
+ground stations, 10$^\circ$ elevation mask, 7 days. (b) Empirical CDF of the uplink capacity of one pass at three
+downlink rates, against the size of one QI-KAN update at three precisions.}
+\label{fig:geom}
+\end{figure*}
+\begin{figure}[t]
+\centering\figfile{fig11_seed_spread}
+\caption{Exploratory. Accuracy at day 7 of each seed (dots) and the mean (bar) for five policies at 2.4\,kbps,
+preregistered error-feedback design. Seeds differ in data partition, initialisation and SGD order; the pass
+schedule is the same for all seeds.}
+\label{fig:seeds}
+\end{figure}
 
 \section{Confirmatory results}
 \tabfile{tab_confirmatory}
@@ -34,9 +75,10 @@ design; Section~\ref{sec:efcorr} reports the sensitivity analysis with the corre
 \begin{figure*}[t]
 \centering\figfile[\textwidth]{fig03_time_by_rate}
 \caption{Test accuracy of the global model over simulated time at four downlink rates (uplink = rate/4), QI-KAN
-19.5k, FedBuff $K{=}4$, Dirichlet $\alpha{=}0.5$. Lines: mean over 16 seeds after a 6-h centred moving average
-(display only); bands: 95\% confidence interval of the mean. The best fixed level is chosen per rate by mean
-accuracy at day 7 and always drawn in the same colour.}
+19.5k, FedBuff $K{=}4$, Dirichlet $\alpha{=}0.5$, preregistered error-feedback design. Lines: mean over 16 seeds
+after a 6-h centred moving average (display only); bands: 95\% CI of the mean. ``Best fixed'' is the fixed level
+with the highest mean accuracy at day 7 among all fixed levels run at that rate (8-, 4-, 2-bit and top-$k$),
+always drawn in orange; at 1.2 and 2.4\,kbps it is 4-bit, which is not part of the preregistered R1 family.}
 \label{fig:time}
 \end{figure*}
 
@@ -49,37 +91,42 @@ residual (Section~\ref{sec:efcorr}); their large gaps are not evidence for windo
 \label{fig:forest}
 \end{figure*}
 
-\section{Why window-aware scheduling behaves as it does (A1--A3)}
-\begin{figure*}[t]
-\centering\figfile[\textwidth]{fig05_mechanism}
-\caption{Mechanism ablations at 2.4\,kbps unless noted, $n=16$. (a) Composition of the compression ladder
-(filled: 2.4\,kbps, open: 1.2\,kbps; bars: 95\% CI). (b) Share of transmissions sent at each compression level,
-by direction. (c) Error feedback switched off for the top-20\% level and for window-aware scheduling.}
-\label{fig:mech}
-\end{figure*}
-\tabfile{tab_A1}
-\tabfile{tab_A2}
-\tabfile{tab_A3}
-
-\section{Error-feedback correction (Amendment 5, sensitivity)}\label{sec:efcorr}
+\section{Error-feedback correction (Amendments 5 and 6)}\label{sec:efcorr}
+\tabfile{tab_A6}
 \begin{figure*}[t]
 \centering\figfile[\textwidth]{fig12_ef_correction}
-\caption{The same configuration under three error-feedback modes, 2.4\,kbps, $n=16$, bars: 95\% CI. Open
-markers: preregistered design (EF on both sides; the server residual is added to a delta that already contains it).
-Filled: correct design (EF on the client only). Crosses: no EF. (a) EuroSAT accuracy at day 7, (b) EuroSAT
-normalised AUC, (c) RESISC45 accuracy at day 7.}
+\caption{Sensitivity analysis. The same configuration under three error-feedback modes, 2.4\,kbps, $n=16$, bars:
+95\% CI. Open markers: preregistered design (EF on both sides; the server residual is added to a delta that already
+contains it). Filled: correct design (EF on the client only). Crosses: no EF. (a) EuroSAT accuracy at day 7,
+(b) EuroSAT normalised AUC, (c) RESISC45 accuracy at day 7. Missing markers: wave 5 pending.}
 \label{fig:efcorr}
 \end{figure*}
 \tabfile{tab_F1}
 \tabfile{tab_F2}
 
+\section{Why window-aware scheduling behaves as it does (A1--A3)}
+\begin{figure*}[t]
+\centering\figfile[\textwidth]{fig05_mechanism}
+\caption{Exploratory mechanism ablations at 2.4\,kbps unless noted, $n=16$, preregistered error-feedback design.
+(a) Composition of the compression ladder (filled: 2.4\,kbps, open: 1.2\,kbps; bars: 95\% CI). (b) Share of
+transmissions sent at each compression level, by direction (hatched: top-$k$ levels). (c) Error feedback switched
+off for the top-20\% level and for window-aware scheduling; Fig.~\ref{fig:efcorr} adds the correct design.}
+\label{fig:mech}
+\end{figure*}
+\tabfile{tab_A1}
+\tabfile{tab_A2}
+\tabfile{tab_A3}
+\tabfile{tab_stability}
+
 \section{Link regime (B1--B3)}
 \begin{figure*}[t]
 \centering\figfile[\textwidth]{fig06_regime_map}
-\caption{(a) Accuracy at day 7 of each policy as the downlink rate sweeps from 1.2 to 9.6\,kbps. (b) The same at
-2.4\,kbps as the uplink/downlink ratio changes from 1/8 to 1, including the small linear head. Bands: 95\% CI, $n=16$.}
+\caption{Exploratory except the H7 contrast. (a) Accuracy at day 7 of each policy as the downlink rate sweeps from
+1.2 to 9.6\,kbps. (b) The same at 2.4\,kbps as the uplink/downlink ratio changes from 1/8 to 1, including the small
+linear head. Bands: 95\% CI, $n=16$, preregistered error-feedback design.}
 \label{fig:regime}
 \end{figure*}
+\tabfile{tab_E3}
 \tabfile{tab_B1}
 \tabfile{tab_B2}
 \tabfile{tab_B3}
@@ -87,25 +134,29 @@ normalised AUC, (c) RESISC45 accuracy at day 7.}
 \section{Fitting the model to the window}
 \begin{figure*}[t]
 \centering\figfile[\textwidth]{fig07_model_fits_window}
-\caption{Accuracy at day 7 against the fp32 size of one model update, per head family and size, without compression
-(crosses) and with window-aware scheduling (circles: preregistered ladder; diamonds: Pareto ladder). Vertical line:
-median uplink window capacity at 2.4\,kbps downlink and a 1:4 uplink ratio. (a) EuroSAT, (b) RESISC45.}
+\caption{Exploratory. Accuracy at day 7 against the fp32 size of one model update, per head family and size,
+without compression (crosses) and with window-aware scheduling (circles: preregistered ladder; diamonds: Pareto
+ladder). Point labels give actual parameter counts (nominal budgets 19.5k and 80k on EuroSAT, 25k on RESISC45).
+Vertical line and shaded region: updates up to the median uplink window capacity at 2.4\,kbps downlink and a 1:4
+uplink ratio. (a) EuroSAT, (b) RESISC45.}
 \label{fig:fits}
 \end{figure*}
 \tabfile{tab_E5c}
 
-\section{Robustness (C1--C4, E4)}
+\section{Robustness (C1--C4, E2, E4)}
 \begin{figure*}[t]
 \centering\figfile[\textwidth]{fig08_robustness}
-\caption{Exploratory robustness checks, $n=16$: (a) prediction error of the window length versus safety margin;
-(b) label skew, with fixed 8-bit added as a baseline; (c) constellation and ground-station geometry; (d) FedBuff
-buffer size and staleness weighting.}
+\caption{Exploratory robustness checks, $n=16$, preregistered error-feedback design: (a) prediction error of the
+window length versus safety margin; (b) label skew, with fixed 8-bit added as a baseline (top-20\% collapses
+because of the error-feedback defect); (c) constellation and ground-station geometry; (d) FedBuff buffer size and
+staleness weighting.}
 \label{fig:robust}
 \end{figure*}
 \begin{figure}[t]
 \centering\figfile{fig09_horizon_14d}
-\caption{Fourteen-day horizon (pass schedule regenerated for 14 days from the same TLE snapshot), $n=16$. The
-vertical line marks day 7, the horizon of the main experiments.}
+\caption{Exploratory. Fourteen-day horizon (pass schedule regenerated for 14 days from the same TLE snapshot),
+$n=16$, 6-h centred moving average (display only). The vertical line marks day 7, the horizon of the main
+experiments.}
 \label{fig:horizon}
 \end{figure}
 \tabfile{tab_C}
@@ -116,37 +167,15 @@ vertical line marks day 7, the horizon of the main experiments.}
 \section{Head families (negative result for the quantum-inspired head)}
 \begin{figure*}[t]
 \centering\figfile[\textwidth]{fig10_centralised_heads}
-\caption{Centralised accuracy of the four head families at matched parameter budgets on (a) EuroSAT and
-(b) RESISC45, and (c) a learning-rate sweep at the 19.5k budget, $n=16$, bars: 95\% CI.}
+\caption{Exploratory. Centralised accuracy of the four head families at matched parameter budgets on (a) EuroSAT
+and (b) RESISC45, and (c) a learning-rate sweep at the 19.5k budget, $n=16$, bars: 95\% CI.}
 \label{fig:central}
 \end{figure*}
 \tabfile{tab_E1}
 \tabfile{tab_E1b}
+\tabfile{tab_E1c}
 
 \section{Second dataset}
 \tabfile{tab_D}
-
-\section{Setting and reproducibility}
-\begin{figure*}[t]
-\centering\figfile[\textwidth]{fig01_harness}
-\caption{The open harness: public TLEs are propagated with SGP4 into a deterministic pass schedule; each pass
-gives a window capacity $C = r\,(d - 10\,\mathrm{s})/8$ per direction; the scheduler picks a compression level
-that fits, the codec encodes the update, and FedBuff aggregates asynchronously.}
-\label{fig:harness}
-\end{figure*}
-\begin{figure*}[t]
-\centering\figfile[\textwidth]{fig02_geometry}
-\caption{(a) Distribution of pass durations for the real Planet constellation and a Walker 4$\times$5 shell, four
-ground stations, 10$^\circ$ elevation mask, 7 days. (b) Empirical CDF of the uplink capacity of one pass at three
-rates, against the size of one QI-KAN update at three precisions.}
-\label{fig:geom}
-\end{figure*}
-\begin{figure}[t]
-\centering\figfile{fig11_seed_spread}
-\caption{Accuracy at day 7 of each seed (dots) and the mean (bar) for five policies at 2.4\,kbps. The harness is
-checked for cross-machine reproducibility with canary runs repeated on every notebook
-(\texttt{results/j/stats/determinism.json}).}
-\label{fig:seeds}
-\end{figure}
 
 \end{document}

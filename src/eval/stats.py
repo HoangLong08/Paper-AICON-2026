@@ -45,6 +45,36 @@ def cohens_dz(diff: np.ndarray) -> float:
     return float(d.mean() / sd) if sd > 0 else float("nan")
 
 
+def signed_rank_null_cdf(n: int) -> np.ndarray:
+    """CDF chính xác của W+ (không có số 0, không ties) dưới H0, w = 0..n(n+1)/2."""
+    M = n * (n + 1) // 2
+    c = np.zeros(M + 1, dtype=np.float64)
+    c[0] = 1.0
+    for r in range(1, n + 1):
+        c[r:] = c[r:] + c[:-r].copy()
+    return np.cumsum(c) / 2.0 ** n
+
+
+def hodges_lehmann(d: np.ndarray, alpha: float = 0.05) -> dict:
+    """Ước lượng Hodges–Lehmann (median của trung bình Walsh), đúng estimand của Wilcoxon
+    signed-rank, kèm CI chính xác từ phân phối null của W+ (bậc thống kê Walsh)."""
+    d = np.asarray(d, dtype=np.float64)
+    n = len(d)
+    if n < 2:
+        return {"hl": float("nan"), "hl_lo": float("nan"), "hl_hi": float("nan"), "hl_conf": float("nan")}
+    i, j = np.triu_indices(n)
+    walsh = np.sort((d[i] + d[j]) / 2.0)
+    M = len(walsh)
+    cdf = signed_rank_null_cdf(n)
+    below = np.nonzero(cdf <= alpha / 2)[0]
+    if not len(below):
+        return {"hl": float(np.median(walsh)), "hl_lo": float("nan"), "hl_hi": float("nan"), "hl_conf": float("nan")}
+    k = int(below[-1]) + 1                       # CI = [A_(k), A_(M-k+1)] (1-based)
+    conf = 1.0 - 2.0 * float(cdf[k - 1])
+    return {"hl": float(np.median(walsh)), "hl_lo": float(walsh[k - 1]), "hl_hi": float(walsh[M - k]),
+            "hl_conf": conf}
+
+
 def paired_test(a: np.ndarray, b: np.ndarray) -> dict:
     """Wilcoxon signed-rank hai phía cho `a - b`, kèm effect size và cảnh báo cỡ mẫu."""
     a, b = np.asarray(a, dtype=np.float64), np.asarray(b, dtype=np.float64)
@@ -68,6 +98,11 @@ def paired_test(a: np.ndarray, b: np.ndarray) -> dict:
         "p_floor_blocks_significance": bool(pmin > 0.05),
         "rank_biserial": rank_biserial(d),
         "cohens_dz": cohens_dz(d),
+        # Quy ước (báo trong bài): zero_method="wilcox" (bỏ cặp hiệu = 0), method mặc định SciPy
+        # (chính xác khi n ≤ 50 và không có ties/số 0, ngược lại xấp xỉ chuẩn).
+        "n_zero_diff": int(np.sum(d == 0)),
+        "n_tied_abs": int(len(d) - len(np.unique(np.abs(d)))),
+        **hodges_lehmann(d),
     }
 
 

@@ -191,12 +191,15 @@ def fig_geometry():
 
 # ----------------------------------------------------------------------------- F3 acc theo thời gian
 
-def best_fixed(rate: int) -> str | None:
+def best_fixed(rate: int):
+    """Mức cố định có mean acc@7d cao nhất trong MỌI mức đã chạy ở rate đó (q8, q4, q2 từ B1; top-k từ E3)."""
     best, bv = None, -1
-    for a in ("q8", "tk20", "tk10", "tk5", "tk2"):
-        r = cell("E3", f"{a}_r{rate}")
+    cands = [("E3", f"{a}_r{rate}", a) for a in ("q8", "tk20", "tk10", "tk5", "tk2")]
+    cands += [("B1", f"r{rate}_{a}", a) for a in ("q4", "q2")]
+    for g, t, a in cands:
+        r = cell(g, t)
         if r is not None and r.acc_final_mean > bv:
-            best, bv = a, r.acc_final_mean
+            best, bv = (g, t, a), r.acc_final_mean
     return best
 
 
@@ -206,10 +209,13 @@ def fig_time():
     handles = {}
     for ax, rate in zip(axs, rates):
         bf = best_fixed(rate)
-        for arm, role in (("none", "none"), ("perm", "perm"), (bf, "best"), ("wa", "wa")):
-            if arm is None:
-                continue
-            band = curve_band("E3", f"{arm}_r{rate}", smooth_h=6)
+        for arm, role in (("none", "none"), ("perm", "perm"), ("best", "best"), ("wa", "wa")):
+            if role == "best":
+                if bf is None:
+                    continue
+                band = curve_band(bf[0], bf[1], smooth_h=6)
+            else:
+                band = curve_band("E3", f"{arm}_r{rate}", smooth_h=6)
             if band is None:
                 continue
             t, mu, lo, hi, n = band
@@ -218,8 +224,9 @@ def fig_time():
             ax.fill_between(t, lo, hi, color=col, alpha=0.18, lw=0)
             (h,) = ax.plot(t, mu, color=col, ls=ls, lw=1.1)
             handles.setdefault(lab, h)
-        short_lv = {"q8": "8-bit", "tk20": "top-20% 8b", "tk10": "top-10% 4b", "tk5": "top-5% 4b", "tk2": "top-2% 4b"}
-        ax.set_title(f"{rate/1000:g} kbps" + (f" · best fixed: {short_lv[bf]}" if bf else ""), fontsize=7)
+        short_lv = {"q8": "8-bit", "q4": "4-bit", "q2": "2-bit", "tk20": "top-20% 8b", "tk10": "top-10% 4b",
+                    "tk5": "top-5% 4b", "tk2": "top-2% 4b"}
+        ax.set_title(f"{rate/1000:g} kbps" + (f" · best fixed: {short_lv[bf[2]]}" if bf else ""), fontsize=7)
         ax.set_xlim(0, 7)
         ax.set_ylim(0, 100)
         ax.set_xlabel("time (days)")
@@ -263,7 +270,8 @@ def fig_forest():
         ax.grid(axis="y", visible=False)
     axs[0].set_yticks(y, [ARM[a][0] for a in arms])
     fig.text(0.99, -0.14, "Paired over seeds 0–15 (n = 16); bars: bootstrap 95% CI; filled marker: $p_{\\mathrm{Holm}}$ < 0.05; "
-                          "arrows: |Δ| > 25 points (value printed).", ha="right", fontsize=6, color=INK2)
+                          "arrows (arm colour): |Δ| > 25 points (value printed). Top-k arms: server-side EF defect, Amendment 5.",
+             ha="right", fontsize=6, color=INK2)
     save(fig, "fig04_forest_R1")
 
 
@@ -323,7 +331,8 @@ def fig_mechanism():
             vals = np.array([bb[2].get(lv, 0.0) for bb in bars])
             if vals.sum() == 0:
                 continue
-            b.bar(xs, vals, bottom=bottom, color=lv_col[lv], width=0.72, edgecolor=SURF, lw=0.6, label=LV_LABEL[lv])
+            b.bar(xs, vals, bottom=bottom, color=lv_col[lv], width=0.72, edgecolor=SURF, lw=0.6, label=LV_LABEL[lv],
+                  hatch={"topk20_q8": "////", "topk10_q4": "\\\\\\\\", "topk5_q4": "xxxx", "topk2_q4": "...."}.get(lv))
             bottom += vals
         b.set_xticks(xs, [bb[1] for bb in bars], fontsize=6)
         for i in range(0, len(bars), 2):
@@ -402,7 +411,8 @@ def fig_regime():
     ratios = [0.125, 0.25, 0.5, 1.0]
     rl = {0.125: "0p125", 0.25: "0p25", 0.5: "0p5", 1.0: "1"}
     series = [("wa", None, "QI-KAN, " + ARM["wa"][0]), ("wa_ext", None, "QI-KAN, " + ARM["wa_ext"][0]),
-              ("q8", None, "QI-KAN, " + ARM["q8"][0]), ("none", "linear", "Linear head, no compression"),
+              ("q8", None, "QI-KAN, " + ARM["q8"][0]), ("q4", None, "QI-KAN, " + ARM["q4"][0]),
+              ("none", "linear", "Linear head, no compression"),
               ("wa_ext", "linear", "Linear head, window-aware (Pareto)")]
     for arm, fam, lab in series:
         xs, ys, lo, hi = [], [], [], []
@@ -581,7 +591,7 @@ def fig_robustness():
 def fig_horizon():
     fig, ax = plt.subplots(figsize=(COL_W, 2.5))
     for arm in ("none", "perm", "q4", "q8", "wa", "wa_ext"):
-        band = curve_band("C4", f"{arm}")
+        band = curve_band("C4", f"{arm}", smooth_h=6)
         if band is None:
             continue
         t, mu, lo, hi, n = band
@@ -623,7 +633,8 @@ def fig_central():
                         lw=1.0, capsize=1.5, label=lab, mec=SURF, mew=0.4)
         ax.set_xscale("log")
         lo_x, hi_x = ax.get_xlim()
-        tk = [t for t in (5, 10, 20, 50, 100, 200, 500) if lo_x <= t <= hi_x]
+        tk = [t for t in ((5, 10, 20, 50, 100, 200, 500) if lo_x <= 20 else (25, 50, 100, 200, 500))
+              if lo_x <= t <= hi_x]
         ax.set_xticks(tk, [str(t) for t in tk])
         ax.minorticks_off()
         ax.set_xlabel("trainable parameters (thousands, log)")
