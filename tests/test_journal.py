@@ -93,6 +93,37 @@ def test_extend_adds_only_new_jobs_without_repacking(tmp_path):
     assert "B" in plan["groups"] and len(plan["groups"]["B"]["cells"]) == 3
 
 
+def test_extend_fresh_seeds_reuses_cfg_but_adds_new_jobs_amendment7(tmp_path):
+    pj = _load("plan_journal")
+    base = tmp_path / "cfg"
+    base.mkdir()
+    (base / "a.yaml").write_text("group: F\nwave: 5\ncells:\n  - product: {ef: [client], arm: [wa, perm]}\n"
+                                 "seeds: [0, 1, 2]\n", encoding="utf-8")
+    plan = pj.build(base, workers=4, target_h=9.0)
+    old_jobs = set(plan["jobs"])
+    (base / "g.yaml").write_text("group: G\nwave: 6\ncells:\n  - product: {ef: [client], arm: [wa, perm]}\n"
+                                 "seeds: [16, 17, 18]\n", encoding="utf-8")
+    made = pj.extend(plan, base, ["g.yaml"], workers=4, target_h=9.0)
+    new = {r for s in made for r in plan["shards"][s]["jobs"]}
+    assert made and all(s.startswith("w6s") for s in made)
+    assert len(new) == 6 and not (new & old_jobs)
+    assert {int(r.rsplit("_s", 1)[1]) for r in new} == {16, 17, 18}
+    # cùng cfg_hash với nhóm F (chỉ khác seed)
+    assert {c["cfg_hash"] for c in plan["groups"]["G"]["cells"]} == {c["cfg_hash"] for c in plan["groups"]["F"]["cells"]}
+
+
+def test_cells_pair_does_not_pool_seeds_across_waves():
+    rs = _load("run_stats_journal")
+    rows = [{"cfg_hash": h, "seed": s, "acc_final": (0.9 if h == "a" else 0.5) + (0.3 if s >= 16 else 0.0) + 0.001 * s}
+            for h in ("a", "b") for s in range(32)]
+    C = rs.Cells(pd.DataFrame(rows))
+    t_old = C.pair("a", "b", "acc_final", list(range(16)))
+    t_new = C.pair("a", "b", "acc_final", list(range(16, 32)))
+    assert t_old["n"] == 16 and t_new["n"] == 16
+    assert set(t_old["seeds"]) == set(range(16)) and set(t_new["seeds"]) == set(range(16, 32))
+    assert len(C.series("a", "acc_final", list(range(16)))) == 16
+
+
 def test_margin_float_equals_suffix():
     a, b = build_scheduler("window_aware", "prereg", 0.1), build_scheduler("window_aware_m10")
     assert a.margin == b.margin == 0.1 and a.name == b.name

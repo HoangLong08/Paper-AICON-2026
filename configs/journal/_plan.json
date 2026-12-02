@@ -11000,6 +11000,408 @@
    "scheduler_up": null,
    "ladder_up": null,
    "ef": "client"
+  },
+  "0b5f96069292": {
+   "kind": "fl",
+   "features": "results/features/features_resnet18.npz",
+   "passes": "results/e0_orbit/passes_planet.csv",
+   "orbit_config": "configs/e0_orbit.yaml",
+   "gs_subset": [
+    "punta_arenas",
+    "svalbard"
+   ],
+   "n_clients": 20,
+   "days": 7,
+   "eval_every_s": 3600,
+   "family": "qikan",
+   "budget": 19500,
+   "n_freq": null,
+   "algo": "fedbuff",
+   "buffer_k": 4,
+   "server_lr": 1.0,
+   "staleness_weight": "sqrt",
+   "sync_min_frac": 0.8,
+   "prox_mu": 0.0,
+   "local_epochs": 2,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "batch_size": 64,
+   "partition": "dirichlet",
+   "alpha": 0.5,
+   "rate_down_bps": 2400,
+   "rate_up_ratio": 0.25,
+   "overhead_s": 10.0,
+   "duration_noise_s": 0.0,
+   "scheduler": "window_aware",
+   "ladder": "prereg",
+   "margin": 0.0,
+   "scheduler_up": null,
+   "ladder_up": null,
+   "ef": "client"
+  },
+  "43b9b0a6e1f6": {
+   "kind": "fl",
+   "features": "results/features/features_resnet18.npz",
+   "passes": "results/e0_orbit/passes_planet.csv",
+   "orbit_config": "configs/e0_orbit.yaml",
+   "gs_subset": [
+    "punta_arenas",
+    "svalbard"
+   ],
+   "n_clients": 20,
+   "days": 7,
+   "eval_every_s": 3600,
+   "family": "qikan",
+   "budget": 19500,
+   "n_freq": null,
+   "algo": "fedbuff",
+   "buffer_k": 4,
+   "server_lr": 1.0,
+   "staleness_weight": "sqrt",
+   "sync_min_frac": 0.8,
+   "prox_mu": 0.0,
+   "local_epochs": 2,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "batch_size": 64,
+   "partition": "dirichlet",
+   "alpha": 0.5,
+   "rate_down_bps": 2400,
+   "rate_up_ratio": 0.25,
+   "overhead_s": 10.0,
+   "duration_noise_s": 0.0,
+   "scheduler": "window_aware",
+   "ladder": "ext",
+   "margin": 0.0,
+   "scheduler_up": null,
+   "ladder_up": null,
+   "ef": "client"
+  },
+  "d51bfcfda977": {
+   "kind": "fl",
+   "features": "results/features/features_resnet18.npz",
+   "passes": "results/e0_orbit/passes_planet.csv",
+   "orbit_config": "configs/e0_orbit.yaml",
+   "gs_subset": [
+    "punta_arenas",
+    "svalbard"
+   ],
+   "n_clients": 20,
+   "days": 7,
+   "eval_every_s": 3600,
+   "family": "qikan",
+   "budget": 19500,
+   "n_freq": null,
+   "algo": "fedbuff",
+   "buffer_k": 4,
+   "server_lr": 1.0,
+   "staleness_weight": "sqrt",
+   "sync_min_frac": 0.8,
+   "prox_mu": 0.0,
+   "local_epochs": 2,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "batch_size": 64,
+   "partition": "dirichlet",
+   "alpha": 0.5,
+   "rate_down_bps": 2400,
+   "rate_up_ratio": 0.25,
+   "overhead_s": 10.0,
+   "duration_noise_s": 0.0,
+   "scheduler": "fixed_q4",
+   "ladder": "prereg",
+   "margin": 0.0,
+   "scheduler_up": null,
+   "ladder_up": null,
+   "ef": "client"
+  },
+  "c8131ec1fa1f": {
+   "kind": "fl",
+   "features": "results/features/features_resnet18.npz",
+   "passes": "results/e0_orbit/passes_planet.csv",
+   "orbit_config": "configs/e0_orbit.yaml",
+   "gs_subset": [
+    "punta_arenas",
+    "svalbard"
+   ],
+   "n_clients": 20,
+   "days": 7,
+   "eval_every_s": 3600,
+   "family": "qikan",
+   "budget": 19500,
+   "n_freq": null,
+   "algo": "fedbuff",
+   "buffer_k": 4,
+   "server_lr": 1.0,
+   "staleness_weight": "sqrt",
+   "sync_min_frac": 0.8,
+   "prox_mu": 0.0,
+   "local_epochs": 2,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "batch_size": 64,
+   "partition": "dirichlet",
+   "alpha": 0.5,
+   "rate_down_bps": 2400,
+   "rate_up_ratio": 0.25,
+   "overhead_s": 10.0,
+   "duration_noise_s": 0.0,
+   "scheduler": "fixed_q8",
+   "ladder": "prereg",
+   "margin": 0.0,
+   "scheduler_up": null,
+   "ladder_up": null,
+   "ef": "client"
+  },
+  "f2b782ab6e21": {
+   "kind": "fl",
+   "features": "results/features/features_resnet18.npz",
+   "passes": "results/e0_orbit/passes_planet.csv",
+   "orbit_config": "configs/e0_orbit.yaml",
+   "gs_subset": [
+    "svalbard"
+   ],
+   "n_clients": 20,
+   "days": 7,
+   "eval_every_s": 3600,
+   "family": "qikan",
+   "budget": 19500,
+   "n_freq": null,
+   "algo": "fedbuff",
+   "buffer_k": 4,
+   "server_lr": 1.0,
+   "staleness_weight": "sqrt",
+   "sync_min_frac": 0.8,
+   "prox_mu": 0.0,
+   "local_epochs": 2,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "batch_size": 64,
+   "partition": "dirichlet",
+   "alpha": 0.5,
+   "rate_down_bps": 2400,
+   "rate_up_ratio": 0.25,
+   "overhead_s": 10.0,
+   "duration_noise_s": 0.0,
+   "scheduler": "fixed_topk20_q8",
+   "ladder": "prereg",
+   "margin": 0.0,
+   "scheduler_up": null,
+   "ladder_up": null,
+   "ef": "none"
+  },
+  "11e66a5a9edd": {
+   "kind": "fl",
+   "features": "results/features/features_resnet18.npz",
+   "passes": "results/e0_orbit/passes_planet.csv",
+   "orbit_config": "configs/e0_orbit.yaml",
+   "gs_subset": [
+    "punta_arenas",
+    "svalbard"
+   ],
+   "n_clients": 20,
+   "days": 7,
+   "eval_every_s": 3600,
+   "family": "qikan",
+   "budget": 19500,
+   "n_freq": null,
+   "algo": "fedbuff",
+   "buffer_k": 4,
+   "server_lr": 1.0,
+   "staleness_weight": "sqrt",
+   "sync_min_frac": 0.8,
+   "prox_mu": 0.0,
+   "local_epochs": 2,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "batch_size": 64,
+   "partition": "dirichlet",
+   "alpha": 0.5,
+   "rate_down_bps": 2400,
+   "rate_up_ratio": 0.25,
+   "overhead_s": 10.0,
+   "duration_noise_s": 0.0,
+   "scheduler": "fixed_topk20_q8",
+   "ladder": "prereg",
+   "margin": 0.0,
+   "scheduler_up": null,
+   "ladder_up": null,
+   "ef": "none"
+  },
+  "792330b95746": {
+   "kind": "fl",
+   "features": "results/features/features_resnet18.npz",
+   "passes": "results/e0_orbit/passes_planet.csv",
+   "orbit_config": "configs/e0_orbit.yaml",
+   "gs_subset": null,
+   "n_clients": 20,
+   "days": 7,
+   "eval_every_s": 3600,
+   "family": "qikan",
+   "budget": 19500,
+   "n_freq": null,
+   "algo": "fedbuff",
+   "buffer_k": 4,
+   "server_lr": 1.0,
+   "staleness_weight": "sqrt",
+   "sync_min_frac": 0.8,
+   "prox_mu": 0.0,
+   "local_epochs": 2,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "batch_size": 64,
+   "partition": "dirichlet",
+   "alpha": 0.5,
+   "rate_down_bps": 2400,
+   "rate_up_ratio": 0.125,
+   "overhead_s": 10.0,
+   "duration_noise_s": 0.0,
+   "scheduler": "window_aware",
+   "ladder": "prereg",
+   "margin": 0.0,
+   "scheduler_up": null,
+   "ladder_up": null,
+   "ef": "client"
+  },
+  "5d598c822371": {
+   "kind": "fl",
+   "features": "results/features/features_resnet18.npz",
+   "passes": "results/e0_orbit/passes_planet.csv",
+   "orbit_config": "configs/e0_orbit.yaml",
+   "gs_subset": null,
+   "n_clients": 20,
+   "days": 7,
+   "eval_every_s": 3600,
+   "family": "qikan",
+   "budget": 19500,
+   "n_freq": null,
+   "algo": "fedbuff",
+   "buffer_k": 4,
+   "server_lr": 1.0,
+   "staleness_weight": "sqrt",
+   "sync_min_frac": 0.8,
+   "prox_mu": 0.0,
+   "local_epochs": 2,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "batch_size": 64,
+   "partition": "dirichlet",
+   "alpha": 0.5,
+   "rate_down_bps": 2400,
+   "rate_up_ratio": 0.125,
+   "overhead_s": 10.0,
+   "duration_noise_s": 0.0,
+   "scheduler": "window_aware",
+   "ladder": "ext",
+   "margin": 0.0,
+   "scheduler_up": null,
+   "ladder_up": null,
+   "ef": "client"
+  },
+  "291777748047": {
+   "kind": "fl",
+   "features": "results/features/features_resnet18.npz",
+   "passes": "results/e0_orbit/passes_planet.csv",
+   "orbit_config": "configs/e0_orbit.yaml",
+   "gs_subset": null,
+   "n_clients": 20,
+   "days": 7,
+   "eval_every_s": 3600,
+   "family": "qikan",
+   "budget": 19500,
+   "n_freq": null,
+   "algo": "fedbuff",
+   "buffer_k": 4,
+   "server_lr": 1.0,
+   "staleness_weight": "sqrt",
+   "sync_min_frac": 0.8,
+   "prox_mu": 0.0,
+   "local_epochs": 2,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "batch_size": 64,
+   "partition": "dirichlet",
+   "alpha": 0.5,
+   "rate_down_bps": 2400,
+   "rate_up_ratio": 0.125,
+   "overhead_s": 10.0,
+   "duration_noise_s": 0.0,
+   "scheduler": "fixed_q4",
+   "ladder": "prereg",
+   "margin": 0.0,
+   "scheduler_up": null,
+   "ladder_up": null,
+   "ef": "client"
+  },
+  "e38fde03c9ea": {
+   "kind": "fl",
+   "features": "results/features/features_resnet18.npz",
+   "passes": "results/e0_orbit/passes_planet.csv",
+   "orbit_config": "configs/e0_orbit.yaml",
+   "gs_subset": null,
+   "n_clients": 20,
+   "days": 7,
+   "eval_every_s": 3600,
+   "family": "qikan",
+   "budget": 19500,
+   "n_freq": null,
+   "algo": "fedbuff",
+   "buffer_k": 4,
+   "server_lr": 1.0,
+   "staleness_weight": "sqrt",
+   "sync_min_frac": 0.8,
+   "prox_mu": 0.0,
+   "local_epochs": 2,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "batch_size": 64,
+   "partition": "dirichlet",
+   "alpha": 0.5,
+   "rate_down_bps": 2400,
+   "rate_up_ratio": 0.125,
+   "overhead_s": 10.0,
+   "duration_noise_s": 0.0,
+   "scheduler": "fixed_q8",
+   "ladder": "prereg",
+   "margin": 0.0,
+   "scheduler_up": null,
+   "ladder_up": null,
+   "ef": "client"
+  },
+  "55ed6380ed1c": {
+   "kind": "fl",
+   "features": "results/features/features_resnet18.npz",
+   "passes": "results/e0_orbit/passes_planet.csv",
+   "orbit_config": "configs/e0_orbit.yaml",
+   "gs_subset": null,
+   "n_clients": 20,
+   "days": 7,
+   "eval_every_s": 3600,
+   "family": "qikan",
+   "budget": 19500,
+   "n_freq": null,
+   "algo": "fedbuff",
+   "buffer_k": 4,
+   "server_lr": 1.0,
+   "staleness_weight": "sqrt",
+   "sync_min_frac": 0.8,
+   "prox_mu": 0.0,
+   "local_epochs": 2,
+   "lr": 0.001,
+   "weight_decay": 0.0,
+   "batch_size": 64,
+   "partition": "dirichlet",
+   "alpha": 0.5,
+   "rate_down_bps": 2400,
+   "rate_up_ratio": 0.125,
+   "overhead_s": 10.0,
+   "duration_noise_s": 0.0,
+   "scheduler": "fixed_topk20_q8",
+   "ladder": "prereg",
+   "margin": 0.0,
+   "scheduler_up": null,
+   "ladder_up": null,
+   "ef": "none"
   }
  },
  "jobs": {
@@ -81996,6 +82398,6246 @@
    ],
    "wave": 5,
    "est_s": 168.1
+  },
+  "056349430c99_s16": {
+   "rid": "056349430c99_s16",
+   "cfg_hash": "056349430c99",
+   "seed": 16,
+   "tags": [
+    "efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "056349430c99_s17": {
+   "rid": "056349430c99_s17",
+   "cfg_hash": "056349430c99",
+   "seed": 17,
+   "tags": [
+    "efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "056349430c99_s18": {
+   "rid": "056349430c99_s18",
+   "cfg_hash": "056349430c99",
+   "seed": 18,
+   "tags": [
+    "efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "056349430c99_s19": {
+   "rid": "056349430c99_s19",
+   "cfg_hash": "056349430c99",
+   "seed": 19,
+   "tags": [
+    "efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "056349430c99_s20": {
+   "rid": "056349430c99_s20",
+   "cfg_hash": "056349430c99",
+   "seed": 20,
+   "tags": [
+    "efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "056349430c99_s21": {
+   "rid": "056349430c99_s21",
+   "cfg_hash": "056349430c99",
+   "seed": 21,
+   "tags": [
+    "efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "056349430c99_s22": {
+   "rid": "056349430c99_s22",
+   "cfg_hash": "056349430c99",
+   "seed": 22,
+   "tags": [
+    "efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "056349430c99_s23": {
+   "rid": "056349430c99_s23",
+   "cfg_hash": "056349430c99",
+   "seed": 23,
+   "tags": [
+    "efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "056349430c99_s24": {
+   "rid": "056349430c99_s24",
+   "cfg_hash": "056349430c99",
+   "seed": 24,
+   "tags": [
+    "efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "056349430c99_s25": {
+   "rid": "056349430c99_s25",
+   "cfg_hash": "056349430c99",
+   "seed": 25,
+   "tags": [
+    "efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "056349430c99_s26": {
+   "rid": "056349430c99_s26",
+   "cfg_hash": "056349430c99",
+   "seed": 26,
+   "tags": [
+    "efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "056349430c99_s27": {
+   "rid": "056349430c99_s27",
+   "cfg_hash": "056349430c99",
+   "seed": 27,
+   "tags": [
+    "efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "056349430c99_s28": {
+   "rid": "056349430c99_s28",
+   "cfg_hash": "056349430c99",
+   "seed": 28,
+   "tags": [
+    "efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "056349430c99_s29": {
+   "rid": "056349430c99_s29",
+   "cfg_hash": "056349430c99",
+   "seed": 29,
+   "tags": [
+    "efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "056349430c99_s30": {
+   "rid": "056349430c99_s30",
+   "cfg_hash": "056349430c99",
+   "seed": 30,
+   "tags": [
+    "efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "056349430c99_s31": {
+   "rid": "056349430c99_s31",
+   "cfg_hash": "056349430c99",
+   "seed": 31,
+   "tags": [
+    "efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "525923a8fe14_s16": {
+   "rid": "525923a8fe14_s16",
+   "cfg_hash": "525923a8fe14",
+   "seed": 16,
+   "tags": [
+    "efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "525923a8fe14_s17": {
+   "rid": "525923a8fe14_s17",
+   "cfg_hash": "525923a8fe14",
+   "seed": 17,
+   "tags": [
+    "efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "525923a8fe14_s18": {
+   "rid": "525923a8fe14_s18",
+   "cfg_hash": "525923a8fe14",
+   "seed": 18,
+   "tags": [
+    "efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "525923a8fe14_s19": {
+   "rid": "525923a8fe14_s19",
+   "cfg_hash": "525923a8fe14",
+   "seed": 19,
+   "tags": [
+    "efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "525923a8fe14_s20": {
+   "rid": "525923a8fe14_s20",
+   "cfg_hash": "525923a8fe14",
+   "seed": 20,
+   "tags": [
+    "efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "525923a8fe14_s21": {
+   "rid": "525923a8fe14_s21",
+   "cfg_hash": "525923a8fe14",
+   "seed": 21,
+   "tags": [
+    "efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "525923a8fe14_s22": {
+   "rid": "525923a8fe14_s22",
+   "cfg_hash": "525923a8fe14",
+   "seed": 22,
+   "tags": [
+    "efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "525923a8fe14_s23": {
+   "rid": "525923a8fe14_s23",
+   "cfg_hash": "525923a8fe14",
+   "seed": 23,
+   "tags": [
+    "efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "525923a8fe14_s24": {
+   "rid": "525923a8fe14_s24",
+   "cfg_hash": "525923a8fe14",
+   "seed": 24,
+   "tags": [
+    "efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "525923a8fe14_s25": {
+   "rid": "525923a8fe14_s25",
+   "cfg_hash": "525923a8fe14",
+   "seed": 25,
+   "tags": [
+    "efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "525923a8fe14_s26": {
+   "rid": "525923a8fe14_s26",
+   "cfg_hash": "525923a8fe14",
+   "seed": 26,
+   "tags": [
+    "efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "525923a8fe14_s27": {
+   "rid": "525923a8fe14_s27",
+   "cfg_hash": "525923a8fe14",
+   "seed": 27,
+   "tags": [
+    "efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "525923a8fe14_s28": {
+   "rid": "525923a8fe14_s28",
+   "cfg_hash": "525923a8fe14",
+   "seed": 28,
+   "tags": [
+    "efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "525923a8fe14_s29": {
+   "rid": "525923a8fe14_s29",
+   "cfg_hash": "525923a8fe14",
+   "seed": 29,
+   "tags": [
+    "efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "525923a8fe14_s30": {
+   "rid": "525923a8fe14_s30",
+   "cfg_hash": "525923a8fe14",
+   "seed": 30,
+   "tags": [
+    "efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "525923a8fe14_s31": {
+   "rid": "525923a8fe14_s31",
+   "cfg_hash": "525923a8fe14",
+   "seed": 31,
+   "tags": [
+    "efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "896cc5bc1de0_s16": {
+   "rid": "896cc5bc1de0_s16",
+   "cfg_hash": "896cc5bc1de0",
+   "seed": 16,
+   "tags": [
+    "efclient_perm"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 697.3
+  },
+  "896cc5bc1de0_s17": {
+   "rid": "896cc5bc1de0_s17",
+   "cfg_hash": "896cc5bc1de0",
+   "seed": 17,
+   "tags": [
+    "efclient_perm"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 697.3
+  },
+  "896cc5bc1de0_s18": {
+   "rid": "896cc5bc1de0_s18",
+   "cfg_hash": "896cc5bc1de0",
+   "seed": 18,
+   "tags": [
+    "efclient_perm"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 697.3
+  },
+  "896cc5bc1de0_s19": {
+   "rid": "896cc5bc1de0_s19",
+   "cfg_hash": "896cc5bc1de0",
+   "seed": 19,
+   "tags": [
+    "efclient_perm"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 697.3
+  },
+  "896cc5bc1de0_s20": {
+   "rid": "896cc5bc1de0_s20",
+   "cfg_hash": "896cc5bc1de0",
+   "seed": 20,
+   "tags": [
+    "efclient_perm"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 697.3
+  },
+  "896cc5bc1de0_s21": {
+   "rid": "896cc5bc1de0_s21",
+   "cfg_hash": "896cc5bc1de0",
+   "seed": 21,
+   "tags": [
+    "efclient_perm"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 697.3
+  },
+  "896cc5bc1de0_s22": {
+   "rid": "896cc5bc1de0_s22",
+   "cfg_hash": "896cc5bc1de0",
+   "seed": 22,
+   "tags": [
+    "efclient_perm"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 697.3
+  },
+  "896cc5bc1de0_s23": {
+   "rid": "896cc5bc1de0_s23",
+   "cfg_hash": "896cc5bc1de0",
+   "seed": 23,
+   "tags": [
+    "efclient_perm"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 697.3
+  },
+  "896cc5bc1de0_s24": {
+   "rid": "896cc5bc1de0_s24",
+   "cfg_hash": "896cc5bc1de0",
+   "seed": 24,
+   "tags": [
+    "efclient_perm"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 697.3
+  },
+  "896cc5bc1de0_s25": {
+   "rid": "896cc5bc1de0_s25",
+   "cfg_hash": "896cc5bc1de0",
+   "seed": 25,
+   "tags": [
+    "efclient_perm"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 697.3
+  },
+  "896cc5bc1de0_s26": {
+   "rid": "896cc5bc1de0_s26",
+   "cfg_hash": "896cc5bc1de0",
+   "seed": 26,
+   "tags": [
+    "efclient_perm"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 697.3
+  },
+  "896cc5bc1de0_s27": {
+   "rid": "896cc5bc1de0_s27",
+   "cfg_hash": "896cc5bc1de0",
+   "seed": 27,
+   "tags": [
+    "efclient_perm"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 697.3
+  },
+  "896cc5bc1de0_s28": {
+   "rid": "896cc5bc1de0_s28",
+   "cfg_hash": "896cc5bc1de0",
+   "seed": 28,
+   "tags": [
+    "efclient_perm"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 697.3
+  },
+  "896cc5bc1de0_s29": {
+   "rid": "896cc5bc1de0_s29",
+   "cfg_hash": "896cc5bc1de0",
+   "seed": 29,
+   "tags": [
+    "efclient_perm"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 697.3
+  },
+  "896cc5bc1de0_s30": {
+   "rid": "896cc5bc1de0_s30",
+   "cfg_hash": "896cc5bc1de0",
+   "seed": 30,
+   "tags": [
+    "efclient_perm"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 697.3
+  },
+  "896cc5bc1de0_s31": {
+   "rid": "896cc5bc1de0_s31",
+   "cfg_hash": "896cc5bc1de0",
+   "seed": 31,
+   "tags": [
+    "efclient_perm"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 697.3
+  },
+  "a46147669ed7_s16": {
+   "rid": "a46147669ed7_s16",
+   "cfg_hash": "a46147669ed7",
+   "seed": 16,
+   "tags": [
+    "efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "a46147669ed7_s17": {
+   "rid": "a46147669ed7_s17",
+   "cfg_hash": "a46147669ed7",
+   "seed": 17,
+   "tags": [
+    "efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "a46147669ed7_s18": {
+   "rid": "a46147669ed7_s18",
+   "cfg_hash": "a46147669ed7",
+   "seed": 18,
+   "tags": [
+    "efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "a46147669ed7_s19": {
+   "rid": "a46147669ed7_s19",
+   "cfg_hash": "a46147669ed7",
+   "seed": 19,
+   "tags": [
+    "efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "a46147669ed7_s20": {
+   "rid": "a46147669ed7_s20",
+   "cfg_hash": "a46147669ed7",
+   "seed": 20,
+   "tags": [
+    "efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "a46147669ed7_s21": {
+   "rid": "a46147669ed7_s21",
+   "cfg_hash": "a46147669ed7",
+   "seed": 21,
+   "tags": [
+    "efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "a46147669ed7_s22": {
+   "rid": "a46147669ed7_s22",
+   "cfg_hash": "a46147669ed7",
+   "seed": 22,
+   "tags": [
+    "efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "a46147669ed7_s23": {
+   "rid": "a46147669ed7_s23",
+   "cfg_hash": "a46147669ed7",
+   "seed": 23,
+   "tags": [
+    "efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "a46147669ed7_s24": {
+   "rid": "a46147669ed7_s24",
+   "cfg_hash": "a46147669ed7",
+   "seed": 24,
+   "tags": [
+    "efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "a46147669ed7_s25": {
+   "rid": "a46147669ed7_s25",
+   "cfg_hash": "a46147669ed7",
+   "seed": 25,
+   "tags": [
+    "efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "a46147669ed7_s26": {
+   "rid": "a46147669ed7_s26",
+   "cfg_hash": "a46147669ed7",
+   "seed": 26,
+   "tags": [
+    "efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "a46147669ed7_s27": {
+   "rid": "a46147669ed7_s27",
+   "cfg_hash": "a46147669ed7",
+   "seed": 27,
+   "tags": [
+    "efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "a46147669ed7_s28": {
+   "rid": "a46147669ed7_s28",
+   "cfg_hash": "a46147669ed7",
+   "seed": 28,
+   "tags": [
+    "efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "a46147669ed7_s29": {
+   "rid": "a46147669ed7_s29",
+   "cfg_hash": "a46147669ed7",
+   "seed": 29,
+   "tags": [
+    "efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "a46147669ed7_s30": {
+   "rid": "a46147669ed7_s30",
+   "cfg_hash": "a46147669ed7",
+   "seed": 30,
+   "tags": [
+    "efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "a46147669ed7_s31": {
+   "rid": "a46147669ed7_s31",
+   "cfg_hash": "a46147669ed7",
+   "seed": 31,
+   "tags": [
+    "efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "8e0a9084fd94_s16": {
+   "rid": "8e0a9084fd94_s16",
+   "cfg_hash": "8e0a9084fd94",
+   "seed": 16,
+   "tags": [
+    "efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "8e0a9084fd94_s17": {
+   "rid": "8e0a9084fd94_s17",
+   "cfg_hash": "8e0a9084fd94",
+   "seed": 17,
+   "tags": [
+    "efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "8e0a9084fd94_s18": {
+   "rid": "8e0a9084fd94_s18",
+   "cfg_hash": "8e0a9084fd94",
+   "seed": 18,
+   "tags": [
+    "efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "8e0a9084fd94_s19": {
+   "rid": "8e0a9084fd94_s19",
+   "cfg_hash": "8e0a9084fd94",
+   "seed": 19,
+   "tags": [
+    "efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "8e0a9084fd94_s20": {
+   "rid": "8e0a9084fd94_s20",
+   "cfg_hash": "8e0a9084fd94",
+   "seed": 20,
+   "tags": [
+    "efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "8e0a9084fd94_s21": {
+   "rid": "8e0a9084fd94_s21",
+   "cfg_hash": "8e0a9084fd94",
+   "seed": 21,
+   "tags": [
+    "efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "8e0a9084fd94_s22": {
+   "rid": "8e0a9084fd94_s22",
+   "cfg_hash": "8e0a9084fd94",
+   "seed": 22,
+   "tags": [
+    "efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "8e0a9084fd94_s23": {
+   "rid": "8e0a9084fd94_s23",
+   "cfg_hash": "8e0a9084fd94",
+   "seed": 23,
+   "tags": [
+    "efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "8e0a9084fd94_s24": {
+   "rid": "8e0a9084fd94_s24",
+   "cfg_hash": "8e0a9084fd94",
+   "seed": 24,
+   "tags": [
+    "efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "8e0a9084fd94_s25": {
+   "rid": "8e0a9084fd94_s25",
+   "cfg_hash": "8e0a9084fd94",
+   "seed": 25,
+   "tags": [
+    "efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "8e0a9084fd94_s26": {
+   "rid": "8e0a9084fd94_s26",
+   "cfg_hash": "8e0a9084fd94",
+   "seed": 26,
+   "tags": [
+    "efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "8e0a9084fd94_s27": {
+   "rid": "8e0a9084fd94_s27",
+   "cfg_hash": "8e0a9084fd94",
+   "seed": 27,
+   "tags": [
+    "efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "8e0a9084fd94_s28": {
+   "rid": "8e0a9084fd94_s28",
+   "cfg_hash": "8e0a9084fd94",
+   "seed": 28,
+   "tags": [
+    "efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "8e0a9084fd94_s29": {
+   "rid": "8e0a9084fd94_s29",
+   "cfg_hash": "8e0a9084fd94",
+   "seed": 29,
+   "tags": [
+    "efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "8e0a9084fd94_s30": {
+   "rid": "8e0a9084fd94_s30",
+   "cfg_hash": "8e0a9084fd94",
+   "seed": 30,
+   "tags": [
+    "efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "8e0a9084fd94_s31": {
+   "rid": "8e0a9084fd94_s31",
+   "cfg_hash": "8e0a9084fd94",
+   "seed": 31,
+   "tags": [
+    "efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4ed292c5b090_s16": {
+   "rid": "4ed292c5b090_s16",
+   "cfg_hash": "4ed292c5b090",
+   "seed": 16,
+   "tags": [
+    "efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4ed292c5b090_s17": {
+   "rid": "4ed292c5b090_s17",
+   "cfg_hash": "4ed292c5b090",
+   "seed": 17,
+   "tags": [
+    "efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4ed292c5b090_s18": {
+   "rid": "4ed292c5b090_s18",
+   "cfg_hash": "4ed292c5b090",
+   "seed": 18,
+   "tags": [
+    "efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4ed292c5b090_s19": {
+   "rid": "4ed292c5b090_s19",
+   "cfg_hash": "4ed292c5b090",
+   "seed": 19,
+   "tags": [
+    "efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4ed292c5b090_s20": {
+   "rid": "4ed292c5b090_s20",
+   "cfg_hash": "4ed292c5b090",
+   "seed": 20,
+   "tags": [
+    "efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4ed292c5b090_s21": {
+   "rid": "4ed292c5b090_s21",
+   "cfg_hash": "4ed292c5b090",
+   "seed": 21,
+   "tags": [
+    "efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4ed292c5b090_s22": {
+   "rid": "4ed292c5b090_s22",
+   "cfg_hash": "4ed292c5b090",
+   "seed": 22,
+   "tags": [
+    "efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4ed292c5b090_s23": {
+   "rid": "4ed292c5b090_s23",
+   "cfg_hash": "4ed292c5b090",
+   "seed": 23,
+   "tags": [
+    "efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4ed292c5b090_s24": {
+   "rid": "4ed292c5b090_s24",
+   "cfg_hash": "4ed292c5b090",
+   "seed": 24,
+   "tags": [
+    "efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4ed292c5b090_s25": {
+   "rid": "4ed292c5b090_s25",
+   "cfg_hash": "4ed292c5b090",
+   "seed": 25,
+   "tags": [
+    "efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4ed292c5b090_s26": {
+   "rid": "4ed292c5b090_s26",
+   "cfg_hash": "4ed292c5b090",
+   "seed": 26,
+   "tags": [
+    "efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4ed292c5b090_s27": {
+   "rid": "4ed292c5b090_s27",
+   "cfg_hash": "4ed292c5b090",
+   "seed": 27,
+   "tags": [
+    "efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4ed292c5b090_s28": {
+   "rid": "4ed292c5b090_s28",
+   "cfg_hash": "4ed292c5b090",
+   "seed": 28,
+   "tags": [
+    "efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4ed292c5b090_s29": {
+   "rid": "4ed292c5b090_s29",
+   "cfg_hash": "4ed292c5b090",
+   "seed": 29,
+   "tags": [
+    "efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4ed292c5b090_s30": {
+   "rid": "4ed292c5b090_s30",
+   "cfg_hash": "4ed292c5b090",
+   "seed": 30,
+   "tags": [
+    "efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4ed292c5b090_s31": {
+   "rid": "4ed292c5b090_s31",
+   "cfg_hash": "4ed292c5b090",
+   "seed": 31,
+   "tags": [
+    "efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "56e5026ef38d_s16": {
+   "rid": "56e5026ef38d_s16",
+   "cfg_hash": "56e5026ef38d",
+   "seed": 16,
+   "tags": [
+    "gssvalbard_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "56e5026ef38d_s17": {
+   "rid": "56e5026ef38d_s17",
+   "cfg_hash": "56e5026ef38d",
+   "seed": 17,
+   "tags": [
+    "gssvalbard_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "56e5026ef38d_s18": {
+   "rid": "56e5026ef38d_s18",
+   "cfg_hash": "56e5026ef38d",
+   "seed": 18,
+   "tags": [
+    "gssvalbard_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "56e5026ef38d_s19": {
+   "rid": "56e5026ef38d_s19",
+   "cfg_hash": "56e5026ef38d",
+   "seed": 19,
+   "tags": [
+    "gssvalbard_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "56e5026ef38d_s20": {
+   "rid": "56e5026ef38d_s20",
+   "cfg_hash": "56e5026ef38d",
+   "seed": 20,
+   "tags": [
+    "gssvalbard_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "56e5026ef38d_s21": {
+   "rid": "56e5026ef38d_s21",
+   "cfg_hash": "56e5026ef38d",
+   "seed": 21,
+   "tags": [
+    "gssvalbard_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "56e5026ef38d_s22": {
+   "rid": "56e5026ef38d_s22",
+   "cfg_hash": "56e5026ef38d",
+   "seed": 22,
+   "tags": [
+    "gssvalbard_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "56e5026ef38d_s23": {
+   "rid": "56e5026ef38d_s23",
+   "cfg_hash": "56e5026ef38d",
+   "seed": 23,
+   "tags": [
+    "gssvalbard_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "56e5026ef38d_s24": {
+   "rid": "56e5026ef38d_s24",
+   "cfg_hash": "56e5026ef38d",
+   "seed": 24,
+   "tags": [
+    "gssvalbard_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "56e5026ef38d_s25": {
+   "rid": "56e5026ef38d_s25",
+   "cfg_hash": "56e5026ef38d",
+   "seed": 25,
+   "tags": [
+    "gssvalbard_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "56e5026ef38d_s26": {
+   "rid": "56e5026ef38d_s26",
+   "cfg_hash": "56e5026ef38d",
+   "seed": 26,
+   "tags": [
+    "gssvalbard_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "56e5026ef38d_s27": {
+   "rid": "56e5026ef38d_s27",
+   "cfg_hash": "56e5026ef38d",
+   "seed": 27,
+   "tags": [
+    "gssvalbard_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "56e5026ef38d_s28": {
+   "rid": "56e5026ef38d_s28",
+   "cfg_hash": "56e5026ef38d",
+   "seed": 28,
+   "tags": [
+    "gssvalbard_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "56e5026ef38d_s29": {
+   "rid": "56e5026ef38d_s29",
+   "cfg_hash": "56e5026ef38d",
+   "seed": 29,
+   "tags": [
+    "gssvalbard_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "56e5026ef38d_s30": {
+   "rid": "56e5026ef38d_s30",
+   "cfg_hash": "56e5026ef38d",
+   "seed": 30,
+   "tags": [
+    "gssvalbard_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "56e5026ef38d_s31": {
+   "rid": "56e5026ef38d_s31",
+   "cfg_hash": "56e5026ef38d",
+   "seed": 31,
+   "tags": [
+    "gssvalbard_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "ef379fb32043_s16": {
+   "rid": "ef379fb32043_s16",
+   "cfg_hash": "ef379fb32043",
+   "seed": 16,
+   "tags": [
+    "gssvalbard_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "ef379fb32043_s17": {
+   "rid": "ef379fb32043_s17",
+   "cfg_hash": "ef379fb32043",
+   "seed": 17,
+   "tags": [
+    "gssvalbard_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "ef379fb32043_s18": {
+   "rid": "ef379fb32043_s18",
+   "cfg_hash": "ef379fb32043",
+   "seed": 18,
+   "tags": [
+    "gssvalbard_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "ef379fb32043_s19": {
+   "rid": "ef379fb32043_s19",
+   "cfg_hash": "ef379fb32043",
+   "seed": 19,
+   "tags": [
+    "gssvalbard_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "ef379fb32043_s20": {
+   "rid": "ef379fb32043_s20",
+   "cfg_hash": "ef379fb32043",
+   "seed": 20,
+   "tags": [
+    "gssvalbard_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "ef379fb32043_s21": {
+   "rid": "ef379fb32043_s21",
+   "cfg_hash": "ef379fb32043",
+   "seed": 21,
+   "tags": [
+    "gssvalbard_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "ef379fb32043_s22": {
+   "rid": "ef379fb32043_s22",
+   "cfg_hash": "ef379fb32043",
+   "seed": 22,
+   "tags": [
+    "gssvalbard_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "ef379fb32043_s23": {
+   "rid": "ef379fb32043_s23",
+   "cfg_hash": "ef379fb32043",
+   "seed": 23,
+   "tags": [
+    "gssvalbard_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "ef379fb32043_s24": {
+   "rid": "ef379fb32043_s24",
+   "cfg_hash": "ef379fb32043",
+   "seed": 24,
+   "tags": [
+    "gssvalbard_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "ef379fb32043_s25": {
+   "rid": "ef379fb32043_s25",
+   "cfg_hash": "ef379fb32043",
+   "seed": 25,
+   "tags": [
+    "gssvalbard_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "ef379fb32043_s26": {
+   "rid": "ef379fb32043_s26",
+   "cfg_hash": "ef379fb32043",
+   "seed": 26,
+   "tags": [
+    "gssvalbard_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "ef379fb32043_s27": {
+   "rid": "ef379fb32043_s27",
+   "cfg_hash": "ef379fb32043",
+   "seed": 27,
+   "tags": [
+    "gssvalbard_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "ef379fb32043_s28": {
+   "rid": "ef379fb32043_s28",
+   "cfg_hash": "ef379fb32043",
+   "seed": 28,
+   "tags": [
+    "gssvalbard_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "ef379fb32043_s29": {
+   "rid": "ef379fb32043_s29",
+   "cfg_hash": "ef379fb32043",
+   "seed": 29,
+   "tags": [
+    "gssvalbard_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "ef379fb32043_s30": {
+   "rid": "ef379fb32043_s30",
+   "cfg_hash": "ef379fb32043",
+   "seed": 30,
+   "tags": [
+    "gssvalbard_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "ef379fb32043_s31": {
+   "rid": "ef379fb32043_s31",
+   "cfg_hash": "ef379fb32043",
+   "seed": 31,
+   "tags": [
+    "gssvalbard_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "1fa94d233cc3_s16": {
+   "rid": "1fa94d233cc3_s16",
+   "cfg_hash": "1fa94d233cc3",
+   "seed": 16,
+   "tags": [
+    "gssvalbard_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "1fa94d233cc3_s17": {
+   "rid": "1fa94d233cc3_s17",
+   "cfg_hash": "1fa94d233cc3",
+   "seed": 17,
+   "tags": [
+    "gssvalbard_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "1fa94d233cc3_s18": {
+   "rid": "1fa94d233cc3_s18",
+   "cfg_hash": "1fa94d233cc3",
+   "seed": 18,
+   "tags": [
+    "gssvalbard_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "1fa94d233cc3_s19": {
+   "rid": "1fa94d233cc3_s19",
+   "cfg_hash": "1fa94d233cc3",
+   "seed": 19,
+   "tags": [
+    "gssvalbard_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "1fa94d233cc3_s20": {
+   "rid": "1fa94d233cc3_s20",
+   "cfg_hash": "1fa94d233cc3",
+   "seed": 20,
+   "tags": [
+    "gssvalbard_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "1fa94d233cc3_s21": {
+   "rid": "1fa94d233cc3_s21",
+   "cfg_hash": "1fa94d233cc3",
+   "seed": 21,
+   "tags": [
+    "gssvalbard_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "1fa94d233cc3_s22": {
+   "rid": "1fa94d233cc3_s22",
+   "cfg_hash": "1fa94d233cc3",
+   "seed": 22,
+   "tags": [
+    "gssvalbard_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "1fa94d233cc3_s23": {
+   "rid": "1fa94d233cc3_s23",
+   "cfg_hash": "1fa94d233cc3",
+   "seed": 23,
+   "tags": [
+    "gssvalbard_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "1fa94d233cc3_s24": {
+   "rid": "1fa94d233cc3_s24",
+   "cfg_hash": "1fa94d233cc3",
+   "seed": 24,
+   "tags": [
+    "gssvalbard_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "1fa94d233cc3_s25": {
+   "rid": "1fa94d233cc3_s25",
+   "cfg_hash": "1fa94d233cc3",
+   "seed": 25,
+   "tags": [
+    "gssvalbard_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "1fa94d233cc3_s26": {
+   "rid": "1fa94d233cc3_s26",
+   "cfg_hash": "1fa94d233cc3",
+   "seed": 26,
+   "tags": [
+    "gssvalbard_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "1fa94d233cc3_s27": {
+   "rid": "1fa94d233cc3_s27",
+   "cfg_hash": "1fa94d233cc3",
+   "seed": 27,
+   "tags": [
+    "gssvalbard_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "1fa94d233cc3_s28": {
+   "rid": "1fa94d233cc3_s28",
+   "cfg_hash": "1fa94d233cc3",
+   "seed": 28,
+   "tags": [
+    "gssvalbard_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "1fa94d233cc3_s29": {
+   "rid": "1fa94d233cc3_s29",
+   "cfg_hash": "1fa94d233cc3",
+   "seed": 29,
+   "tags": [
+    "gssvalbard_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "1fa94d233cc3_s30": {
+   "rid": "1fa94d233cc3_s30",
+   "cfg_hash": "1fa94d233cc3",
+   "seed": 30,
+   "tags": [
+    "gssvalbard_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "1fa94d233cc3_s31": {
+   "rid": "1fa94d233cc3_s31",
+   "cfg_hash": "1fa94d233cc3",
+   "seed": 31,
+   "tags": [
+    "gssvalbard_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "0c70af7a6e59_s16": {
+   "rid": "0c70af7a6e59_s16",
+   "cfg_hash": "0c70af7a6e59",
+   "seed": 16,
+   "tags": [
+    "gssvalbard_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "0c70af7a6e59_s17": {
+   "rid": "0c70af7a6e59_s17",
+   "cfg_hash": "0c70af7a6e59",
+   "seed": 17,
+   "tags": [
+    "gssvalbard_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "0c70af7a6e59_s18": {
+   "rid": "0c70af7a6e59_s18",
+   "cfg_hash": "0c70af7a6e59",
+   "seed": 18,
+   "tags": [
+    "gssvalbard_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "0c70af7a6e59_s19": {
+   "rid": "0c70af7a6e59_s19",
+   "cfg_hash": "0c70af7a6e59",
+   "seed": 19,
+   "tags": [
+    "gssvalbard_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "0c70af7a6e59_s20": {
+   "rid": "0c70af7a6e59_s20",
+   "cfg_hash": "0c70af7a6e59",
+   "seed": 20,
+   "tags": [
+    "gssvalbard_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "0c70af7a6e59_s21": {
+   "rid": "0c70af7a6e59_s21",
+   "cfg_hash": "0c70af7a6e59",
+   "seed": 21,
+   "tags": [
+    "gssvalbard_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "0c70af7a6e59_s22": {
+   "rid": "0c70af7a6e59_s22",
+   "cfg_hash": "0c70af7a6e59",
+   "seed": 22,
+   "tags": [
+    "gssvalbard_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "0c70af7a6e59_s23": {
+   "rid": "0c70af7a6e59_s23",
+   "cfg_hash": "0c70af7a6e59",
+   "seed": 23,
+   "tags": [
+    "gssvalbard_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "0c70af7a6e59_s24": {
+   "rid": "0c70af7a6e59_s24",
+   "cfg_hash": "0c70af7a6e59",
+   "seed": 24,
+   "tags": [
+    "gssvalbard_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "0c70af7a6e59_s25": {
+   "rid": "0c70af7a6e59_s25",
+   "cfg_hash": "0c70af7a6e59",
+   "seed": 25,
+   "tags": [
+    "gssvalbard_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "0c70af7a6e59_s26": {
+   "rid": "0c70af7a6e59_s26",
+   "cfg_hash": "0c70af7a6e59",
+   "seed": 26,
+   "tags": [
+    "gssvalbard_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "0c70af7a6e59_s27": {
+   "rid": "0c70af7a6e59_s27",
+   "cfg_hash": "0c70af7a6e59",
+   "seed": 27,
+   "tags": [
+    "gssvalbard_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "0c70af7a6e59_s28": {
+   "rid": "0c70af7a6e59_s28",
+   "cfg_hash": "0c70af7a6e59",
+   "seed": 28,
+   "tags": [
+    "gssvalbard_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "0c70af7a6e59_s29": {
+   "rid": "0c70af7a6e59_s29",
+   "cfg_hash": "0c70af7a6e59",
+   "seed": 29,
+   "tags": [
+    "gssvalbard_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "0c70af7a6e59_s30": {
+   "rid": "0c70af7a6e59_s30",
+   "cfg_hash": "0c70af7a6e59",
+   "seed": 30,
+   "tags": [
+    "gssvalbard_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "0c70af7a6e59_s31": {
+   "rid": "0c70af7a6e59_s31",
+   "cfg_hash": "0c70af7a6e59",
+   "seed": 31,
+   "tags": [
+    "gssvalbard_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "0b5f96069292_s16": {
+   "rid": "0b5f96069292_s16",
+   "cfg_hash": "0b5f96069292",
+   "seed": 16,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "0b5f96069292_s17": {
+   "rid": "0b5f96069292_s17",
+   "cfg_hash": "0b5f96069292",
+   "seed": 17,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "0b5f96069292_s18": {
+   "rid": "0b5f96069292_s18",
+   "cfg_hash": "0b5f96069292",
+   "seed": 18,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "0b5f96069292_s19": {
+   "rid": "0b5f96069292_s19",
+   "cfg_hash": "0b5f96069292",
+   "seed": 19,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "0b5f96069292_s20": {
+   "rid": "0b5f96069292_s20",
+   "cfg_hash": "0b5f96069292",
+   "seed": 20,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "0b5f96069292_s21": {
+   "rid": "0b5f96069292_s21",
+   "cfg_hash": "0b5f96069292",
+   "seed": 21,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "0b5f96069292_s22": {
+   "rid": "0b5f96069292_s22",
+   "cfg_hash": "0b5f96069292",
+   "seed": 22,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "0b5f96069292_s23": {
+   "rid": "0b5f96069292_s23",
+   "cfg_hash": "0b5f96069292",
+   "seed": 23,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "0b5f96069292_s24": {
+   "rid": "0b5f96069292_s24",
+   "cfg_hash": "0b5f96069292",
+   "seed": 24,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "0b5f96069292_s25": {
+   "rid": "0b5f96069292_s25",
+   "cfg_hash": "0b5f96069292",
+   "seed": 25,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "0b5f96069292_s26": {
+   "rid": "0b5f96069292_s26",
+   "cfg_hash": "0b5f96069292",
+   "seed": 26,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "0b5f96069292_s27": {
+   "rid": "0b5f96069292_s27",
+   "cfg_hash": "0b5f96069292",
+   "seed": 27,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "0b5f96069292_s28": {
+   "rid": "0b5f96069292_s28",
+   "cfg_hash": "0b5f96069292",
+   "seed": 28,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "0b5f96069292_s29": {
+   "rid": "0b5f96069292_s29",
+   "cfg_hash": "0b5f96069292",
+   "seed": 29,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "0b5f96069292_s30": {
+   "rid": "0b5f96069292_s30",
+   "cfg_hash": "0b5f96069292",
+   "seed": 30,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "0b5f96069292_s31": {
+   "rid": "0b5f96069292_s31",
+   "cfg_hash": "0b5f96069292",
+   "seed": 31,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "43b9b0a6e1f6_s16": {
+   "rid": "43b9b0a6e1f6_s16",
+   "cfg_hash": "43b9b0a6e1f6",
+   "seed": 16,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "43b9b0a6e1f6_s17": {
+   "rid": "43b9b0a6e1f6_s17",
+   "cfg_hash": "43b9b0a6e1f6",
+   "seed": 17,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "43b9b0a6e1f6_s18": {
+   "rid": "43b9b0a6e1f6_s18",
+   "cfg_hash": "43b9b0a6e1f6",
+   "seed": 18,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "43b9b0a6e1f6_s19": {
+   "rid": "43b9b0a6e1f6_s19",
+   "cfg_hash": "43b9b0a6e1f6",
+   "seed": 19,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "43b9b0a6e1f6_s20": {
+   "rid": "43b9b0a6e1f6_s20",
+   "cfg_hash": "43b9b0a6e1f6",
+   "seed": 20,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "43b9b0a6e1f6_s21": {
+   "rid": "43b9b0a6e1f6_s21",
+   "cfg_hash": "43b9b0a6e1f6",
+   "seed": 21,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "43b9b0a6e1f6_s22": {
+   "rid": "43b9b0a6e1f6_s22",
+   "cfg_hash": "43b9b0a6e1f6",
+   "seed": 22,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "43b9b0a6e1f6_s23": {
+   "rid": "43b9b0a6e1f6_s23",
+   "cfg_hash": "43b9b0a6e1f6",
+   "seed": 23,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "43b9b0a6e1f6_s24": {
+   "rid": "43b9b0a6e1f6_s24",
+   "cfg_hash": "43b9b0a6e1f6",
+   "seed": 24,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "43b9b0a6e1f6_s25": {
+   "rid": "43b9b0a6e1f6_s25",
+   "cfg_hash": "43b9b0a6e1f6",
+   "seed": 25,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "43b9b0a6e1f6_s26": {
+   "rid": "43b9b0a6e1f6_s26",
+   "cfg_hash": "43b9b0a6e1f6",
+   "seed": 26,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "43b9b0a6e1f6_s27": {
+   "rid": "43b9b0a6e1f6_s27",
+   "cfg_hash": "43b9b0a6e1f6",
+   "seed": 27,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "43b9b0a6e1f6_s28": {
+   "rid": "43b9b0a6e1f6_s28",
+   "cfg_hash": "43b9b0a6e1f6",
+   "seed": 28,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "43b9b0a6e1f6_s29": {
+   "rid": "43b9b0a6e1f6_s29",
+   "cfg_hash": "43b9b0a6e1f6",
+   "seed": 29,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "43b9b0a6e1f6_s30": {
+   "rid": "43b9b0a6e1f6_s30",
+   "cfg_hash": "43b9b0a6e1f6",
+   "seed": 30,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "43b9b0a6e1f6_s31": {
+   "rid": "43b9b0a6e1f6_s31",
+   "cfg_hash": "43b9b0a6e1f6",
+   "seed": 31,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "d51bfcfda977_s16": {
+   "rid": "d51bfcfda977_s16",
+   "cfg_hash": "d51bfcfda977",
+   "seed": 16,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "d51bfcfda977_s17": {
+   "rid": "d51bfcfda977_s17",
+   "cfg_hash": "d51bfcfda977",
+   "seed": 17,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "d51bfcfda977_s18": {
+   "rid": "d51bfcfda977_s18",
+   "cfg_hash": "d51bfcfda977",
+   "seed": 18,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "d51bfcfda977_s19": {
+   "rid": "d51bfcfda977_s19",
+   "cfg_hash": "d51bfcfda977",
+   "seed": 19,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "d51bfcfda977_s20": {
+   "rid": "d51bfcfda977_s20",
+   "cfg_hash": "d51bfcfda977",
+   "seed": 20,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "d51bfcfda977_s21": {
+   "rid": "d51bfcfda977_s21",
+   "cfg_hash": "d51bfcfda977",
+   "seed": 21,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "d51bfcfda977_s22": {
+   "rid": "d51bfcfda977_s22",
+   "cfg_hash": "d51bfcfda977",
+   "seed": 22,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "d51bfcfda977_s23": {
+   "rid": "d51bfcfda977_s23",
+   "cfg_hash": "d51bfcfda977",
+   "seed": 23,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "d51bfcfda977_s24": {
+   "rid": "d51bfcfda977_s24",
+   "cfg_hash": "d51bfcfda977",
+   "seed": 24,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "d51bfcfda977_s25": {
+   "rid": "d51bfcfda977_s25",
+   "cfg_hash": "d51bfcfda977",
+   "seed": 25,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "d51bfcfda977_s26": {
+   "rid": "d51bfcfda977_s26",
+   "cfg_hash": "d51bfcfda977",
+   "seed": 26,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "d51bfcfda977_s27": {
+   "rid": "d51bfcfda977_s27",
+   "cfg_hash": "d51bfcfda977",
+   "seed": 27,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "d51bfcfda977_s28": {
+   "rid": "d51bfcfda977_s28",
+   "cfg_hash": "d51bfcfda977",
+   "seed": 28,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "d51bfcfda977_s29": {
+   "rid": "d51bfcfda977_s29",
+   "cfg_hash": "d51bfcfda977",
+   "seed": 29,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "d51bfcfda977_s30": {
+   "rid": "d51bfcfda977_s30",
+   "cfg_hash": "d51bfcfda977",
+   "seed": 30,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "d51bfcfda977_s31": {
+   "rid": "d51bfcfda977_s31",
+   "cfg_hash": "d51bfcfda977",
+   "seed": 31,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "c8131ec1fa1f_s16": {
+   "rid": "c8131ec1fa1f_s16",
+   "cfg_hash": "c8131ec1fa1f",
+   "seed": 16,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "c8131ec1fa1f_s17": {
+   "rid": "c8131ec1fa1f_s17",
+   "cfg_hash": "c8131ec1fa1f",
+   "seed": 17,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "c8131ec1fa1f_s18": {
+   "rid": "c8131ec1fa1f_s18",
+   "cfg_hash": "c8131ec1fa1f",
+   "seed": 18,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "c8131ec1fa1f_s19": {
+   "rid": "c8131ec1fa1f_s19",
+   "cfg_hash": "c8131ec1fa1f",
+   "seed": 19,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "c8131ec1fa1f_s20": {
+   "rid": "c8131ec1fa1f_s20",
+   "cfg_hash": "c8131ec1fa1f",
+   "seed": 20,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "c8131ec1fa1f_s21": {
+   "rid": "c8131ec1fa1f_s21",
+   "cfg_hash": "c8131ec1fa1f",
+   "seed": 21,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "c8131ec1fa1f_s22": {
+   "rid": "c8131ec1fa1f_s22",
+   "cfg_hash": "c8131ec1fa1f",
+   "seed": 22,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "c8131ec1fa1f_s23": {
+   "rid": "c8131ec1fa1f_s23",
+   "cfg_hash": "c8131ec1fa1f",
+   "seed": 23,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "c8131ec1fa1f_s24": {
+   "rid": "c8131ec1fa1f_s24",
+   "cfg_hash": "c8131ec1fa1f",
+   "seed": 24,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "c8131ec1fa1f_s25": {
+   "rid": "c8131ec1fa1f_s25",
+   "cfg_hash": "c8131ec1fa1f",
+   "seed": 25,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "c8131ec1fa1f_s26": {
+   "rid": "c8131ec1fa1f_s26",
+   "cfg_hash": "c8131ec1fa1f",
+   "seed": 26,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "c8131ec1fa1f_s27": {
+   "rid": "c8131ec1fa1f_s27",
+   "cfg_hash": "c8131ec1fa1f",
+   "seed": 27,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "c8131ec1fa1f_s28": {
+   "rid": "c8131ec1fa1f_s28",
+   "cfg_hash": "c8131ec1fa1f",
+   "seed": 28,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "c8131ec1fa1f_s29": {
+   "rid": "c8131ec1fa1f_s29",
+   "cfg_hash": "c8131ec1fa1f",
+   "seed": 29,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "c8131ec1fa1f_s30": {
+   "rid": "c8131ec1fa1f_s30",
+   "cfg_hash": "c8131ec1fa1f",
+   "seed": 30,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "c8131ec1fa1f_s31": {
+   "rid": "c8131ec1fa1f_s31",
+   "cfg_hash": "c8131ec1fa1f",
+   "seed": 31,
+   "tags": [
+    "gssvalbard+punta_arenas_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "f2b782ab6e21_s16": {
+   "rid": "f2b782ab6e21_s16",
+   "cfg_hash": "f2b782ab6e21",
+   "seed": 16,
+   "tags": [
+    "gssvalbard_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "f2b782ab6e21_s17": {
+   "rid": "f2b782ab6e21_s17",
+   "cfg_hash": "f2b782ab6e21",
+   "seed": 17,
+   "tags": [
+    "gssvalbard_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "f2b782ab6e21_s18": {
+   "rid": "f2b782ab6e21_s18",
+   "cfg_hash": "f2b782ab6e21",
+   "seed": 18,
+   "tags": [
+    "gssvalbard_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "f2b782ab6e21_s19": {
+   "rid": "f2b782ab6e21_s19",
+   "cfg_hash": "f2b782ab6e21",
+   "seed": 19,
+   "tags": [
+    "gssvalbard_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "f2b782ab6e21_s20": {
+   "rid": "f2b782ab6e21_s20",
+   "cfg_hash": "f2b782ab6e21",
+   "seed": 20,
+   "tags": [
+    "gssvalbard_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "f2b782ab6e21_s21": {
+   "rid": "f2b782ab6e21_s21",
+   "cfg_hash": "f2b782ab6e21",
+   "seed": 21,
+   "tags": [
+    "gssvalbard_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "f2b782ab6e21_s22": {
+   "rid": "f2b782ab6e21_s22",
+   "cfg_hash": "f2b782ab6e21",
+   "seed": 22,
+   "tags": [
+    "gssvalbard_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "f2b782ab6e21_s23": {
+   "rid": "f2b782ab6e21_s23",
+   "cfg_hash": "f2b782ab6e21",
+   "seed": 23,
+   "tags": [
+    "gssvalbard_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "f2b782ab6e21_s24": {
+   "rid": "f2b782ab6e21_s24",
+   "cfg_hash": "f2b782ab6e21",
+   "seed": 24,
+   "tags": [
+    "gssvalbard_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "f2b782ab6e21_s25": {
+   "rid": "f2b782ab6e21_s25",
+   "cfg_hash": "f2b782ab6e21",
+   "seed": 25,
+   "tags": [
+    "gssvalbard_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "f2b782ab6e21_s26": {
+   "rid": "f2b782ab6e21_s26",
+   "cfg_hash": "f2b782ab6e21",
+   "seed": 26,
+   "tags": [
+    "gssvalbard_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "f2b782ab6e21_s27": {
+   "rid": "f2b782ab6e21_s27",
+   "cfg_hash": "f2b782ab6e21",
+   "seed": 27,
+   "tags": [
+    "gssvalbard_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "f2b782ab6e21_s28": {
+   "rid": "f2b782ab6e21_s28",
+   "cfg_hash": "f2b782ab6e21",
+   "seed": 28,
+   "tags": [
+    "gssvalbard_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "f2b782ab6e21_s29": {
+   "rid": "f2b782ab6e21_s29",
+   "cfg_hash": "f2b782ab6e21",
+   "seed": 29,
+   "tags": [
+    "gssvalbard_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "f2b782ab6e21_s30": {
+   "rid": "f2b782ab6e21_s30",
+   "cfg_hash": "f2b782ab6e21",
+   "seed": 30,
+   "tags": [
+    "gssvalbard_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "f2b782ab6e21_s31": {
+   "rid": "f2b782ab6e21_s31",
+   "cfg_hash": "f2b782ab6e21",
+   "seed": 31,
+   "tags": [
+    "gssvalbard_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "11e66a5a9edd_s16": {
+   "rid": "11e66a5a9edd_s16",
+   "cfg_hash": "11e66a5a9edd",
+   "seed": 16,
+   "tags": [
+    "gssvalbard+punta_arenas_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "11e66a5a9edd_s17": {
+   "rid": "11e66a5a9edd_s17",
+   "cfg_hash": "11e66a5a9edd",
+   "seed": 17,
+   "tags": [
+    "gssvalbard+punta_arenas_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "11e66a5a9edd_s18": {
+   "rid": "11e66a5a9edd_s18",
+   "cfg_hash": "11e66a5a9edd",
+   "seed": 18,
+   "tags": [
+    "gssvalbard+punta_arenas_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "11e66a5a9edd_s19": {
+   "rid": "11e66a5a9edd_s19",
+   "cfg_hash": "11e66a5a9edd",
+   "seed": 19,
+   "tags": [
+    "gssvalbard+punta_arenas_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "11e66a5a9edd_s20": {
+   "rid": "11e66a5a9edd_s20",
+   "cfg_hash": "11e66a5a9edd",
+   "seed": 20,
+   "tags": [
+    "gssvalbard+punta_arenas_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "11e66a5a9edd_s21": {
+   "rid": "11e66a5a9edd_s21",
+   "cfg_hash": "11e66a5a9edd",
+   "seed": 21,
+   "tags": [
+    "gssvalbard+punta_arenas_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "11e66a5a9edd_s22": {
+   "rid": "11e66a5a9edd_s22",
+   "cfg_hash": "11e66a5a9edd",
+   "seed": 22,
+   "tags": [
+    "gssvalbard+punta_arenas_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "11e66a5a9edd_s23": {
+   "rid": "11e66a5a9edd_s23",
+   "cfg_hash": "11e66a5a9edd",
+   "seed": 23,
+   "tags": [
+    "gssvalbard+punta_arenas_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "11e66a5a9edd_s24": {
+   "rid": "11e66a5a9edd_s24",
+   "cfg_hash": "11e66a5a9edd",
+   "seed": 24,
+   "tags": [
+    "gssvalbard+punta_arenas_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "11e66a5a9edd_s25": {
+   "rid": "11e66a5a9edd_s25",
+   "cfg_hash": "11e66a5a9edd",
+   "seed": 25,
+   "tags": [
+    "gssvalbard+punta_arenas_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "11e66a5a9edd_s26": {
+   "rid": "11e66a5a9edd_s26",
+   "cfg_hash": "11e66a5a9edd",
+   "seed": 26,
+   "tags": [
+    "gssvalbard+punta_arenas_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "11e66a5a9edd_s27": {
+   "rid": "11e66a5a9edd_s27",
+   "cfg_hash": "11e66a5a9edd",
+   "seed": 27,
+   "tags": [
+    "gssvalbard+punta_arenas_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "11e66a5a9edd_s28": {
+   "rid": "11e66a5a9edd_s28",
+   "cfg_hash": "11e66a5a9edd",
+   "seed": 28,
+   "tags": [
+    "gssvalbard+punta_arenas_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "11e66a5a9edd_s29": {
+   "rid": "11e66a5a9edd_s29",
+   "cfg_hash": "11e66a5a9edd",
+   "seed": 29,
+   "tags": [
+    "gssvalbard+punta_arenas_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "11e66a5a9edd_s30": {
+   "rid": "11e66a5a9edd_s30",
+   "cfg_hash": "11e66a5a9edd",
+   "seed": 30,
+   "tags": [
+    "gssvalbard+punta_arenas_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "11e66a5a9edd_s31": {
+   "rid": "11e66a5a9edd_s31",
+   "cfg_hash": "11e66a5a9edd",
+   "seed": 31,
+   "tags": [
+    "gssvalbard+punta_arenas_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4a2719b815b8_s16": {
+   "rid": "4a2719b815b8_s16",
+   "cfg_hash": "4a2719b815b8",
+   "seed": 16,
+   "tags": [
+    "r1200_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "4a2719b815b8_s17": {
+   "rid": "4a2719b815b8_s17",
+   "cfg_hash": "4a2719b815b8",
+   "seed": 17,
+   "tags": [
+    "r1200_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "4a2719b815b8_s18": {
+   "rid": "4a2719b815b8_s18",
+   "cfg_hash": "4a2719b815b8",
+   "seed": 18,
+   "tags": [
+    "r1200_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "4a2719b815b8_s19": {
+   "rid": "4a2719b815b8_s19",
+   "cfg_hash": "4a2719b815b8",
+   "seed": 19,
+   "tags": [
+    "r1200_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "4a2719b815b8_s20": {
+   "rid": "4a2719b815b8_s20",
+   "cfg_hash": "4a2719b815b8",
+   "seed": 20,
+   "tags": [
+    "r1200_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "4a2719b815b8_s21": {
+   "rid": "4a2719b815b8_s21",
+   "cfg_hash": "4a2719b815b8",
+   "seed": 21,
+   "tags": [
+    "r1200_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "4a2719b815b8_s22": {
+   "rid": "4a2719b815b8_s22",
+   "cfg_hash": "4a2719b815b8",
+   "seed": 22,
+   "tags": [
+    "r1200_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "4a2719b815b8_s23": {
+   "rid": "4a2719b815b8_s23",
+   "cfg_hash": "4a2719b815b8",
+   "seed": 23,
+   "tags": [
+    "r1200_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "4a2719b815b8_s24": {
+   "rid": "4a2719b815b8_s24",
+   "cfg_hash": "4a2719b815b8",
+   "seed": 24,
+   "tags": [
+    "r1200_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "4a2719b815b8_s25": {
+   "rid": "4a2719b815b8_s25",
+   "cfg_hash": "4a2719b815b8",
+   "seed": 25,
+   "tags": [
+    "r1200_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "4a2719b815b8_s26": {
+   "rid": "4a2719b815b8_s26",
+   "cfg_hash": "4a2719b815b8",
+   "seed": 26,
+   "tags": [
+    "r1200_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "4a2719b815b8_s27": {
+   "rid": "4a2719b815b8_s27",
+   "cfg_hash": "4a2719b815b8",
+   "seed": 27,
+   "tags": [
+    "r1200_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "4a2719b815b8_s28": {
+   "rid": "4a2719b815b8_s28",
+   "cfg_hash": "4a2719b815b8",
+   "seed": 28,
+   "tags": [
+    "r1200_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "4a2719b815b8_s29": {
+   "rid": "4a2719b815b8_s29",
+   "cfg_hash": "4a2719b815b8",
+   "seed": 29,
+   "tags": [
+    "r1200_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "4a2719b815b8_s30": {
+   "rid": "4a2719b815b8_s30",
+   "cfg_hash": "4a2719b815b8",
+   "seed": 30,
+   "tags": [
+    "r1200_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "4a2719b815b8_s31": {
+   "rid": "4a2719b815b8_s31",
+   "cfg_hash": "4a2719b815b8",
+   "seed": 31,
+   "tags": [
+    "r1200_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "9385241dbf46_s16": {
+   "rid": "9385241dbf46_s16",
+   "cfg_hash": "9385241dbf46",
+   "seed": 16,
+   "tags": [
+    "r1200_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "9385241dbf46_s17": {
+   "rid": "9385241dbf46_s17",
+   "cfg_hash": "9385241dbf46",
+   "seed": 17,
+   "tags": [
+    "r1200_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "9385241dbf46_s18": {
+   "rid": "9385241dbf46_s18",
+   "cfg_hash": "9385241dbf46",
+   "seed": 18,
+   "tags": [
+    "r1200_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "9385241dbf46_s19": {
+   "rid": "9385241dbf46_s19",
+   "cfg_hash": "9385241dbf46",
+   "seed": 19,
+   "tags": [
+    "r1200_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "9385241dbf46_s20": {
+   "rid": "9385241dbf46_s20",
+   "cfg_hash": "9385241dbf46",
+   "seed": 20,
+   "tags": [
+    "r1200_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "9385241dbf46_s21": {
+   "rid": "9385241dbf46_s21",
+   "cfg_hash": "9385241dbf46",
+   "seed": 21,
+   "tags": [
+    "r1200_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "9385241dbf46_s22": {
+   "rid": "9385241dbf46_s22",
+   "cfg_hash": "9385241dbf46",
+   "seed": 22,
+   "tags": [
+    "r1200_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "9385241dbf46_s23": {
+   "rid": "9385241dbf46_s23",
+   "cfg_hash": "9385241dbf46",
+   "seed": 23,
+   "tags": [
+    "r1200_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "9385241dbf46_s24": {
+   "rid": "9385241dbf46_s24",
+   "cfg_hash": "9385241dbf46",
+   "seed": 24,
+   "tags": [
+    "r1200_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "9385241dbf46_s25": {
+   "rid": "9385241dbf46_s25",
+   "cfg_hash": "9385241dbf46",
+   "seed": 25,
+   "tags": [
+    "r1200_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "9385241dbf46_s26": {
+   "rid": "9385241dbf46_s26",
+   "cfg_hash": "9385241dbf46",
+   "seed": 26,
+   "tags": [
+    "r1200_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "9385241dbf46_s27": {
+   "rid": "9385241dbf46_s27",
+   "cfg_hash": "9385241dbf46",
+   "seed": 27,
+   "tags": [
+    "r1200_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "9385241dbf46_s28": {
+   "rid": "9385241dbf46_s28",
+   "cfg_hash": "9385241dbf46",
+   "seed": 28,
+   "tags": [
+    "r1200_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "9385241dbf46_s29": {
+   "rid": "9385241dbf46_s29",
+   "cfg_hash": "9385241dbf46",
+   "seed": 29,
+   "tags": [
+    "r1200_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "9385241dbf46_s30": {
+   "rid": "9385241dbf46_s30",
+   "cfg_hash": "9385241dbf46",
+   "seed": 30,
+   "tags": [
+    "r1200_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "9385241dbf46_s31": {
+   "rid": "9385241dbf46_s31",
+   "cfg_hash": "9385241dbf46",
+   "seed": 31,
+   "tags": [
+    "r1200_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "e30708890909_s16": {
+   "rid": "e30708890909_s16",
+   "cfg_hash": "e30708890909",
+   "seed": 16,
+   "tags": [
+    "r1200_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e30708890909_s17": {
+   "rid": "e30708890909_s17",
+   "cfg_hash": "e30708890909",
+   "seed": 17,
+   "tags": [
+    "r1200_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e30708890909_s18": {
+   "rid": "e30708890909_s18",
+   "cfg_hash": "e30708890909",
+   "seed": 18,
+   "tags": [
+    "r1200_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e30708890909_s19": {
+   "rid": "e30708890909_s19",
+   "cfg_hash": "e30708890909",
+   "seed": 19,
+   "tags": [
+    "r1200_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e30708890909_s20": {
+   "rid": "e30708890909_s20",
+   "cfg_hash": "e30708890909",
+   "seed": 20,
+   "tags": [
+    "r1200_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e30708890909_s21": {
+   "rid": "e30708890909_s21",
+   "cfg_hash": "e30708890909",
+   "seed": 21,
+   "tags": [
+    "r1200_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e30708890909_s22": {
+   "rid": "e30708890909_s22",
+   "cfg_hash": "e30708890909",
+   "seed": 22,
+   "tags": [
+    "r1200_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e30708890909_s23": {
+   "rid": "e30708890909_s23",
+   "cfg_hash": "e30708890909",
+   "seed": 23,
+   "tags": [
+    "r1200_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e30708890909_s24": {
+   "rid": "e30708890909_s24",
+   "cfg_hash": "e30708890909",
+   "seed": 24,
+   "tags": [
+    "r1200_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e30708890909_s25": {
+   "rid": "e30708890909_s25",
+   "cfg_hash": "e30708890909",
+   "seed": 25,
+   "tags": [
+    "r1200_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e30708890909_s26": {
+   "rid": "e30708890909_s26",
+   "cfg_hash": "e30708890909",
+   "seed": 26,
+   "tags": [
+    "r1200_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e30708890909_s27": {
+   "rid": "e30708890909_s27",
+   "cfg_hash": "e30708890909",
+   "seed": 27,
+   "tags": [
+    "r1200_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e30708890909_s28": {
+   "rid": "e30708890909_s28",
+   "cfg_hash": "e30708890909",
+   "seed": 28,
+   "tags": [
+    "r1200_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e30708890909_s29": {
+   "rid": "e30708890909_s29",
+   "cfg_hash": "e30708890909",
+   "seed": 29,
+   "tags": [
+    "r1200_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e30708890909_s30": {
+   "rid": "e30708890909_s30",
+   "cfg_hash": "e30708890909",
+   "seed": 30,
+   "tags": [
+    "r1200_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e30708890909_s31": {
+   "rid": "e30708890909_s31",
+   "cfg_hash": "e30708890909",
+   "seed": 31,
+   "tags": [
+    "r1200_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4dc77fe74d88_s16": {
+   "rid": "4dc77fe74d88_s16",
+   "cfg_hash": "4dc77fe74d88",
+   "seed": 16,
+   "tags": [
+    "r1200_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4dc77fe74d88_s17": {
+   "rid": "4dc77fe74d88_s17",
+   "cfg_hash": "4dc77fe74d88",
+   "seed": 17,
+   "tags": [
+    "r1200_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4dc77fe74d88_s18": {
+   "rid": "4dc77fe74d88_s18",
+   "cfg_hash": "4dc77fe74d88",
+   "seed": 18,
+   "tags": [
+    "r1200_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4dc77fe74d88_s19": {
+   "rid": "4dc77fe74d88_s19",
+   "cfg_hash": "4dc77fe74d88",
+   "seed": 19,
+   "tags": [
+    "r1200_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4dc77fe74d88_s20": {
+   "rid": "4dc77fe74d88_s20",
+   "cfg_hash": "4dc77fe74d88",
+   "seed": 20,
+   "tags": [
+    "r1200_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4dc77fe74d88_s21": {
+   "rid": "4dc77fe74d88_s21",
+   "cfg_hash": "4dc77fe74d88",
+   "seed": 21,
+   "tags": [
+    "r1200_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4dc77fe74d88_s22": {
+   "rid": "4dc77fe74d88_s22",
+   "cfg_hash": "4dc77fe74d88",
+   "seed": 22,
+   "tags": [
+    "r1200_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4dc77fe74d88_s23": {
+   "rid": "4dc77fe74d88_s23",
+   "cfg_hash": "4dc77fe74d88",
+   "seed": 23,
+   "tags": [
+    "r1200_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4dc77fe74d88_s24": {
+   "rid": "4dc77fe74d88_s24",
+   "cfg_hash": "4dc77fe74d88",
+   "seed": 24,
+   "tags": [
+    "r1200_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4dc77fe74d88_s25": {
+   "rid": "4dc77fe74d88_s25",
+   "cfg_hash": "4dc77fe74d88",
+   "seed": 25,
+   "tags": [
+    "r1200_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4dc77fe74d88_s26": {
+   "rid": "4dc77fe74d88_s26",
+   "cfg_hash": "4dc77fe74d88",
+   "seed": 26,
+   "tags": [
+    "r1200_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4dc77fe74d88_s27": {
+   "rid": "4dc77fe74d88_s27",
+   "cfg_hash": "4dc77fe74d88",
+   "seed": 27,
+   "tags": [
+    "r1200_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4dc77fe74d88_s28": {
+   "rid": "4dc77fe74d88_s28",
+   "cfg_hash": "4dc77fe74d88",
+   "seed": 28,
+   "tags": [
+    "r1200_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4dc77fe74d88_s29": {
+   "rid": "4dc77fe74d88_s29",
+   "cfg_hash": "4dc77fe74d88",
+   "seed": 29,
+   "tags": [
+    "r1200_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4dc77fe74d88_s30": {
+   "rid": "4dc77fe74d88_s30",
+   "cfg_hash": "4dc77fe74d88",
+   "seed": 30,
+   "tags": [
+    "r1200_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4dc77fe74d88_s31": {
+   "rid": "4dc77fe74d88_s31",
+   "cfg_hash": "4dc77fe74d88",
+   "seed": 31,
+   "tags": [
+    "r1200_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "6723f86e88f5_s16": {
+   "rid": "6723f86e88f5_s16",
+   "cfg_hash": "6723f86e88f5",
+   "seed": 16,
+   "tags": [
+    "r1200_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "6723f86e88f5_s17": {
+   "rid": "6723f86e88f5_s17",
+   "cfg_hash": "6723f86e88f5",
+   "seed": 17,
+   "tags": [
+    "r1200_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "6723f86e88f5_s18": {
+   "rid": "6723f86e88f5_s18",
+   "cfg_hash": "6723f86e88f5",
+   "seed": 18,
+   "tags": [
+    "r1200_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "6723f86e88f5_s19": {
+   "rid": "6723f86e88f5_s19",
+   "cfg_hash": "6723f86e88f5",
+   "seed": 19,
+   "tags": [
+    "r1200_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "6723f86e88f5_s20": {
+   "rid": "6723f86e88f5_s20",
+   "cfg_hash": "6723f86e88f5",
+   "seed": 20,
+   "tags": [
+    "r1200_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "6723f86e88f5_s21": {
+   "rid": "6723f86e88f5_s21",
+   "cfg_hash": "6723f86e88f5",
+   "seed": 21,
+   "tags": [
+    "r1200_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "6723f86e88f5_s22": {
+   "rid": "6723f86e88f5_s22",
+   "cfg_hash": "6723f86e88f5",
+   "seed": 22,
+   "tags": [
+    "r1200_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "6723f86e88f5_s23": {
+   "rid": "6723f86e88f5_s23",
+   "cfg_hash": "6723f86e88f5",
+   "seed": 23,
+   "tags": [
+    "r1200_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "6723f86e88f5_s24": {
+   "rid": "6723f86e88f5_s24",
+   "cfg_hash": "6723f86e88f5",
+   "seed": 24,
+   "tags": [
+    "r1200_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "6723f86e88f5_s25": {
+   "rid": "6723f86e88f5_s25",
+   "cfg_hash": "6723f86e88f5",
+   "seed": 25,
+   "tags": [
+    "r1200_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "6723f86e88f5_s26": {
+   "rid": "6723f86e88f5_s26",
+   "cfg_hash": "6723f86e88f5",
+   "seed": 26,
+   "tags": [
+    "r1200_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "6723f86e88f5_s27": {
+   "rid": "6723f86e88f5_s27",
+   "cfg_hash": "6723f86e88f5",
+   "seed": 27,
+   "tags": [
+    "r1200_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "6723f86e88f5_s28": {
+   "rid": "6723f86e88f5_s28",
+   "cfg_hash": "6723f86e88f5",
+   "seed": 28,
+   "tags": [
+    "r1200_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "6723f86e88f5_s29": {
+   "rid": "6723f86e88f5_s29",
+   "cfg_hash": "6723f86e88f5",
+   "seed": 29,
+   "tags": [
+    "r1200_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "6723f86e88f5_s30": {
+   "rid": "6723f86e88f5_s30",
+   "cfg_hash": "6723f86e88f5",
+   "seed": 30,
+   "tags": [
+    "r1200_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "6723f86e88f5_s31": {
+   "rid": "6723f86e88f5_s31",
+   "cfg_hash": "6723f86e88f5",
+   "seed": 31,
+   "tags": [
+    "r1200_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "792330b95746_s16": {
+   "rid": "792330b95746_s16",
+   "cfg_hash": "792330b95746",
+   "seed": 16,
+   "tags": [
+    "u0p125_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "792330b95746_s17": {
+   "rid": "792330b95746_s17",
+   "cfg_hash": "792330b95746",
+   "seed": 17,
+   "tags": [
+    "u0p125_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "792330b95746_s18": {
+   "rid": "792330b95746_s18",
+   "cfg_hash": "792330b95746",
+   "seed": 18,
+   "tags": [
+    "u0p125_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "792330b95746_s19": {
+   "rid": "792330b95746_s19",
+   "cfg_hash": "792330b95746",
+   "seed": 19,
+   "tags": [
+    "u0p125_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "792330b95746_s20": {
+   "rid": "792330b95746_s20",
+   "cfg_hash": "792330b95746",
+   "seed": 20,
+   "tags": [
+    "u0p125_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "792330b95746_s21": {
+   "rid": "792330b95746_s21",
+   "cfg_hash": "792330b95746",
+   "seed": 21,
+   "tags": [
+    "u0p125_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "792330b95746_s22": {
+   "rid": "792330b95746_s22",
+   "cfg_hash": "792330b95746",
+   "seed": 22,
+   "tags": [
+    "u0p125_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "792330b95746_s23": {
+   "rid": "792330b95746_s23",
+   "cfg_hash": "792330b95746",
+   "seed": 23,
+   "tags": [
+    "u0p125_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "792330b95746_s24": {
+   "rid": "792330b95746_s24",
+   "cfg_hash": "792330b95746",
+   "seed": 24,
+   "tags": [
+    "u0p125_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "792330b95746_s25": {
+   "rid": "792330b95746_s25",
+   "cfg_hash": "792330b95746",
+   "seed": 25,
+   "tags": [
+    "u0p125_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "792330b95746_s26": {
+   "rid": "792330b95746_s26",
+   "cfg_hash": "792330b95746",
+   "seed": 26,
+   "tags": [
+    "u0p125_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "792330b95746_s27": {
+   "rid": "792330b95746_s27",
+   "cfg_hash": "792330b95746",
+   "seed": 27,
+   "tags": [
+    "u0p125_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "792330b95746_s28": {
+   "rid": "792330b95746_s28",
+   "cfg_hash": "792330b95746",
+   "seed": 28,
+   "tags": [
+    "u0p125_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "792330b95746_s29": {
+   "rid": "792330b95746_s29",
+   "cfg_hash": "792330b95746",
+   "seed": 29,
+   "tags": [
+    "u0p125_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "792330b95746_s30": {
+   "rid": "792330b95746_s30",
+   "cfg_hash": "792330b95746",
+   "seed": 30,
+   "tags": [
+    "u0p125_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "792330b95746_s31": {
+   "rid": "792330b95746_s31",
+   "cfg_hash": "792330b95746",
+   "seed": 31,
+   "tags": [
+    "u0p125_efclient_wa"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "5d598c822371_s16": {
+   "rid": "5d598c822371_s16",
+   "cfg_hash": "5d598c822371",
+   "seed": 16,
+   "tags": [
+    "u0p125_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "5d598c822371_s17": {
+   "rid": "5d598c822371_s17",
+   "cfg_hash": "5d598c822371",
+   "seed": 17,
+   "tags": [
+    "u0p125_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "5d598c822371_s18": {
+   "rid": "5d598c822371_s18",
+   "cfg_hash": "5d598c822371",
+   "seed": 18,
+   "tags": [
+    "u0p125_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "5d598c822371_s19": {
+   "rid": "5d598c822371_s19",
+   "cfg_hash": "5d598c822371",
+   "seed": 19,
+   "tags": [
+    "u0p125_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "5d598c822371_s20": {
+   "rid": "5d598c822371_s20",
+   "cfg_hash": "5d598c822371",
+   "seed": 20,
+   "tags": [
+    "u0p125_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "5d598c822371_s21": {
+   "rid": "5d598c822371_s21",
+   "cfg_hash": "5d598c822371",
+   "seed": 21,
+   "tags": [
+    "u0p125_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "5d598c822371_s22": {
+   "rid": "5d598c822371_s22",
+   "cfg_hash": "5d598c822371",
+   "seed": 22,
+   "tags": [
+    "u0p125_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "5d598c822371_s23": {
+   "rid": "5d598c822371_s23",
+   "cfg_hash": "5d598c822371",
+   "seed": 23,
+   "tags": [
+    "u0p125_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "5d598c822371_s24": {
+   "rid": "5d598c822371_s24",
+   "cfg_hash": "5d598c822371",
+   "seed": 24,
+   "tags": [
+    "u0p125_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "5d598c822371_s25": {
+   "rid": "5d598c822371_s25",
+   "cfg_hash": "5d598c822371",
+   "seed": 25,
+   "tags": [
+    "u0p125_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "5d598c822371_s26": {
+   "rid": "5d598c822371_s26",
+   "cfg_hash": "5d598c822371",
+   "seed": 26,
+   "tags": [
+    "u0p125_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "5d598c822371_s27": {
+   "rid": "5d598c822371_s27",
+   "cfg_hash": "5d598c822371",
+   "seed": 27,
+   "tags": [
+    "u0p125_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "5d598c822371_s28": {
+   "rid": "5d598c822371_s28",
+   "cfg_hash": "5d598c822371",
+   "seed": 28,
+   "tags": [
+    "u0p125_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "5d598c822371_s29": {
+   "rid": "5d598c822371_s29",
+   "cfg_hash": "5d598c822371",
+   "seed": 29,
+   "tags": [
+    "u0p125_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "5d598c822371_s30": {
+   "rid": "5d598c822371_s30",
+   "cfg_hash": "5d598c822371",
+   "seed": 30,
+   "tags": [
+    "u0p125_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "5d598c822371_s31": {
+   "rid": "5d598c822371_s31",
+   "cfg_hash": "5d598c822371",
+   "seed": 31,
+   "tags": [
+    "u0p125_efclient_wa_ext"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 836.7
+  },
+  "291777748047_s16": {
+   "rid": "291777748047_s16",
+   "cfg_hash": "291777748047",
+   "seed": 16,
+   "tags": [
+    "u0p125_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "291777748047_s17": {
+   "rid": "291777748047_s17",
+   "cfg_hash": "291777748047",
+   "seed": 17,
+   "tags": [
+    "u0p125_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "291777748047_s18": {
+   "rid": "291777748047_s18",
+   "cfg_hash": "291777748047",
+   "seed": 18,
+   "tags": [
+    "u0p125_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "291777748047_s19": {
+   "rid": "291777748047_s19",
+   "cfg_hash": "291777748047",
+   "seed": 19,
+   "tags": [
+    "u0p125_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "291777748047_s20": {
+   "rid": "291777748047_s20",
+   "cfg_hash": "291777748047",
+   "seed": 20,
+   "tags": [
+    "u0p125_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "291777748047_s21": {
+   "rid": "291777748047_s21",
+   "cfg_hash": "291777748047",
+   "seed": 21,
+   "tags": [
+    "u0p125_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "291777748047_s22": {
+   "rid": "291777748047_s22",
+   "cfg_hash": "291777748047",
+   "seed": 22,
+   "tags": [
+    "u0p125_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "291777748047_s23": {
+   "rid": "291777748047_s23",
+   "cfg_hash": "291777748047",
+   "seed": 23,
+   "tags": [
+    "u0p125_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "291777748047_s24": {
+   "rid": "291777748047_s24",
+   "cfg_hash": "291777748047",
+   "seed": 24,
+   "tags": [
+    "u0p125_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "291777748047_s25": {
+   "rid": "291777748047_s25",
+   "cfg_hash": "291777748047",
+   "seed": 25,
+   "tags": [
+    "u0p125_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "291777748047_s26": {
+   "rid": "291777748047_s26",
+   "cfg_hash": "291777748047",
+   "seed": 26,
+   "tags": [
+    "u0p125_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "291777748047_s27": {
+   "rid": "291777748047_s27",
+   "cfg_hash": "291777748047",
+   "seed": 27,
+   "tags": [
+    "u0p125_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "291777748047_s28": {
+   "rid": "291777748047_s28",
+   "cfg_hash": "291777748047",
+   "seed": 28,
+   "tags": [
+    "u0p125_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "291777748047_s29": {
+   "rid": "291777748047_s29",
+   "cfg_hash": "291777748047",
+   "seed": 29,
+   "tags": [
+    "u0p125_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "291777748047_s30": {
+   "rid": "291777748047_s30",
+   "cfg_hash": "291777748047",
+   "seed": 30,
+   "tags": [
+    "u0p125_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "291777748047_s31": {
+   "rid": "291777748047_s31",
+   "cfg_hash": "291777748047",
+   "seed": 31,
+   "tags": [
+    "u0p125_efclient_q4"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e38fde03c9ea_s16": {
+   "rid": "e38fde03c9ea_s16",
+   "cfg_hash": "e38fde03c9ea",
+   "seed": 16,
+   "tags": [
+    "u0p125_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e38fde03c9ea_s17": {
+   "rid": "e38fde03c9ea_s17",
+   "cfg_hash": "e38fde03c9ea",
+   "seed": 17,
+   "tags": [
+    "u0p125_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e38fde03c9ea_s18": {
+   "rid": "e38fde03c9ea_s18",
+   "cfg_hash": "e38fde03c9ea",
+   "seed": 18,
+   "tags": [
+    "u0p125_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e38fde03c9ea_s19": {
+   "rid": "e38fde03c9ea_s19",
+   "cfg_hash": "e38fde03c9ea",
+   "seed": 19,
+   "tags": [
+    "u0p125_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e38fde03c9ea_s20": {
+   "rid": "e38fde03c9ea_s20",
+   "cfg_hash": "e38fde03c9ea",
+   "seed": 20,
+   "tags": [
+    "u0p125_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e38fde03c9ea_s21": {
+   "rid": "e38fde03c9ea_s21",
+   "cfg_hash": "e38fde03c9ea",
+   "seed": 21,
+   "tags": [
+    "u0p125_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e38fde03c9ea_s22": {
+   "rid": "e38fde03c9ea_s22",
+   "cfg_hash": "e38fde03c9ea",
+   "seed": 22,
+   "tags": [
+    "u0p125_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e38fde03c9ea_s23": {
+   "rid": "e38fde03c9ea_s23",
+   "cfg_hash": "e38fde03c9ea",
+   "seed": 23,
+   "tags": [
+    "u0p125_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e38fde03c9ea_s24": {
+   "rid": "e38fde03c9ea_s24",
+   "cfg_hash": "e38fde03c9ea",
+   "seed": 24,
+   "tags": [
+    "u0p125_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e38fde03c9ea_s25": {
+   "rid": "e38fde03c9ea_s25",
+   "cfg_hash": "e38fde03c9ea",
+   "seed": 25,
+   "tags": [
+    "u0p125_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e38fde03c9ea_s26": {
+   "rid": "e38fde03c9ea_s26",
+   "cfg_hash": "e38fde03c9ea",
+   "seed": 26,
+   "tags": [
+    "u0p125_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e38fde03c9ea_s27": {
+   "rid": "e38fde03c9ea_s27",
+   "cfg_hash": "e38fde03c9ea",
+   "seed": 27,
+   "tags": [
+    "u0p125_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e38fde03c9ea_s28": {
+   "rid": "e38fde03c9ea_s28",
+   "cfg_hash": "e38fde03c9ea",
+   "seed": 28,
+   "tags": [
+    "u0p125_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e38fde03c9ea_s29": {
+   "rid": "e38fde03c9ea_s29",
+   "cfg_hash": "e38fde03c9ea",
+   "seed": 29,
+   "tags": [
+    "u0p125_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e38fde03c9ea_s30": {
+   "rid": "e38fde03c9ea_s30",
+   "cfg_hash": "e38fde03c9ea",
+   "seed": 30,
+   "tags": [
+    "u0p125_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "e38fde03c9ea_s31": {
+   "rid": "e38fde03c9ea_s31",
+   "cfg_hash": "e38fde03c9ea",
+   "seed": 31,
+   "tags": [
+    "u0p125_efclient_q8"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "55ed6380ed1c_s16": {
+   "rid": "55ed6380ed1c_s16",
+   "cfg_hash": "55ed6380ed1c",
+   "seed": 16,
+   "tags": [
+    "u0p125_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "55ed6380ed1c_s17": {
+   "rid": "55ed6380ed1c_s17",
+   "cfg_hash": "55ed6380ed1c",
+   "seed": 17,
+   "tags": [
+    "u0p125_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "55ed6380ed1c_s18": {
+   "rid": "55ed6380ed1c_s18",
+   "cfg_hash": "55ed6380ed1c",
+   "seed": 18,
+   "tags": [
+    "u0p125_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "55ed6380ed1c_s19": {
+   "rid": "55ed6380ed1c_s19",
+   "cfg_hash": "55ed6380ed1c",
+   "seed": 19,
+   "tags": [
+    "u0p125_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "55ed6380ed1c_s20": {
+   "rid": "55ed6380ed1c_s20",
+   "cfg_hash": "55ed6380ed1c",
+   "seed": 20,
+   "tags": [
+    "u0p125_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "55ed6380ed1c_s21": {
+   "rid": "55ed6380ed1c_s21",
+   "cfg_hash": "55ed6380ed1c",
+   "seed": 21,
+   "tags": [
+    "u0p125_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "55ed6380ed1c_s22": {
+   "rid": "55ed6380ed1c_s22",
+   "cfg_hash": "55ed6380ed1c",
+   "seed": 22,
+   "tags": [
+    "u0p125_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "55ed6380ed1c_s23": {
+   "rid": "55ed6380ed1c_s23",
+   "cfg_hash": "55ed6380ed1c",
+   "seed": 23,
+   "tags": [
+    "u0p125_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "55ed6380ed1c_s24": {
+   "rid": "55ed6380ed1c_s24",
+   "cfg_hash": "55ed6380ed1c",
+   "seed": 24,
+   "tags": [
+    "u0p125_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "55ed6380ed1c_s25": {
+   "rid": "55ed6380ed1c_s25",
+   "cfg_hash": "55ed6380ed1c",
+   "seed": 25,
+   "tags": [
+    "u0p125_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "55ed6380ed1c_s26": {
+   "rid": "55ed6380ed1c_s26",
+   "cfg_hash": "55ed6380ed1c",
+   "seed": 26,
+   "tags": [
+    "u0p125_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "55ed6380ed1c_s27": {
+   "rid": "55ed6380ed1c_s27",
+   "cfg_hash": "55ed6380ed1c",
+   "seed": 27,
+   "tags": [
+    "u0p125_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "55ed6380ed1c_s28": {
+   "rid": "55ed6380ed1c_s28",
+   "cfg_hash": "55ed6380ed1c",
+   "seed": 28,
+   "tags": [
+    "u0p125_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "55ed6380ed1c_s29": {
+   "rid": "55ed6380ed1c_s29",
+   "cfg_hash": "55ed6380ed1c",
+   "seed": 29,
+   "tags": [
+    "u0p125_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "55ed6380ed1c_s30": {
+   "rid": "55ed6380ed1c_s30",
+   "cfg_hash": "55ed6380ed1c",
+   "seed": 30,
+   "tags": [
+    "u0p125_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "55ed6380ed1c_s31": {
+   "rid": "55ed6380ed1c_s31",
+   "cfg_hash": "55ed6380ed1c",
+   "seed": 31,
+   "tags": [
+    "u0p125_efnone_tk20"
+   ],
+   "groups": [
+    "G1"
+   ],
+   "wave": 6,
+   "est_s": 929.7
+  },
+  "4eb4ff28e4ec_s16": {
+   "rid": "4eb4ff28e4ec_s16",
+   "cfg_hash": "4eb4ff28e4ec",
+   "seed": 16,
+   "tags": [
+    "qikan_efclient_wa"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "4eb4ff28e4ec_s17": {
+   "rid": "4eb4ff28e4ec_s17",
+   "cfg_hash": "4eb4ff28e4ec",
+   "seed": 17,
+   "tags": [
+    "qikan_efclient_wa"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "4eb4ff28e4ec_s18": {
+   "rid": "4eb4ff28e4ec_s18",
+   "cfg_hash": "4eb4ff28e4ec",
+   "seed": 18,
+   "tags": [
+    "qikan_efclient_wa"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "4eb4ff28e4ec_s19": {
+   "rid": "4eb4ff28e4ec_s19",
+   "cfg_hash": "4eb4ff28e4ec",
+   "seed": 19,
+   "tags": [
+    "qikan_efclient_wa"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "4eb4ff28e4ec_s20": {
+   "rid": "4eb4ff28e4ec_s20",
+   "cfg_hash": "4eb4ff28e4ec",
+   "seed": 20,
+   "tags": [
+    "qikan_efclient_wa"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "4eb4ff28e4ec_s21": {
+   "rid": "4eb4ff28e4ec_s21",
+   "cfg_hash": "4eb4ff28e4ec",
+   "seed": 21,
+   "tags": [
+    "qikan_efclient_wa"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "4eb4ff28e4ec_s22": {
+   "rid": "4eb4ff28e4ec_s22",
+   "cfg_hash": "4eb4ff28e4ec",
+   "seed": 22,
+   "tags": [
+    "qikan_efclient_wa"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "4eb4ff28e4ec_s23": {
+   "rid": "4eb4ff28e4ec_s23",
+   "cfg_hash": "4eb4ff28e4ec",
+   "seed": 23,
+   "tags": [
+    "qikan_efclient_wa"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "4eb4ff28e4ec_s24": {
+   "rid": "4eb4ff28e4ec_s24",
+   "cfg_hash": "4eb4ff28e4ec",
+   "seed": 24,
+   "tags": [
+    "qikan_efclient_wa"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "4eb4ff28e4ec_s25": {
+   "rid": "4eb4ff28e4ec_s25",
+   "cfg_hash": "4eb4ff28e4ec",
+   "seed": 25,
+   "tags": [
+    "qikan_efclient_wa"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "4eb4ff28e4ec_s26": {
+   "rid": "4eb4ff28e4ec_s26",
+   "cfg_hash": "4eb4ff28e4ec",
+   "seed": 26,
+   "tags": [
+    "qikan_efclient_wa"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "4eb4ff28e4ec_s27": {
+   "rid": "4eb4ff28e4ec_s27",
+   "cfg_hash": "4eb4ff28e4ec",
+   "seed": 27,
+   "tags": [
+    "qikan_efclient_wa"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "4eb4ff28e4ec_s28": {
+   "rid": "4eb4ff28e4ec_s28",
+   "cfg_hash": "4eb4ff28e4ec",
+   "seed": 28,
+   "tags": [
+    "qikan_efclient_wa"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "4eb4ff28e4ec_s29": {
+   "rid": "4eb4ff28e4ec_s29",
+   "cfg_hash": "4eb4ff28e4ec",
+   "seed": 29,
+   "tags": [
+    "qikan_efclient_wa"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "4eb4ff28e4ec_s30": {
+   "rid": "4eb4ff28e4ec_s30",
+   "cfg_hash": "4eb4ff28e4ec",
+   "seed": 30,
+   "tags": [
+    "qikan_efclient_wa"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "4eb4ff28e4ec_s31": {
+   "rid": "4eb4ff28e4ec_s31",
+   "cfg_hash": "4eb4ff28e4ec",
+   "seed": 31,
+   "tags": [
+    "qikan_efclient_wa"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "5bc7395b32d1_s16": {
+   "rid": "5bc7395b32d1_s16",
+   "cfg_hash": "5bc7395b32d1",
+   "seed": 16,
+   "tags": [
+    "qikan_efclient_wa_ext"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "5bc7395b32d1_s17": {
+   "rid": "5bc7395b32d1_s17",
+   "cfg_hash": "5bc7395b32d1",
+   "seed": 17,
+   "tags": [
+    "qikan_efclient_wa_ext"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "5bc7395b32d1_s18": {
+   "rid": "5bc7395b32d1_s18",
+   "cfg_hash": "5bc7395b32d1",
+   "seed": 18,
+   "tags": [
+    "qikan_efclient_wa_ext"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "5bc7395b32d1_s19": {
+   "rid": "5bc7395b32d1_s19",
+   "cfg_hash": "5bc7395b32d1",
+   "seed": 19,
+   "tags": [
+    "qikan_efclient_wa_ext"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "5bc7395b32d1_s20": {
+   "rid": "5bc7395b32d1_s20",
+   "cfg_hash": "5bc7395b32d1",
+   "seed": 20,
+   "tags": [
+    "qikan_efclient_wa_ext"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "5bc7395b32d1_s21": {
+   "rid": "5bc7395b32d1_s21",
+   "cfg_hash": "5bc7395b32d1",
+   "seed": 21,
+   "tags": [
+    "qikan_efclient_wa_ext"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "5bc7395b32d1_s22": {
+   "rid": "5bc7395b32d1_s22",
+   "cfg_hash": "5bc7395b32d1",
+   "seed": 22,
+   "tags": [
+    "qikan_efclient_wa_ext"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "5bc7395b32d1_s23": {
+   "rid": "5bc7395b32d1_s23",
+   "cfg_hash": "5bc7395b32d1",
+   "seed": 23,
+   "tags": [
+    "qikan_efclient_wa_ext"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "5bc7395b32d1_s24": {
+   "rid": "5bc7395b32d1_s24",
+   "cfg_hash": "5bc7395b32d1",
+   "seed": 24,
+   "tags": [
+    "qikan_efclient_wa_ext"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "5bc7395b32d1_s25": {
+   "rid": "5bc7395b32d1_s25",
+   "cfg_hash": "5bc7395b32d1",
+   "seed": 25,
+   "tags": [
+    "qikan_efclient_wa_ext"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "5bc7395b32d1_s26": {
+   "rid": "5bc7395b32d1_s26",
+   "cfg_hash": "5bc7395b32d1",
+   "seed": 26,
+   "tags": [
+    "qikan_efclient_wa_ext"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "5bc7395b32d1_s27": {
+   "rid": "5bc7395b32d1_s27",
+   "cfg_hash": "5bc7395b32d1",
+   "seed": 27,
+   "tags": [
+    "qikan_efclient_wa_ext"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "5bc7395b32d1_s28": {
+   "rid": "5bc7395b32d1_s28",
+   "cfg_hash": "5bc7395b32d1",
+   "seed": 28,
+   "tags": [
+    "qikan_efclient_wa_ext"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "5bc7395b32d1_s29": {
+   "rid": "5bc7395b32d1_s29",
+   "cfg_hash": "5bc7395b32d1",
+   "seed": 29,
+   "tags": [
+    "qikan_efclient_wa_ext"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "5bc7395b32d1_s30": {
+   "rid": "5bc7395b32d1_s30",
+   "cfg_hash": "5bc7395b32d1",
+   "seed": 30,
+   "tags": [
+    "qikan_efclient_wa_ext"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "5bc7395b32d1_s31": {
+   "rid": "5bc7395b32d1_s31",
+   "cfg_hash": "5bc7395b32d1",
+   "seed": 31,
+   "tags": [
+    "qikan_efclient_wa_ext"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1144.1
+  },
+  "00868f1ce18b_s16": {
+   "rid": "00868f1ce18b_s16",
+   "cfg_hash": "00868f1ce18b",
+   "seed": 16,
+   "tags": [
+    "qikan_efclient_perm"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 953.4
+  },
+  "00868f1ce18b_s17": {
+   "rid": "00868f1ce18b_s17",
+   "cfg_hash": "00868f1ce18b",
+   "seed": 17,
+   "tags": [
+    "qikan_efclient_perm"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 953.4
+  },
+  "00868f1ce18b_s18": {
+   "rid": "00868f1ce18b_s18",
+   "cfg_hash": "00868f1ce18b",
+   "seed": 18,
+   "tags": [
+    "qikan_efclient_perm"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 953.4
+  },
+  "00868f1ce18b_s19": {
+   "rid": "00868f1ce18b_s19",
+   "cfg_hash": "00868f1ce18b",
+   "seed": 19,
+   "tags": [
+    "qikan_efclient_perm"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 953.4
+  },
+  "00868f1ce18b_s20": {
+   "rid": "00868f1ce18b_s20",
+   "cfg_hash": "00868f1ce18b",
+   "seed": 20,
+   "tags": [
+    "qikan_efclient_perm"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 953.4
+  },
+  "00868f1ce18b_s21": {
+   "rid": "00868f1ce18b_s21",
+   "cfg_hash": "00868f1ce18b",
+   "seed": 21,
+   "tags": [
+    "qikan_efclient_perm"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 953.4
+  },
+  "00868f1ce18b_s22": {
+   "rid": "00868f1ce18b_s22",
+   "cfg_hash": "00868f1ce18b",
+   "seed": 22,
+   "tags": [
+    "qikan_efclient_perm"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 953.4
+  },
+  "00868f1ce18b_s23": {
+   "rid": "00868f1ce18b_s23",
+   "cfg_hash": "00868f1ce18b",
+   "seed": 23,
+   "tags": [
+    "qikan_efclient_perm"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 953.4
+  },
+  "00868f1ce18b_s24": {
+   "rid": "00868f1ce18b_s24",
+   "cfg_hash": "00868f1ce18b",
+   "seed": 24,
+   "tags": [
+    "qikan_efclient_perm"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 953.4
+  },
+  "00868f1ce18b_s25": {
+   "rid": "00868f1ce18b_s25",
+   "cfg_hash": "00868f1ce18b",
+   "seed": 25,
+   "tags": [
+    "qikan_efclient_perm"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 953.4
+  },
+  "00868f1ce18b_s26": {
+   "rid": "00868f1ce18b_s26",
+   "cfg_hash": "00868f1ce18b",
+   "seed": 26,
+   "tags": [
+    "qikan_efclient_perm"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 953.4
+  },
+  "00868f1ce18b_s27": {
+   "rid": "00868f1ce18b_s27",
+   "cfg_hash": "00868f1ce18b",
+   "seed": 27,
+   "tags": [
+    "qikan_efclient_perm"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 953.4
+  },
+  "00868f1ce18b_s28": {
+   "rid": "00868f1ce18b_s28",
+   "cfg_hash": "00868f1ce18b",
+   "seed": 28,
+   "tags": [
+    "qikan_efclient_perm"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 953.4
+  },
+  "00868f1ce18b_s29": {
+   "rid": "00868f1ce18b_s29",
+   "cfg_hash": "00868f1ce18b",
+   "seed": 29,
+   "tags": [
+    "qikan_efclient_perm"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 953.4
+  },
+  "00868f1ce18b_s30": {
+   "rid": "00868f1ce18b_s30",
+   "cfg_hash": "00868f1ce18b",
+   "seed": 30,
+   "tags": [
+    "qikan_efclient_perm"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 953.4
+  },
+  "00868f1ce18b_s31": {
+   "rid": "00868f1ce18b_s31",
+   "cfg_hash": "00868f1ce18b",
+   "seed": 31,
+   "tags": [
+    "qikan_efclient_perm"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 953.4
+  },
+  "dfa9dc41c2c4_s16": {
+   "rid": "dfa9dc41c2c4_s16",
+   "cfg_hash": "dfa9dc41c2c4",
+   "seed": 16,
+   "tags": [
+    "qikan_efclient_q4"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1271.2
+  },
+  "dfa9dc41c2c4_s17": {
+   "rid": "dfa9dc41c2c4_s17",
+   "cfg_hash": "dfa9dc41c2c4",
+   "seed": 17,
+   "tags": [
+    "qikan_efclient_q4"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1271.2
+  },
+  "dfa9dc41c2c4_s18": {
+   "rid": "dfa9dc41c2c4_s18",
+   "cfg_hash": "dfa9dc41c2c4",
+   "seed": 18,
+   "tags": [
+    "qikan_efclient_q4"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1271.2
+  },
+  "dfa9dc41c2c4_s19": {
+   "rid": "dfa9dc41c2c4_s19",
+   "cfg_hash": "dfa9dc41c2c4",
+   "seed": 19,
+   "tags": [
+    "qikan_efclient_q4"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1271.2
+  },
+  "dfa9dc41c2c4_s20": {
+   "rid": "dfa9dc41c2c4_s20",
+   "cfg_hash": "dfa9dc41c2c4",
+   "seed": 20,
+   "tags": [
+    "qikan_efclient_q4"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1271.2
+  },
+  "dfa9dc41c2c4_s21": {
+   "rid": "dfa9dc41c2c4_s21",
+   "cfg_hash": "dfa9dc41c2c4",
+   "seed": 21,
+   "tags": [
+    "qikan_efclient_q4"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1271.2
+  },
+  "dfa9dc41c2c4_s22": {
+   "rid": "dfa9dc41c2c4_s22",
+   "cfg_hash": "dfa9dc41c2c4",
+   "seed": 22,
+   "tags": [
+    "qikan_efclient_q4"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1271.2
+  },
+  "dfa9dc41c2c4_s23": {
+   "rid": "dfa9dc41c2c4_s23",
+   "cfg_hash": "dfa9dc41c2c4",
+   "seed": 23,
+   "tags": [
+    "qikan_efclient_q4"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1271.2
+  },
+  "dfa9dc41c2c4_s24": {
+   "rid": "dfa9dc41c2c4_s24",
+   "cfg_hash": "dfa9dc41c2c4",
+   "seed": 24,
+   "tags": [
+    "qikan_efclient_q4"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1271.2
+  },
+  "dfa9dc41c2c4_s25": {
+   "rid": "dfa9dc41c2c4_s25",
+   "cfg_hash": "dfa9dc41c2c4",
+   "seed": 25,
+   "tags": [
+    "qikan_efclient_q4"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1271.2
+  },
+  "dfa9dc41c2c4_s26": {
+   "rid": "dfa9dc41c2c4_s26",
+   "cfg_hash": "dfa9dc41c2c4",
+   "seed": 26,
+   "tags": [
+    "qikan_efclient_q4"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1271.2
+  },
+  "dfa9dc41c2c4_s27": {
+   "rid": "dfa9dc41c2c4_s27",
+   "cfg_hash": "dfa9dc41c2c4",
+   "seed": 27,
+   "tags": [
+    "qikan_efclient_q4"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1271.2
+  },
+  "dfa9dc41c2c4_s28": {
+   "rid": "dfa9dc41c2c4_s28",
+   "cfg_hash": "dfa9dc41c2c4",
+   "seed": 28,
+   "tags": [
+    "qikan_efclient_q4"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1271.2
+  },
+  "dfa9dc41c2c4_s29": {
+   "rid": "dfa9dc41c2c4_s29",
+   "cfg_hash": "dfa9dc41c2c4",
+   "seed": 29,
+   "tags": [
+    "qikan_efclient_q4"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1271.2
+  },
+  "dfa9dc41c2c4_s30": {
+   "rid": "dfa9dc41c2c4_s30",
+   "cfg_hash": "dfa9dc41c2c4",
+   "seed": 30,
+   "tags": [
+    "qikan_efclient_q4"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1271.2
+  },
+  "dfa9dc41c2c4_s31": {
+   "rid": "dfa9dc41c2c4_s31",
+   "cfg_hash": "dfa9dc41c2c4",
+   "seed": 31,
+   "tags": [
+    "qikan_efclient_q4"
+   ],
+   "groups": [
+    "G2"
+   ],
+   "wave": 6,
+   "est_s": 1271.2
   }
  },
  "groups": {
@@ -92812,6 +99454,849 @@
     }
    ],
    "note": "TH\u0102M D\u00d2 / \u0110\u1ed8 NH\u1ea0Y (Amendment 5). Nh\u01b0 F1, tr\u00ean RESISC45 (R2 d\u01b0\u1edbi EF \u0111\u00e3 s\u1eeda).\n"
+  },
+  "G1": {
+   "wave": 6,
+   "file": "g1_confirm.yaml",
+   "cells": [
+    {
+     "tag": "efclient_wa",
+     "cfg_hash": "056349430c99",
+     "params": {
+      "ef": "client",
+      "arm": "wa"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "efclient_wa_ext",
+     "cfg_hash": "525923a8fe14",
+     "params": {
+      "ef": "client",
+      "arm": "wa_ext"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "efclient_perm",
+     "cfg_hash": "896cc5bc1de0",
+     "params": {
+      "ef": "client",
+      "arm": "perm"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "efclient_q4",
+     "cfg_hash": "a46147669ed7",
+     "params": {
+      "ef": "client",
+      "arm": "q4"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "efclient_q8",
+     "cfg_hash": "8e0a9084fd94",
+     "params": {
+      "ef": "client",
+      "arm": "q8"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "efnone_tk20",
+     "cfg_hash": "4ed292c5b090",
+     "params": {
+      "ef": "none",
+      "arm": "tk20"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "gssvalbard_efclient_wa",
+     "cfg_hash": "56e5026ef38d",
+     "params": {
+      "gs_subset": [
+       "svalbard"
+      ],
+      "ef": "client",
+      "arm": "wa"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "gssvalbard_efclient_wa_ext",
+     "cfg_hash": "ef379fb32043",
+     "params": {
+      "gs_subset": [
+       "svalbard"
+      ],
+      "ef": "client",
+      "arm": "wa_ext"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "gssvalbard_efclient_q4",
+     "cfg_hash": "1fa94d233cc3",
+     "params": {
+      "gs_subset": [
+       "svalbard"
+      ],
+      "ef": "client",
+      "arm": "q4"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "gssvalbard_efclient_q8",
+     "cfg_hash": "0c70af7a6e59",
+     "params": {
+      "gs_subset": [
+       "svalbard"
+      ],
+      "ef": "client",
+      "arm": "q8"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "gssvalbard+punta_arenas_efclient_wa",
+     "cfg_hash": "0b5f96069292",
+     "params": {
+      "gs_subset": [
+       "svalbard",
+       "punta_arenas"
+      ],
+      "ef": "client",
+      "arm": "wa"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "gssvalbard+punta_arenas_efclient_wa_ext",
+     "cfg_hash": "43b9b0a6e1f6",
+     "params": {
+      "gs_subset": [
+       "svalbard",
+       "punta_arenas"
+      ],
+      "ef": "client",
+      "arm": "wa_ext"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "gssvalbard+punta_arenas_efclient_q4",
+     "cfg_hash": "d51bfcfda977",
+     "params": {
+      "gs_subset": [
+       "svalbard",
+       "punta_arenas"
+      ],
+      "ef": "client",
+      "arm": "q4"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "gssvalbard+punta_arenas_efclient_q8",
+     "cfg_hash": "c8131ec1fa1f",
+     "params": {
+      "gs_subset": [
+       "svalbard",
+       "punta_arenas"
+      ],
+      "ef": "client",
+      "arm": "q8"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "gssvalbard_efnone_tk20",
+     "cfg_hash": "f2b782ab6e21",
+     "params": {
+      "gs_subset": [
+       "svalbard"
+      ],
+      "ef": "none",
+      "arm": "tk20"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "gssvalbard+punta_arenas_efnone_tk20",
+     "cfg_hash": "11e66a5a9edd",
+     "params": {
+      "gs_subset": [
+       "svalbard",
+       "punta_arenas"
+      ],
+      "ef": "none",
+      "arm": "tk20"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "r1200_efclient_wa",
+     "cfg_hash": "4a2719b815b8",
+     "params": {
+      "rate_down_bps": 1200,
+      "ef": "client",
+      "arm": "wa"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "r1200_efclient_wa_ext",
+     "cfg_hash": "9385241dbf46",
+     "params": {
+      "rate_down_bps": 1200,
+      "ef": "client",
+      "arm": "wa_ext"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "r1200_efclient_q4",
+     "cfg_hash": "e30708890909",
+     "params": {
+      "rate_down_bps": 1200,
+      "ef": "client",
+      "arm": "q4"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "r1200_efclient_q8",
+     "cfg_hash": "4dc77fe74d88",
+     "params": {
+      "rate_down_bps": 1200,
+      "ef": "client",
+      "arm": "q8"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "r1200_efnone_tk20",
+     "cfg_hash": "6723f86e88f5",
+     "params": {
+      "rate_down_bps": 1200,
+      "ef": "none",
+      "arm": "tk20"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "u0p125_efclient_wa",
+     "cfg_hash": "792330b95746",
+     "params": {
+      "rate_up_ratio": 0.125,
+      "ef": "client",
+      "arm": "wa"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "u0p125_efclient_wa_ext",
+     "cfg_hash": "5d598c822371",
+     "params": {
+      "rate_up_ratio": 0.125,
+      "ef": "client",
+      "arm": "wa_ext"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "u0p125_efclient_q4",
+     "cfg_hash": "291777748047",
+     "params": {
+      "rate_up_ratio": 0.125,
+      "ef": "client",
+      "arm": "q4"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "u0p125_efclient_q8",
+     "cfg_hash": "e38fde03c9ea",
+     "params": {
+      "rate_up_ratio": 0.125,
+      "ef": "client",
+      "arm": "q8"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "u0p125_efnone_tk20",
+     "cfg_hash": "55ed6380ed1c",
+     "params": {
+      "rate_up_ratio": 0.125,
+      "ef": "none",
+      "arm": "tk20"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    }
+   ],
+   "note": "KH\u1eb2NG \u0110\u1ecaNH (Amendment 7), seed M\u1edaI 16\u201331, thi\u1ebft k\u1ebf EF \u0111\u00fang (ef=client). EuroSAT, QI-KAN 19,5k. A7-1: l\u1eb7p l\u1ea1i R1b (wa \u2212 perm) v\u00e0 H5 (wa_ext \u2212 wa, AUC) \u1edf c\u1ea5u h\u00ecnh c\u01a1 s\u1edf 2,4 kbps, 4 tr\u1ea1m. A7-2: gi\u00e1 tr\u1ecb th\u00f4ng tin c\u1eeda s\u1ed5 \u1edf 4 ch\u1ebf \u0111\u1ed9 khan hi\u1ebfm, WA (prereg / Pareto) \u2212 q4 c\u1ed1 \u0111\u1ecbnh. q8 v\u00e0 top-20 % (ef=none, ch\u1ebf \u0111\u1ed9 EF t\u1ed1t nh\u1ea5t c\u1ee7a n\u00f3) ch\u1ec9 b\u00e1o m\u00f4 t\u1ea3.\n"
+  },
+  "G2": {
+   "wave": 6,
+   "file": "g2_confirm.yaml",
+   "cells": [
+    {
+     "tag": "qikan_efclient_wa",
+     "cfg_hash": "4eb4ff28e4ec",
+     "params": {
+      "family": "qikan",
+      "ef": "client",
+      "arm": "wa"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "qikan_efclient_wa_ext",
+     "cfg_hash": "5bc7395b32d1",
+     "params": {
+      "family": "qikan",
+      "ef": "client",
+      "arm": "wa_ext"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "qikan_efclient_perm",
+     "cfg_hash": "00868f1ce18b",
+     "params": {
+      "family": "qikan",
+      "ef": "client",
+      "arm": "perm"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "tag": "qikan_efclient_q4",
+     "cfg_hash": "dfa9dc41c2c4",
+     "params": {
+      "family": "qikan",
+      "ef": "client",
+      "arm": "q4"
+     },
+     "seeds": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ]
+    }
+   ],
+   "note": "KH\u1eb2NG \u0110\u1ecaNH (Amendment 7), seed M\u1edaI 16\u201331, ef=client. RESISC45, QI-KAN ~25k. A7-1: l\u1eb7p l\u1ea1i R2 (wa \u2212 perm). wa_ext v\u00e0 q4 b\u00e1o m\u00f4 t\u1ea3.\n"
   }
  },
  "shards": {
@@ -100763,6 +108248,510 @@
    ],
    "est_core_h": 32.92,
    "est_makespan_h": 8.24
+  },
+  "w6s0": {
+   "jobs": [
+    "dfa9dc41c2c4_s16",
+    "dfa9dc41c2c4_s20",
+    "dfa9dc41c2c4_s24",
+    "dfa9dc41c2c4_s28",
+    "4eb4ff28e4ec_s16",
+    "4eb4ff28e4ec_s20",
+    "4eb4ff28e4ec_s24",
+    "4eb4ff28e4ec_s28",
+    "5bc7395b32d1_s16",
+    "5bc7395b32d1_s20",
+    "5bc7395b32d1_s24",
+    "5bc7395b32d1_s28",
+    "00868f1ce18b_s16",
+    "00868f1ce18b_s20",
+    "00868f1ce18b_s24",
+    "00868f1ce18b_s28",
+    "a46147669ed7_s16",
+    "a46147669ed7_s20",
+    "a46147669ed7_s24",
+    "a46147669ed7_s28",
+    "8e0a9084fd94_s16",
+    "8e0a9084fd94_s20",
+    "8e0a9084fd94_s24",
+    "8e0a9084fd94_s28",
+    "4ed292c5b090_s16",
+    "4ed292c5b090_s20",
+    "4ed292c5b090_s24",
+    "4ed292c5b090_s28",
+    "1fa94d233cc3_s16",
+    "1fa94d233cc3_s20",
+    "1fa94d233cc3_s24",
+    "1fa94d233cc3_s28",
+    "0c70af7a6e59_s16",
+    "0c70af7a6e59_s20",
+    "0c70af7a6e59_s24",
+    "0c70af7a6e59_s28",
+    "d51bfcfda977_s16",
+    "d51bfcfda977_s20",
+    "d51bfcfda977_s24",
+    "d51bfcfda977_s28",
+    "c8131ec1fa1f_s16",
+    "c8131ec1fa1f_s20",
+    "c8131ec1fa1f_s24",
+    "c8131ec1fa1f_s28",
+    "f2b782ab6e21_s16",
+    "f2b782ab6e21_s20",
+    "f2b782ab6e21_s24",
+    "f2b782ab6e21_s28",
+    "11e66a5a9edd_s16",
+    "11e66a5a9edd_s20",
+    "11e66a5a9edd_s24",
+    "11e66a5a9edd_s28",
+    "e30708890909_s16",
+    "e30708890909_s20",
+    "e30708890909_s24",
+    "e30708890909_s28",
+    "4dc77fe74d88_s16",
+    "4dc77fe74d88_s20",
+    "4dc77fe74d88_s24",
+    "4dc77fe74d88_s28",
+    "6723f86e88f5_s16",
+    "6723f86e88f5_s20",
+    "6723f86e88f5_s24",
+    "6723f86e88f5_s28",
+    "291777748047_s16",
+    "291777748047_s20",
+    "291777748047_s24",
+    "291777748047_s28",
+    "e38fde03c9ea_s16",
+    "e38fde03c9ea_s20",
+    "e38fde03c9ea_s24",
+    "e38fde03c9ea_s28",
+    "55ed6380ed1c_s16",
+    "55ed6380ed1c_s20",
+    "55ed6380ed1c_s24",
+    "55ed6380ed1c_s28",
+    "056349430c99_s16",
+    "056349430c99_s20",
+    "056349430c99_s24",
+    "056349430c99_s28",
+    "525923a8fe14_s16",
+    "525923a8fe14_s20",
+    "525923a8fe14_s24",
+    "525923a8fe14_s28",
+    "56e5026ef38d_s16",
+    "56e5026ef38d_s20",
+    "56e5026ef38d_s24",
+    "56e5026ef38d_s28",
+    "ef379fb32043_s16",
+    "ef379fb32043_s20",
+    "ef379fb32043_s24",
+    "ef379fb32043_s28",
+    "0b5f96069292_s16",
+    "0b5f96069292_s20",
+    "0b5f96069292_s24",
+    "0b5f96069292_s28",
+    "43b9b0a6e1f6_s16",
+    "43b9b0a6e1f6_s20",
+    "43b9b0a6e1f6_s24",
+    "43b9b0a6e1f6_s28",
+    "4a2719b815b8_s16",
+    "4a2719b815b8_s20",
+    "4a2719b815b8_s24",
+    "4a2719b815b8_s28",
+    "9385241dbf46_s16",
+    "9385241dbf46_s20",
+    "9385241dbf46_s24",
+    "9385241dbf46_s28",
+    "792330b95746_s16",
+    "792330b95746_s20",
+    "792330b95746_s24",
+    "792330b95746_s28",
+    "5d598c822371_s16",
+    "5d598c822371_s20",
+    "5d598c822371_s24",
+    "5d598c822371_s28",
+    "896cc5bc1de0_s16",
+    "896cc5bc1de0_s20",
+    "896cc5bc1de0_s24",
+    "896cc5bc1de0_s28"
+   ],
+   "est_core_h": 30.58,
+   "est_makespan_h": 7.65
+  },
+  "w6s1": {
+   "jobs": [
+    "dfa9dc41c2c4_s17",
+    "dfa9dc41c2c4_s21",
+    "dfa9dc41c2c4_s25",
+    "dfa9dc41c2c4_s29",
+    "4eb4ff28e4ec_s17",
+    "4eb4ff28e4ec_s21",
+    "4eb4ff28e4ec_s25",
+    "4eb4ff28e4ec_s29",
+    "5bc7395b32d1_s17",
+    "5bc7395b32d1_s21",
+    "5bc7395b32d1_s25",
+    "5bc7395b32d1_s29",
+    "00868f1ce18b_s17",
+    "00868f1ce18b_s21",
+    "00868f1ce18b_s25",
+    "00868f1ce18b_s29",
+    "a46147669ed7_s17",
+    "a46147669ed7_s21",
+    "a46147669ed7_s25",
+    "a46147669ed7_s29",
+    "8e0a9084fd94_s17",
+    "8e0a9084fd94_s21",
+    "8e0a9084fd94_s25",
+    "8e0a9084fd94_s29",
+    "4ed292c5b090_s17",
+    "4ed292c5b090_s21",
+    "4ed292c5b090_s25",
+    "4ed292c5b090_s29",
+    "1fa94d233cc3_s17",
+    "1fa94d233cc3_s21",
+    "1fa94d233cc3_s25",
+    "1fa94d233cc3_s29",
+    "0c70af7a6e59_s17",
+    "0c70af7a6e59_s21",
+    "0c70af7a6e59_s25",
+    "0c70af7a6e59_s29",
+    "d51bfcfda977_s17",
+    "d51bfcfda977_s21",
+    "d51bfcfda977_s25",
+    "d51bfcfda977_s29",
+    "c8131ec1fa1f_s17",
+    "c8131ec1fa1f_s21",
+    "c8131ec1fa1f_s25",
+    "c8131ec1fa1f_s29",
+    "f2b782ab6e21_s17",
+    "f2b782ab6e21_s21",
+    "f2b782ab6e21_s25",
+    "f2b782ab6e21_s29",
+    "11e66a5a9edd_s17",
+    "11e66a5a9edd_s21",
+    "11e66a5a9edd_s25",
+    "11e66a5a9edd_s29",
+    "e30708890909_s17",
+    "e30708890909_s21",
+    "e30708890909_s25",
+    "e30708890909_s29",
+    "4dc77fe74d88_s17",
+    "4dc77fe74d88_s21",
+    "4dc77fe74d88_s25",
+    "4dc77fe74d88_s29",
+    "6723f86e88f5_s17",
+    "6723f86e88f5_s21",
+    "6723f86e88f5_s25",
+    "6723f86e88f5_s29",
+    "291777748047_s17",
+    "291777748047_s21",
+    "291777748047_s25",
+    "291777748047_s29",
+    "e38fde03c9ea_s17",
+    "e38fde03c9ea_s21",
+    "e38fde03c9ea_s25",
+    "e38fde03c9ea_s29",
+    "55ed6380ed1c_s17",
+    "55ed6380ed1c_s21",
+    "55ed6380ed1c_s25",
+    "55ed6380ed1c_s29",
+    "056349430c99_s17",
+    "056349430c99_s21",
+    "056349430c99_s25",
+    "056349430c99_s29",
+    "525923a8fe14_s17",
+    "525923a8fe14_s21",
+    "525923a8fe14_s25",
+    "525923a8fe14_s29",
+    "56e5026ef38d_s17",
+    "56e5026ef38d_s21",
+    "56e5026ef38d_s25",
+    "56e5026ef38d_s29",
+    "ef379fb32043_s17",
+    "ef379fb32043_s21",
+    "ef379fb32043_s25",
+    "ef379fb32043_s29",
+    "0b5f96069292_s17",
+    "0b5f96069292_s21",
+    "0b5f96069292_s25",
+    "0b5f96069292_s29",
+    "43b9b0a6e1f6_s17",
+    "43b9b0a6e1f6_s21",
+    "43b9b0a6e1f6_s25",
+    "43b9b0a6e1f6_s29",
+    "4a2719b815b8_s17",
+    "4a2719b815b8_s21",
+    "4a2719b815b8_s25",
+    "4a2719b815b8_s29",
+    "9385241dbf46_s17",
+    "9385241dbf46_s21",
+    "9385241dbf46_s25",
+    "9385241dbf46_s29",
+    "792330b95746_s17",
+    "792330b95746_s21",
+    "792330b95746_s25",
+    "792330b95746_s29",
+    "5d598c822371_s17",
+    "5d598c822371_s21",
+    "5d598c822371_s25",
+    "5d598c822371_s29",
+    "896cc5bc1de0_s17",
+    "896cc5bc1de0_s21",
+    "896cc5bc1de0_s25",
+    "896cc5bc1de0_s29"
+   ],
+   "est_core_h": 30.58,
+   "est_makespan_h": 7.65
+  },
+  "w6s2": {
+   "jobs": [
+    "dfa9dc41c2c4_s18",
+    "dfa9dc41c2c4_s22",
+    "dfa9dc41c2c4_s26",
+    "dfa9dc41c2c4_s30",
+    "4eb4ff28e4ec_s18",
+    "4eb4ff28e4ec_s22",
+    "4eb4ff28e4ec_s26",
+    "4eb4ff28e4ec_s30",
+    "5bc7395b32d1_s18",
+    "5bc7395b32d1_s22",
+    "5bc7395b32d1_s26",
+    "5bc7395b32d1_s30",
+    "00868f1ce18b_s18",
+    "00868f1ce18b_s22",
+    "00868f1ce18b_s26",
+    "00868f1ce18b_s30",
+    "a46147669ed7_s18",
+    "a46147669ed7_s22",
+    "a46147669ed7_s26",
+    "a46147669ed7_s30",
+    "8e0a9084fd94_s18",
+    "8e0a9084fd94_s22",
+    "8e0a9084fd94_s26",
+    "8e0a9084fd94_s30",
+    "4ed292c5b090_s18",
+    "4ed292c5b090_s22",
+    "4ed292c5b090_s26",
+    "4ed292c5b090_s30",
+    "1fa94d233cc3_s18",
+    "1fa94d233cc3_s22",
+    "1fa94d233cc3_s26",
+    "1fa94d233cc3_s30",
+    "0c70af7a6e59_s18",
+    "0c70af7a6e59_s22",
+    "0c70af7a6e59_s26",
+    "0c70af7a6e59_s30",
+    "d51bfcfda977_s18",
+    "d51bfcfda977_s22",
+    "d51bfcfda977_s26",
+    "d51bfcfda977_s30",
+    "c8131ec1fa1f_s18",
+    "c8131ec1fa1f_s22",
+    "c8131ec1fa1f_s26",
+    "c8131ec1fa1f_s30",
+    "f2b782ab6e21_s18",
+    "f2b782ab6e21_s22",
+    "f2b782ab6e21_s26",
+    "f2b782ab6e21_s30",
+    "11e66a5a9edd_s18",
+    "11e66a5a9edd_s22",
+    "11e66a5a9edd_s26",
+    "11e66a5a9edd_s30",
+    "e30708890909_s18",
+    "e30708890909_s22",
+    "e30708890909_s26",
+    "e30708890909_s30",
+    "4dc77fe74d88_s18",
+    "4dc77fe74d88_s22",
+    "4dc77fe74d88_s26",
+    "4dc77fe74d88_s30",
+    "6723f86e88f5_s18",
+    "6723f86e88f5_s22",
+    "6723f86e88f5_s26",
+    "6723f86e88f5_s30",
+    "291777748047_s18",
+    "291777748047_s22",
+    "291777748047_s26",
+    "291777748047_s30",
+    "e38fde03c9ea_s18",
+    "e38fde03c9ea_s22",
+    "e38fde03c9ea_s26",
+    "e38fde03c9ea_s30",
+    "55ed6380ed1c_s18",
+    "55ed6380ed1c_s22",
+    "55ed6380ed1c_s26",
+    "55ed6380ed1c_s30",
+    "056349430c99_s18",
+    "056349430c99_s22",
+    "056349430c99_s26",
+    "056349430c99_s30",
+    "525923a8fe14_s18",
+    "525923a8fe14_s22",
+    "525923a8fe14_s26",
+    "525923a8fe14_s30",
+    "56e5026ef38d_s18",
+    "56e5026ef38d_s22",
+    "56e5026ef38d_s26",
+    "56e5026ef38d_s30",
+    "ef379fb32043_s18",
+    "ef379fb32043_s22",
+    "ef379fb32043_s26",
+    "ef379fb32043_s30",
+    "0b5f96069292_s18",
+    "0b5f96069292_s22",
+    "0b5f96069292_s26",
+    "0b5f96069292_s30",
+    "43b9b0a6e1f6_s18",
+    "43b9b0a6e1f6_s22",
+    "43b9b0a6e1f6_s26",
+    "43b9b0a6e1f6_s30",
+    "4a2719b815b8_s18",
+    "4a2719b815b8_s22",
+    "4a2719b815b8_s26",
+    "4a2719b815b8_s30",
+    "9385241dbf46_s18",
+    "9385241dbf46_s22",
+    "9385241dbf46_s26",
+    "9385241dbf46_s30",
+    "792330b95746_s18",
+    "792330b95746_s22",
+    "792330b95746_s26",
+    "792330b95746_s30",
+    "5d598c822371_s18",
+    "5d598c822371_s22",
+    "5d598c822371_s26",
+    "5d598c822371_s30",
+    "896cc5bc1de0_s18",
+    "896cc5bc1de0_s22",
+    "896cc5bc1de0_s26",
+    "896cc5bc1de0_s30"
+   ],
+   "est_core_h": 30.58,
+   "est_makespan_h": 7.65
+  },
+  "w6s3": {
+   "jobs": [
+    "dfa9dc41c2c4_s19",
+    "dfa9dc41c2c4_s23",
+    "dfa9dc41c2c4_s27",
+    "dfa9dc41c2c4_s31",
+    "4eb4ff28e4ec_s19",
+    "4eb4ff28e4ec_s23",
+    "4eb4ff28e4ec_s27",
+    "4eb4ff28e4ec_s31",
+    "5bc7395b32d1_s19",
+    "5bc7395b32d1_s23",
+    "5bc7395b32d1_s27",
+    "5bc7395b32d1_s31",
+    "00868f1ce18b_s19",
+    "00868f1ce18b_s23",
+    "00868f1ce18b_s27",
+    "00868f1ce18b_s31",
+    "a46147669ed7_s19",
+    "a46147669ed7_s23",
+    "a46147669ed7_s27",
+    "a46147669ed7_s31",
+    "8e0a9084fd94_s19",
+    "8e0a9084fd94_s23",
+    "8e0a9084fd94_s27",
+    "8e0a9084fd94_s31",
+    "4ed292c5b090_s19",
+    "4ed292c5b090_s23",
+    "4ed292c5b090_s27",
+    "4ed292c5b090_s31",
+    "1fa94d233cc3_s19",
+    "1fa94d233cc3_s23",
+    "1fa94d233cc3_s27",
+    "1fa94d233cc3_s31",
+    "0c70af7a6e59_s19",
+    "0c70af7a6e59_s23",
+    "0c70af7a6e59_s27",
+    "0c70af7a6e59_s31",
+    "d51bfcfda977_s19",
+    "d51bfcfda977_s23",
+    "d51bfcfda977_s27",
+    "d51bfcfda977_s31",
+    "c8131ec1fa1f_s19",
+    "c8131ec1fa1f_s23",
+    "c8131ec1fa1f_s27",
+    "c8131ec1fa1f_s31",
+    "f2b782ab6e21_s19",
+    "f2b782ab6e21_s23",
+    "f2b782ab6e21_s27",
+    "f2b782ab6e21_s31",
+    "11e66a5a9edd_s19",
+    "11e66a5a9edd_s23",
+    "11e66a5a9edd_s27",
+    "11e66a5a9edd_s31",
+    "e30708890909_s19",
+    "e30708890909_s23",
+    "e30708890909_s27",
+    "e30708890909_s31",
+    "4dc77fe74d88_s19",
+    "4dc77fe74d88_s23",
+    "4dc77fe74d88_s27",
+    "4dc77fe74d88_s31",
+    "6723f86e88f5_s19",
+    "6723f86e88f5_s23",
+    "6723f86e88f5_s27",
+    "6723f86e88f5_s31",
+    "291777748047_s19",
+    "291777748047_s23",
+    "291777748047_s27",
+    "291777748047_s31",
+    "e38fde03c9ea_s19",
+    "e38fde03c9ea_s23",
+    "e38fde03c9ea_s27",
+    "e38fde03c9ea_s31",
+    "55ed6380ed1c_s19",
+    "55ed6380ed1c_s23",
+    "55ed6380ed1c_s27",
+    "55ed6380ed1c_s31",
+    "056349430c99_s19",
+    "056349430c99_s23",
+    "056349430c99_s27",
+    "056349430c99_s31",
+    "525923a8fe14_s19",
+    "525923a8fe14_s23",
+    "525923a8fe14_s27",
+    "525923a8fe14_s31",
+    "56e5026ef38d_s19",
+    "56e5026ef38d_s23",
+    "56e5026ef38d_s27",
+    "56e5026ef38d_s31",
+    "ef379fb32043_s19",
+    "ef379fb32043_s23",
+    "ef379fb32043_s27",
+    "ef379fb32043_s31",
+    "0b5f96069292_s19",
+    "0b5f96069292_s23",
+    "0b5f96069292_s27",
+    "0b5f96069292_s31",
+    "43b9b0a6e1f6_s19",
+    "43b9b0a6e1f6_s23",
+    "43b9b0a6e1f6_s27",
+    "43b9b0a6e1f6_s31",
+    "4a2719b815b8_s19",
+    "4a2719b815b8_s23",
+    "4a2719b815b8_s27",
+    "4a2719b815b8_s31",
+    "9385241dbf46_s19",
+    "9385241dbf46_s23",
+    "9385241dbf46_s27",
+    "9385241dbf46_s31",
+    "792330b95746_s19",
+    "792330b95746_s23",
+    "792330b95746_s27",
+    "792330b95746_s31",
+    "5d598c822371_s19",
+    "5d598c822371_s23",
+    "5d598c822371_s27",
+    "5d598c822371_s31",
+    "896cc5bc1de0_s19",
+    "896cc5bc1de0_s23",
+    "896cc5bc1de0_s27",
+    "896cc5bc1de0_s31"
+   ],
+   "est_core_h": 30.58,
+   "est_makespan_h": 7.65
   }
  }
 }

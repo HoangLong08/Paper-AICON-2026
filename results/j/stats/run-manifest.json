@@ -1,8 +1,8 @@
 {
   "experiment": "journal_stats",
-  "git_commit": "0195f5bedb02289e6907bf0b357134b3db6d424b",
+  "git_commit": "e8a1921bc5add6ec6c304fc493bb38be94fefc57",
   "git_dirty": true,
-  "config_hash": "5dd1063a377533d2",
+  "config_hash": "7a4064d0907494cc",
   "seeds": null,
   "config": {
     "plan_groups": [
@@ -26,10 +26,12 @@
       "E5c",
       "F1",
       "F2",
+      "G1",
+      "G2",
       "W0"
     ]
   },
-  "timestamp_utc": "2026-12-02T10:14:32.209495+00:00",
+  "timestamp_utc": "2026-12-02T12:09:56.838066+00:00",
   "lib_versions": {
     "python": "3.13.5",
     "numpy": "2.4.2",

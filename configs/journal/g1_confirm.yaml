@@ -1,0 +1,17 @@
+group: G1
+wave: 6
+note: >
+  KHẲNG ĐỊNH (Amendment 7), seed MỚI 16–31, thiết kế EF đúng (ef=client). EuroSAT, QI-KAN 19,5k.
+  A7-1: lặp lại R1b (wa − perm) và H5 (wa_ext − wa, AUC) ở cấu hình cơ sở 2,4 kbps, 4 trạm.
+  A7-2: giá trị thông tin cửa sổ ở 4 chế độ khan hiếm, WA (prereg / Pareto) − q4 cố định.
+  q8 và top-20 % (ef=none, chế độ EF tốt nhất của nó) chỉ báo mô tả.
+seeds: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+cells:
+  - product: {ef: [client], arm: [wa, wa_ext, perm, q4, q8]}
+  - product: {ef: [none], arm: [tk20]}
+  - product: {gs_subset: [[svalbard], [svalbard, punta_arenas]], ef: [client], arm: [wa, wa_ext, q4, q8]}
+  - product: {gs_subset: [[svalbard], [svalbard, punta_arenas]], ef: [none], arm: [tk20]}
+  - product: {rate_down_bps: [1200], ef: [client], arm: [wa, wa_ext, q4, q8]}
+  - product: {rate_down_bps: [1200], ef: [none], arm: [tk20]}
+  - product: {rate_up_ratio: [0.125], ef: [client], arm: [wa, wa_ext, q4, q8]}
+  - product: {rate_up_ratio: [0.125], ef: [none], arm: [tk20]}

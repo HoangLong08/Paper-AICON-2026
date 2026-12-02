@@ -187,6 +187,38 @@ def tab_A6():
           "& Verdict", rows, wide=True)
 
 
+def tab_A7():
+    a7 = CONF.get("A7", {})
+    if "A7_1" not in a7:
+        return
+    rows = []
+    lab1 = {"R1b-r": "EuroSAT 2.4\\,kbps: WA $>$ permuted, acc@7d", "R2-r": "RESISC45: WA $>$ permuted, acc@7d",
+            "H5-r": "WA (Pareto) $>$ WA (prereg.), AUC"}
+    reg = {"gssvalbard": "1 station", "gssvalbard+punta_arenas": "2 stations", "r1200": "1.2\\,kbps",
+           "u0p125": "uplink 1/8"}
+
+    def row(code, stmt, d):
+        if d["verdict"] == "PENDING":
+            return f"{code} & {stmt} & 16--31 & -- & -- & -- & -- & pending (wave 6)"
+        flag = "$^\\ast$" if d.get("sign_disagreement") else ""
+        return _conf_row(code, stmt + flag, "16--31", d["test"], "yes" if d["verdict"] == "CONFIRMED" else "no")
+
+    for k, d in a7["A7_1"].items():
+        rows.append(row(k, lab1[k], d))
+    rows.append("\\midrule")
+    for k, d in a7["A7_2"].items():
+        rho, lad = k.split(":")
+        rows.append(row("A7-2", f"{reg[rho]}: WA ({'prereg.' if lad == 'wa' else 'Pareto'}) $>$ fixed 4-bit, acc@7d", d))
+    table("tab_A7", "Amendment~7: confirmatory tests on fresh seeds 16--31 under the correct error-feedback design "
+          "(client-side EF only; wave~6). Top block: replication family (Holm, $m=3$); bottom block: value of "
+          "window information in four scarce-contact regimes, window-aware against the strongest uninformed "
+          "policy (fixed 4-bit, chosen on seeds 0--15), Holm over $m=8$; a regime counts as showing value when "
+          "either ladder is confirmed. Thresholds and columns as in Table~\\ref{tab:confirm}. $^\\ast$: the sign "
+          "differs on another metric.", "tab:A7", "llcccccc",
+          "Test & Statement & Seeds & $\\Delta$ [95\\% CI] & HL [CI] & $r_\\mathrm{rb}$ & $p_\\mathrm{Holm}$ "
+          "& Confirmed", rows, wide=True)
+
+
 def tab_stability():
     """eic W1: AUC và last-24h cho mọi tương phản mà văn xuôi dựa vào."""
     spec = [("Base (2.4\\,kbps, $K{=}4$)", [("WA (prereg.)", "E3", "wa_r2400"), ("WA (Pareto)", "A1", "r2400_wa_ext"),
@@ -273,7 +305,8 @@ def tab_A2A3():
 
 
 def cell_h(h):
-    r = CELLS[CELLS.cfg_hash == h]
+    # chỉ dòng của wave ≤ 5 (seed 0–15); nhóm G (wave 6, seed 16–31) dùng chung cfg_hash
+    r = CELLS[(CELLS.cfg_hash == h) & (CELLS.wave <= 5)]
     r = r[r.n > 0]
     return None if not len(r) else r.iloc[0]
 
@@ -473,7 +506,7 @@ def macros():
 
 
 def main():
-    for f in (tab_confirm, tab_A6, tab_R1, tab_E3, tab_A1, tab_A2A3, tab_F, tab_stability, tab_B, tab_E4, tab_E5c,
+    for f in (tab_confirm, tab_A6, tab_A7, tab_R1, tab_E3, tab_A1, tab_A2A3, tab_F, tab_stability, tab_B, tab_E4, tab_E5c,
               tab_C, tab_D, tab_E1, tab_E2, macros):
         try:
             f()

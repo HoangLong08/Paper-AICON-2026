@@ -171,3 +171,43 @@ E1/E1b (tập trung; quét lr và n_freq — công bằng của phát hiện âm
 - (iii) Mọi tương phản "WA so với cố định tốt nhất" (kể cả q4) theo từng chế độ liên kết trong F1 (1,2 / 2,4 / 9,6 kbps, một trạm) là THĂM DÒ, sinh giả thuyết.
 
 **Không được làm.** Không đổi family, chỉ số, seed hay quy tắc sau khi tải output wave 5. Không gộp số `ef=both` với `ef=client` trong cùng một kiểm định.
+
+## Amendment 7 — 02/12/2026 ~19:30, TRƯỚC khi đẩy wave 6 và TRƯỚC khi tải bất kỳ output nào của wave 5 (5 notebook wave 5 còn RUNNING). Wave 6: kiểm định KHẲNG ĐỊNH trên seed MỚI 16–31, dưới thiết kế EF đúng (`ef=client`).
+
+**Lý do.** Review phương pháp ARS (W1, W4, W5) chỉ ra ba điều. Phán quyết khẳng định của Amendment 4 được tính trên bản cài lỗi. Amendment 5–6 chỉ là độ nhạy. Bản đồ chế độ "WA có ích khi liên lạc khan hiếm" được ghép hậu nghiệm. Wave 6 lặp lại các kiểm định chính và kiểm định trước bản đồ chế độ, trên seed chưa từng chạy (16–31), với thiết kế đúng. Cell ở `configs/journal/g1_confirm.yaml` (nhóm G1, EuroSAT, QI-KAN 19,5k) và `g2_confirm.yaml` (nhóm G2, RESISC45, QI-KAN ~25k), 30 cell × 16 seed = 480 run.
+
+**Ngưỡng chung (như Amendment 4).** Wilcoxon signed-rank hai phía ghép theo seed; Δ theo chiều dự đoán; p_Holm < 0,05; |r_rb| > 0,5. Báo kèm bootstrap 95 % CI và Hodges–Lehmann với CI chính xác.
+
+**Family A7-1, lặp lại (Holm, m = 3).**
+
+| Mã | Tương phản (`ef=client`, seed 16–31) | Chỉ số |
+|---|---|---|
+| R1b-r | `G1/efclient_wa` − `G1/efclient_perm` (EuroSAT, 2,4 kbps, 4 trạm) | acc@7d |
+| R2-r | `G2/qikan_efclient_wa` − `G2/qikan_efclient_perm` (RESISC45) | acc@7d |
+| H5-r | `G1/efclient_wa_ext` − `G1/efclient_wa` | AUC chuẩn hoá |
+
+**Family A7-2, giá trị thông tin cửa sổ ở chế độ khan hiếm (Holm, m = 8).** Có 4 chế độ ρ:
+- 1 trạm: `gssvalbard`;
+- 2 trạm: `gssvalbard+punta_arenas`;
+- 1,2 kbps: `r1200`;
+- uplink 1/8: `u0p125`.
+
+Mỗi ρ có 2 thang L ∈ {prereg (`wa`), Pareto (`wa_ext`)}. Tương phản là `G1/<ρ>_efclient_<L>` − `G1/<ρ>_efclient_q4`, trên acc@7d. Chế độ ρ được kết luận "thông tin cửa sổ có giá trị" khi ít nhất một thang đạt ngưỡng trong family Holm m = 8.
+
+q4 cố định là chính sách không dùng thông tin mạnh nhất. Nó được chọn bằng dữ liệu thăm dò trên seed 0–15 (A1, B1, B2, C1), độc lập với seed kiểm định.
+
+**Báo kèm (mô tả, không bôi đậm).**
+- AUC và last-24h của mọi tương phản khẳng định, kèm cờ khi khác dấu.
+- WA − q8 (`ef=client`) và WA − top-20 % 8-bit ở chế độ EF tốt nhất của nó (`ef=none`, theo A3), ở mọi chế độ.
+- Vùng cơ sở (2,4 kbps, 4 trạm): WA − q4. Dự đoán là ≤ 0. Chỉ báo CI, vì không kiểm định được giả thuyết không.
+- R2 với thang Pareto: `G2/qikan_efclient_wa_ext` − `G2/qikan_efclient_perm`.
+
+**Quan hệ với các amendment trước.**
+- Amendment 4 (thiết kế lỗi, seed 0–15) là bản ghi.
+- Amendment 6 (thiết kế đúng, seed 0–15) là độ nhạy, với quy tắc GIỮ / HẠ MỨC / RÚT.
+- **Amendment 7 (thiết kế đúng, seed 16–31) quyết định câu chữ "confirmed" cho thiết kế đúng trong bài journal.** Nếu A6 và A7 khác chiều thì báo cả hai và không viết "confirmed".
+
+**Không được làm.**
+- Không đổi family, chỉ số, thang, baseline hay seed sau khi thấy output wave 5 hoặc wave 6.
+- Không gộp seed 0–15 với 16–31 trong cùng một kiểm định.
+- Chạy bù job thiếu do timeout là được.

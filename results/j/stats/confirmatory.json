@@ -1535,5 +1535,682 @@
   },
   "h7_best_qikan_client": null,
   "rule": "KEEP: đạt ngưỡng Amendment 4 trong family Holm m=5; QUALIFY: cùng chiều, không đạt; WITHDRAW: mean Δ ngược chiều"
+ },
+ "A7": {
+  "seeds": [
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31
+  ],
+  "A7_1": {
+   "R1b-r": {
+    "metric": "acc_final",
+    "test": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "other_metrics": {
+     "acc_auc_norm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     },
+     "acc_last24h": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     }
+    },
+    "sign_disagreement": false,
+    "verdict": "PENDING"
+   },
+   "R2-r": {
+    "metric": "acc_final",
+    "test": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "other_metrics": {
+     "acc_auc_norm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     },
+     "acc_last24h": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     }
+    },
+    "sign_disagreement": false,
+    "verdict": "PENDING"
+   },
+   "H5-r": {
+    "metric": "acc_auc_norm",
+    "test": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "other_metrics": {
+     "acc_final": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     },
+     "acc_last24h": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     }
+    },
+    "sign_disagreement": false,
+    "verdict": "PENDING"
+   }
+  },
+  "A7_2": {
+   "gssvalbard:wa": {
+    "metric": "acc_final",
+    "test": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "other_metrics": {
+     "acc_auc_norm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     },
+     "acc_last24h": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     }
+    },
+    "sign_disagreement": false,
+    "verdict": "PENDING"
+   },
+   "gssvalbard:wa_ext": {
+    "metric": "acc_final",
+    "test": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "other_metrics": {
+     "acc_auc_norm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     },
+     "acc_last24h": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     }
+    },
+    "sign_disagreement": false,
+    "verdict": "PENDING"
+   },
+   "gssvalbard+punta_arenas:wa": {
+    "metric": "acc_final",
+    "test": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "other_metrics": {
+     "acc_auc_norm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     },
+     "acc_last24h": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     }
+    },
+    "sign_disagreement": false,
+    "verdict": "PENDING"
+   },
+   "gssvalbard+punta_arenas:wa_ext": {
+    "metric": "acc_final",
+    "test": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "other_metrics": {
+     "acc_auc_norm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     },
+     "acc_last24h": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     }
+    },
+    "sign_disagreement": false,
+    "verdict": "PENDING"
+   },
+   "r1200:wa": {
+    "metric": "acc_final",
+    "test": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "other_metrics": {
+     "acc_auc_norm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     },
+     "acc_last24h": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     }
+    },
+    "sign_disagreement": false,
+    "verdict": "PENDING"
+   },
+   "r1200:wa_ext": {
+    "metric": "acc_final",
+    "test": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "other_metrics": {
+     "acc_auc_norm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     },
+     "acc_last24h": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     }
+    },
+    "sign_disagreement": false,
+    "verdict": "PENDING"
+   },
+   "u0p125:wa": {
+    "metric": "acc_final",
+    "test": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "other_metrics": {
+     "acc_auc_norm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     },
+     "acc_last24h": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     }
+    },
+    "sign_disagreement": false,
+    "verdict": "PENDING"
+   },
+   "u0p125:wa_ext": {
+    "metric": "acc_final",
+    "test": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null,
+     "p_holm": null
+    },
+    "other_metrics": {
+     "acc_auc_norm": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     },
+     "acc_last24h": {
+      "n": 0,
+      "mean_diff": null,
+      "p_raw": null
+     }
+    },
+    "sign_disagreement": false,
+    "verdict": "PENDING"
+   }
+  },
+  "regime_verdict": {
+   "gssvalbard": "PENDING",
+   "gssvalbard+punta_arenas": "PENDING",
+   "r1200": "PENDING",
+   "u0p125": "PENDING"
+  },
+  "describe": {
+   "base:wa-q8": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "base:wa-tk20_noEF": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "base:wa-q4": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "base:wa_ext-q8": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "base:wa_ext-tk20_noEF": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "base:wa_ext-q4": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "gssvalbard:wa-q8": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "gssvalbard:wa-tk20_noEF": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "gssvalbard:wa_ext-q8": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "gssvalbard:wa_ext-tk20_noEF": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "gssvalbard+punta_arenas:wa-q8": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "gssvalbard+punta_arenas:wa-tk20_noEF": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "gssvalbard+punta_arenas:wa_ext-q8": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "gssvalbard+punta_arenas:wa_ext-tk20_noEF": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "r1200:wa-q8": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "r1200:wa-tk20_noEF": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "r1200:wa_ext-q8": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "r1200:wa_ext-tk20_noEF": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "u0p125:wa-q8": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "u0p125:wa-tk20_noEF": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "u0p125:wa_ext-q8": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "u0p125:wa_ext-tk20_noEF": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   },
+   "R2x:wa_ext-perm": {
+    "acc_final": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_auc_norm": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    },
+    "acc_last24h": {
+     "n": 0,
+     "mean_diff": null,
+     "p_raw": null
+    }
+   }
+  },
+  "rule": "ngưỡng Amendment 4 trong family Holm; ρ 'WINDOW_INFO_PAYS' khi ≥1 thang đạt ngưỡng (m = 8)"
  }
 }

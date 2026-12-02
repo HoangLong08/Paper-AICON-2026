@@ -1,0 +1,9 @@
+group: G2
+wave: 6
+note: >
+  KHẲNG ĐỊNH (Amendment 7), seed MỚI 16–31, ef=client. RESISC45, QI-KAN ~25k.
+  A7-1: lặp lại R2 (wa − perm). wa_ext và q4 báo mô tả.
+base: {features: results/features_resisc45/features_resnet18.npz, budget: 25000}
+seeds: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+cells:
+  - product: {family: [qikan], ef: [client], arm: [wa, wa_ext, perm, q4]}

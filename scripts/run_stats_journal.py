@@ -206,8 +206,8 @@ def confirm_H7(C: Cells) -> dict:
         bl = max(lin, key=lambda a: C.series(lin[a], "acc_final", sel).mean())
         bq = max(qk, key=lambda a: C.series(qk[a], "acc_final", sel).mean())
         t = C.pair(lin[bl], qk[bq], "acc_final", test)
-        full_lin = C.series(lin[bl], "acc_final").mean()
-        full_q = C.series(qk[bq], "acc_final").mean()
+        full_lin = C.series(lin[bl], "acc_final", list(range(16))).mean()
+        full_q = C.series(qk[bq], "acc_final", list(range(16))).mean()
         res[u] = {"best_linear": bl, "best_qikan": bq, "test": t,
                   "mean16_linear": float(full_lin), "mean16_qikan": float(full_q)}
         praw[u] = t.get("p_raw", float("nan"))
@@ -350,7 +350,7 @@ def describe_A6(C: Cells, m: pd.DataFrame) -> dict:
                                                     "test": C.pair(h_wa, cand[best], "acc_final", test)}
     for tag in ("r2400_efclient_wa", "r2400_efclient_perm", "r2400_efclient_wa_ext"):
         h = C.h("F1", tag)
-        r = m[m.cfg_hash == h]
+        r = m[(m.cfg_hash == h) & m.seed.isin(range(16))]   # A6 = seed 0–15; G1 dùng chung cfg với seed 16–31
         if r.empty:
             continue
         tot: dict = {}
@@ -363,6 +363,61 @@ def describe_A6(C: Cells, m: pd.DataFrame) -> dict:
                                   "up_ok_frac": float(r.up_ok.sum() / max(r.up_try.sum(), 1)),
                                   "down_ok_frac": float(r.down_ok.sum() / max(r.down_try.sum(), 1))}
     return out
+
+
+A7_REGIMES = {"gssvalbard": "1 station", "gssvalbard+punta_arenas": "2 stations", "r1200": "1.2 kbps",
+              "u0p125": "uplink 1/8"}
+
+
+def _fam_holm(C: Cells, spec: dict, seeds: list[int]) -> dict:
+    """Một family Holm định trước: spec = {mã: (h_ref, h_other, metric)}; kèm 2 chỉ số còn lại + cờ khác dấu."""
+    res, praw = {}, {}
+    for k, (ha, hb, mt) in spec.items():
+        t = C.pair(ha, hb, mt, seeds)
+        side = {m: C.pair(ha, hb, m, seeds) for m in F_METRICS if m != mt}
+        md = t.get("mean_diff", float("nan"))
+        res[k] = {"metric": mt, "test": t, "other_metrics": side,
+                  "sign_disagreement": bool(np.isfinite(md) and any(
+                      np.isfinite(v.get("mean_diff", np.nan)) and np.sign(v["mean_diff"]) != np.sign(md)
+                      for v in side.values()))}
+        praw[k] = t.get("p_raw", float("nan"))
+    ph = holm(praw)
+    for k in res:
+        t = res[k]["test"]
+        t["p_holm"] = ph[k]
+        n_ok = t.get("n", 0) == len(seeds)
+        res[k]["verdict"] = ("PENDING" if not n_ok else "CONFIRMED" if passes(t) else "NOT_CONFIRMED")
+    return res
+
+
+def confirm_A7(C: Cells) -> dict:
+    """Amendment 7: khẳng định trên seed 16–31, ef=client. A7-1 (m = 3), A7-2 (m = 8), cộng phần mô tả."""
+    if "G1" not in PLAN["groups"]:
+        return {"skipped": "chưa có nhóm G1"}
+    seeds = list(range(16, 32))
+    g1 = lambda t: C.h("G1", t)  # noqa: E731
+    a71 = _fam_holm(C, {"R1b-r": (g1("efclient_wa"), g1("efclient_perm"), "acc_final"),
+                        "R2-r": (C.h("G2", "qikan_efclient_wa"), C.h("G2", "qikan_efclient_perm"), "acc_final"),
+                        "H5-r": (g1("efclient_wa_ext"), g1("efclient_wa"), "acc_auc_norm")}, seeds)
+    spec2 = {f"{rho}:{lad}": (g1(f"{rho}_efclient_{lad}"), g1(f"{rho}_efclient_q4"), "acc_final")
+             for rho in A7_REGIMES for lad in ("wa", "wa_ext")}
+    a72 = _fam_holm(C, spec2, seeds)
+    regime = {}
+    for rho in A7_REGIMES:
+        v = [a72[f"{rho}:{lad}"]["verdict"] for lad in ("wa", "wa_ext")]
+        regime[rho] = ("PENDING" if "PENDING" in v else "WINDOW_INFO_PAYS" if "CONFIRMED" in v else "NOT_SHOWN")
+    desc: dict = {}
+    for rho in [""] + list(A7_REGIMES):
+        pre = f"{rho}_" if rho else ""
+        for lad in ("wa", "wa_ext"):
+            h = g1(f"{pre}efclient_{lad}")
+            for oth, tag in (("q8", f"{pre}efclient_q8"), ("tk20_noEF", f"{pre}efnone_tk20")) + \
+                    ((("q4", f"{pre}efclient_q4"),) if not rho else ()):
+                desc[f"{rho or 'base'}:{lad}-{oth}"] = {m: C.pair(h, g1(tag), m, seeds) for m in F_METRICS}
+    desc["R2x:wa_ext-perm"] = {m: C.pair(C.h("G2", "qikan_efclient_wa_ext"), C.h("G2", "qikan_efclient_perm"),
+                                         m, seeds) for m in F_METRICS}
+    return {"seeds": seeds, "A7_1": a71, "A7_2": a72, "regime_verdict": regime, "describe": desc,
+            "rule": "ngưỡng Amendment 4 trong family Holm; ρ 'WINDOW_INFO_PAYS' khi ≥1 thang đạt ngưỡng (m = 8)"}
 
 
 # ----------------------------------------------------------------------------- thăm dò
@@ -409,7 +464,9 @@ def explore(C: Cells) -> pd.DataFrame:
                 continue
             ref = refs[0]
             for mt in ("acc_final", "acc_auc_norm", "acc_last24h"):
-                fam = family(C, ref["cfg_hash"], {c["tag"]: c["cfg_hash"] for c in cs if c is not ref}, mt)
+                # seed của CELL tham chiếu: cfg dùng chung giữa các wave (vd. F1 seed 0–15, G1 seed 16–31)
+                fam = family(C, ref["cfg_hash"], {c["tag"]: c["cfg_hash"] for c in cs if c is not ref}, mt,
+                             ref["seeds"])
                 for tag, t in fam.items():
                     rows.append({"group": g, "stratum": s, "ref": ref["tag"], "other": tag, "metric": mt,
                                  "n": t.get("n"), "ref_mean": t.get("ref_mean"), "other_mean": t.get("other_mean"),
@@ -455,7 +512,7 @@ def main() -> None:
     print(f"[cell] {len(cells)} cell, đủ seed: {(cells.n == cells.n_expected).sum()}")
     conf = {}
     for name, fn in (("R1", confirm_R1), ("R2", confirm_R2), ("H5", confirm_H5), ("H7", confirm_H7),
-                     ("A6", confirm_A6)):
+                     ("A6", confirm_A6), ("A7", confirm_A7)):
         try:
             conf[name] = fn(C)
         except KeyError as e:
@@ -481,6 +538,10 @@ def main() -> None:
     for k, v in conf.items():
         if k == "A6" and "family" in v:
             print(f"[conf] A6: " + ", ".join(f"{c}={d['verdict']}" for c, d in v["family"].items()))
+            continue
+        if k == "A7" and "A7_1" in v:
+            print("[conf] A7-1: " + ", ".join(f"{c}={d['verdict']}" for c, d in v["A7_1"].items()))
+            print("[conf] A7-2: " + ", ".join(f"{c}={d}" for c, d in v["regime_verdict"].items()))
             continue
         brief = {kk: vv for kk, vv in v.items() if kk.endswith("confirmed") or kk in ("best_fixed", "skipped",
                                                                                       "crossover_smallest_ratio_where_qikan_wins")}

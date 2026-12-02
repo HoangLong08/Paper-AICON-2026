@@ -313,7 +313,8 @@ def fig_mechanism():
     bars = []
     for arm in ("wa", "wa_ext", "wa_dense"):
         for direc in ("down", "up"):
-            r = MET[MET.cfg_hash == _try_hash("A1", f"r2400_{arm}")] if _try_hash("A1", f"r2400_{arm}") else None
+            h_a1 = _try_hash("A1", f"r2400_{arm}")
+            r = MET[(MET.cfg_hash == h_a1) & (MET.seed < 16)] if h_a1 else None
             col = f"level_hist_{direc}"
             if r is None or r.empty or col not in r:
                 continue
@@ -681,7 +682,7 @@ def fig_seeds():
             h = hsh(g, tag)
         except KeyError:
             continue
-        v = MET[MET.cfg_hash == h].acc_final.to_numpy() * 100
+        v = MET[(MET.cfg_hash == h) & (MET.seed < 16)].acc_final.to_numpy() * 100
         if not len(v):
             continue
         col = ARM[arm][1]
@@ -698,7 +699,8 @@ def fig_seeds():
 # ----------------------------------------------------------------------------- F12 độ nhạy EF (Amendment 5)
 
 def _cell_h(h: str) -> pd.Series | None:
-    r = CELLS[(CELLS.cfg_hash == h) & (CELLS.n > 0)]
+    # chỉ dòng của wave ≤ 5 (seed 0–15); nhóm G (wave 6, seed 16–31) dùng chung cfg_hash
+    r = CELLS[(CELLS.cfg_hash == h) & (CELLS.n > 0) & (CELLS.wave <= 5)]
     return None if not len(r) else r.iloc[0]
 
 
