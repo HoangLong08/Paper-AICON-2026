@@ -143,3 +143,31 @@ E1/E1b (tập trung; quét lr và n_freq — công bằng của phát hiện âm
 **Phân tích định trước cho wave 5.** (a) Ở mỗi rate, dưới `ef=client`: wa − {perm, q8, q4, tk20, tk5} và wa_ext − {perm, q8, q4, tk20, tk5}, ba chỉ số acc@7d / AUC / last-24h, Holm trong từng (rate, chỉ số). (b) RESISC45: wa − perm và wa_ext − perm dưới `ef=client` (độ nhạy của R2). (c) Với mỗi arm có cả ba chế độ: both − client − none. Câu trả lời mà wave 5 phải cho được: kết luận nào của R1/R2/H5 còn đứng khi bỏ lỗi EF server.
 
 **Lý do không vi phạm mục "Không được làm" số 1.** Đây không phải chọn thêm cell để tìm kết quả đẹp. Lỗi cài đặt được phát hiện bằng chính ablation định trước (A3), và thiết kế gốc được giữ nguyên làm bản ghi. Wave 5 chỉ báo cạnh thiết kế gốc, không thay nó.
+
+## Amendment 6 — 02/12/2026 17:15, TRƯỚC khi có bất kỳ output nào của wave 5 (5 notebook còn RUNNING, chưa tải gì về). Quy tắc định trước để ánh xạ kết quả thiết kế EF đúng vào phán quyết; theo review phương pháp ARS (methodology-focus, major revision).
+
+**Lý do.** Review chỉ ra hai điều. (1) Lỗi EF server làm acc@7d của chính WA prereg tăng khoảng 5 điểm (A3: 85,7 khi EF cả hai phía, 80,6 khi chỉ EF client). (2) Mọi tương phản khẳng định R1b, R2, H5 đều dùng thang có mức top-k. Vì vậy câu "phán quyết Amendment 4 giữ nguyên" chỉ là bản ghi. Mọi phát biểu thực chất về WA trong bài journal phải dựa trên tương phản dưới thiết kế đúng (`ef=client`).
+
+**Family hiệu chỉnh (Holm, m = 5; ngưỡng như Amendment 4: Δ theo chiều dự đoán, p_Holm < 0,05, |r_rb| > 0,5).** Mọi cell lấy từ F1/F2, trừ linear không nén (không nén nên EF không tác động).
+
+| Mã | Tương phản | Chỉ số | Seed |
+|---|---|---|---|
+| R1b-c | `F1/r2400_efclient_wa` − `F1/r2400_efclient_perm` (EuroSAT, 2,4 kbps) | acc@7d | 0–15 |
+| R2-c | `F2/qikan_efclient_wa` − `F2/qikan_efclient_perm` (RESISC45) | acc@7d | 0–15 |
+| R2x-c | `F2/qikan_efclient_wa_ext` − `F2/qikan_efclient_perm` (thang khác nhau, báo kèm nhãn) | acc@7d | 0–15 |
+| H5-c | `F1/r2400_efclient_wa_ext` − `F1/r2400_efclient_wa` | AUC chuẩn hoá | 5–15 |
+| H7-c | `B2/u0p25_linear_none` − QI-KAN tốt nhất trong `F1/r2400_efclient_{wa, wa_ext, q8, q4}` (chọn bằng mean seed 0–7) | acc@7d | 8–15 |
+
+**Quy tắc ánh xạ, áp cho từng mã.**
+- **GIỮ:** tương phản hiệu chỉnh đạt ngưỡng.
+- **HẠ MỨC:** mean Δ cùng chiều nhưng không đạt ngưỡng. Bài chỉ được viết "cùng chiều, không có ý nghĩa dưới thiết kế đúng".
+- **RÚT:** mean Δ ngược chiều. Phán quyết Amendment 4 tương ứng chỉ còn là bản ghi; bài không dùng nó làm luận điểm.
+
+Ở mọi mã, AUC và last-24h (và acc@7d với H5-c) được báo cạnh chỉ số chính. Tương phản nào có dấu khác nhau giữa các chỉ số thì gắn cờ trong bảng.
+
+**Báo kèm (mô tả, không đổi quy tắc).**
+- (i) So WA (`ef=client`) với từng baseline ở chế độ EF tốt nhất của baseline đó trong {client, none}. Chế độ tốt nhất chọn bằng seed 0–7, báo trên seed 8–15, chỉ ở những nơi đã chạy cả hai chế độ.
+- (ii) Mức nén mà permuted thực sự chọn trên uplink và tỉ lệ gửi hỏng, để đo mức phơi nhiễm với lỗi EF.
+- (iii) Mọi tương phản "WA so với cố định tốt nhất" (kể cả q4) theo từng chế độ liên kết trong F1 (1,2 / 2,4 / 9,6 kbps, một trạm) là THĂM DÒ, sinh giả thuyết.
+
+**Không được làm.** Không đổi family, chỉ số, seed hay quy tắc sau khi tải output wave 5. Không gộp số `ef=both` với `ef=client` trong cùng một kiểm định.
