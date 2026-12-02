@@ -174,30 +174,33 @@ def fig_e5c() -> None:
         print("[skip] e5c: thiếu e5_family.csv hoặc capacity_table.csv")
         return
     s = pd.read_csv(p)
-    cap_kb = float(pd.read_csv(capf).query("rate_down_bps == 2400").cap_up_median_B.iloc[0]) / 1000
+    # KiB (1024 B) cho khớp \capUpMedianKiB trong văn bản; trước đây trục là KB (1000 B) => lẫn đơn vị
+    cap_kb = float(pd.read_csv(capf).query("rate_down_bps == 2400").cap_up_median_B.iloc[0]) / 1024
 
     fig, ax = plt.subplots(figsize=(3.4, 2.5))
     ax.axvspan(1, cap_kb, color=SERIES["best_fixed"][1], alpha=0.08, linewidth=0)
     ax.axvline(cap_kb, color=INK2, linestyle="--", linewidth=0.9)
-    ax.text(cap_kb * 0.92, 50, f"median uplink window, {cap_kb:.1f} KB", fontsize=5.5, color=INK2,
-            ha="right", va="center", rotation=90)
+    ax.text(cap_kb * 1.06, 55, f"median uplink window, {cap_kb:.1f} KiB", fontsize=5.5, color=INK2,
+            ha="left", va="center", rotation=90)
     for sched, marker in (("none_drop", "o"), ("window_aware", "^")):
         g = s[s.scheduler == sched].sort_values("bytes_fp32")
         color = SERIES["none_drop" if sched == "none_drop" else "window_aware"][1]
-        ax.errorbar(g.bytes_fp32 / 1000, g.acc_final_mean * 100, yerr=g.acc_final_std * 100,
+        ax.errorbar(g.bytes_fp32 / 1024, g.acc_final_mean * 100, yerr=g.acc_final_std * 100,
                     fmt=marker, color=color, markersize=4, linewidth=0, elinewidth=0.8,
                     capsize=2, label="No compression" if sched == "none_drop" else "Window-aware (C1)")
     for _, r in s[s.scheduler == "window_aware"].iterrows():
-        fits = r.bytes_fp32 / 1000 < cap_kb  # nhãn xuống dưới để không đè đường cap
-        ax.annotate(f"{FAM_LABEL.get(r.family, r.family)} {int(r.budget/1000)}k",
-                    (r.bytes_fp32 / 1000, r.acc_final_mean * 100), textcoords="offset points",
-                    xytext=(0, -13) if fits else (5, 2), ha="center" if fits else "left",
-                    fontsize=5.5, color=INK2)
+        fits = r.bytes_fp32 / 1024 < cap_kb  # nhãn xuống dưới để không đè đường cap
+        n_params = (r.bytes_fp32 - 12) / 4   # số tham số THẬT (payload fp32 trừ header 12 B), không phải ngân sách
+        # trong dải tô (lọt cửa sổ): hai dòng, căn giữa, để không đè đường cap
+        ax.annotate(f"{FAM_LABEL.get(r.family, r.family)}{chr(10) if fits else ' '}{n_params/1000:.1f}k",
+                    (r.bytes_fp32 / 1024, r.acc_final_mean * 100), textcoords="offset points",
+                    xytext=(0, -9) if fits else (5, 2), ha="center" if fits else "left",
+                    va="top" if fits else "baseline", fontsize=5.5, color=INK2)
     ax.set_xscale("log")
     ax.set_xticks([20, 50, 100, 200, 400])
     ax.get_xaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
     ax.set_xlim(13, 600)
-    ax.set_xlabel("fp32 payload of one model update (KB, log scale)")
+    ax.set_xlabel("fp32 size of one model update (KiB, log scale)")
     ax.set_ylabel("test accuracy (%)")
     ax.set_ylim(0, 100)
     # góc dưới bên phải dải tô: vùng duy nhất không có điểm lẫn nhãn

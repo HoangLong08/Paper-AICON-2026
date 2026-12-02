@@ -51,7 +51,7 @@ on-board compute than by the number of bytes that fit through one ground-station
 visibility window. We release an open harness that turns public two-line element
 sets into a deterministic pass schedule via SGP4 and drives a federated training
 loop over it, and use it to run a preregistered benchmark of compression
-scheduling on EuroSAT with frozen ResNet18 features: \nSchedulers{} schedulers,
+scheduling on EuroSAT with frozen ResNet18 features: \nSchedulersDistinct{} schedulers,
 four link rates, \nSeedsDecisive{} seeds at the decisive rate, Holm-corrected
 paired Wilcoxon tests, and a seed noise floor measured before any comparison.
 Two of the three results are negative. First, a window-aware scheduler that
@@ -268,8 +268,11 @@ with an exact byte cost: dense fp32, dense 8-bit quantisation, then top-$k$
 sparsification at 20\,\% with 8 bits and at 10\,\%, 5\,\% and 2\,\% with 4 bits.
 Payload size counts values, top-$k$ indices and a 12-byte header; quantisation
 and sparsification are performed on the tensor, so the resulting error enters
-the simulation rather than being modelled. Senders keep an error-feedback
-residual, which is standard practice for top-$k$.
+the simulation rather than being modelled. Clients keep an error-feedback
+residual, which is standard practice for top-$k$. The server also kept one for
+the global delta it sends to each satellite; because that delta is computed
+against the server's copy of the satellite's model, this second residual counts
+the compression error twice (Section~\ref{sec:limits}).
 
 Levels that are dominated on both axes are excluded from the ladder before any
 experiment: top-50\,\% with 8 bits costs more bytes than dense 8-bit
@@ -379,7 +382,7 @@ $W = \friedmanW$, so the arms are clearly not interchangeable.
 \input{tables/tab_e3}
 \begin{figure}[t]\centering
   \includegraphics[width=\textwidth]{fig_e3_time.pdf}
-  \caption{Accuracy against simulated time at four downlink rates, mean over seeds with a 6-hour rolling mean drawn over the raw seed mean. The best fixed level is named in each panel. At 2.4 kbps the fixed level climbs faster and holds a higher time-average, while the window-aware arm starts slowly and ends marginally higher; at 38.4 kbps the constraint disappears and the arms coincide. Top-$k$ levels peak and then diverge.}
+  \caption{Accuracy against simulated time at four downlink rates, mean over seeds with a 6-hour rolling mean drawn over the raw seed mean. The best fixed level is named in each panel. At 2.4 kbps the fixed level climbs faster and holds a higher time-average, while the window-aware arm starts slowly and ends marginally higher; at 38.4 kbps the constraint disappears and the arms coincide. Top-$k$ levels peak and then diverge; this is caused by the double-counted server-side error-feedback residual (Section~\ref{sec:limits}), not by sparsification itself.}
   \label{fig:e3time}
 \end{figure}
 
@@ -509,7 +512,8 @@ at all five levels, including the geographic one at \accWaGeo{}\,\%.
 This table carries a limitation that we state rather than hide. Its fixed
 baseline was preregistered as top-20\,\% with 8-bit quantisation, and
 Table~\ref{tab:e3} later showed that level to be the \emph{weakest} in the
-ladder. The comparison therefore establishes only that window-aware scheduling
+ladder, a weakness that is itself the error-feedback defect of
+Section~\ref{sec:limits}. The comparison therefore establishes only that window-aware scheduling
 beats a weak fixed baseline under label skew. It says nothing about the
 comparison that actually matters, which is against dense 8-bit quantisation, and
 we did not re-run it against a better baseline because choosing the baseline
@@ -533,13 +537,16 @@ At 2.4\,kbps, dense 4-bit quantisation is both the best and the steadiest level
 ladder raises it to \accWaExt{}\,\% while cutting its seed-to-seed variance. At
 1.2\,kbps the ranking inverts and the preregistered ladder does better
 (\accWaExtLowRate{}\,\% for the extended ladder against
-\accFixedQFourLowRate{}\,\% for fixed 4-bit). Two patterns visible in
-Fig.~\ref{fig:e3time} are worth flagging for future work: every top-$k$ level
-peaks in the 76 to 82\,\% range and then diverges towards roughly 20\,\%, a
-late-stage failure that an endpoint-only evaluation would have hidden, and the
-window-aware arm has the smallest drop from its own peak of any arm.
+\accFixedQFourLowRate{}\,\% for fixed 4-bit). Fig.~\ref{fig:e3time} also
+shows every top-$k$ level peaking and then diverging, a late-stage failure that
+an endpoint-only evaluation would have hidden. A later ablation traced this
+divergence to an implementation error rather than to sparsification
+(Section~\ref{sec:limits}): with the second error-feedback residual removed,
+the top-$k$ levels no longer diverge. In these runs the window-aware arm has the
+smallest drop from its own peak of any arm.
 
 \section{Limitations}
+\label{sec:limits}
 
 This is a simulation study. The orbital geometry is real in the sense that it
 comes from a public TLE snapshot propagated with a standard model, but no part
@@ -564,6 +571,22 @@ faster uplink or a longer horizon could move the window capacity line past the
 point where model size dominates, and the design advice in
 Section~\ref{sec:e5c} would then not apply.
 
+Two implementation issues were found after these experiments, during a larger
+rerun, and the verdicts above are reported as computed. First, error feedback:
+the server compresses the difference between the global model and its copy of
+each satellite's model, so the part of an earlier delta that was not sent is
+already contained in the next one, and the server-side residual adds it a second
+time. This makes every fixed top-$k$ arm collapse, and it also raises the day-7
+accuracy of the window-aware arm, whose ladder sends part of its uplink updates
+with top-$k$ levels; the dense fixed levels are essentially unaffected. Removing
+the server-side residual, which the replica tracking makes redundant, is the
+correct design. Second, numerics: the same configuration and seed gave slightly
+different curves on CPUs with different vector instruction sets, by less than
+the seed-to-seed standard deviation, so the numbers here are reproducible on
+the same machine type rather than bit-for-bit across machines. The released
+harness now pins the numerical libraries and checks a reference run on every
+machine.
+
 \section{Conclusion}
 
 We set out to show that predicting visibility windows is the right way to
@@ -581,7 +604,7 @@ which here means a \paramsLinear{}-parameter linear head at
 
 What we offer, then, is an open harness that takes a public TLE snapshot to a
 federated learning curve on free-tier hardware, a preregistered benchmark of
-\nSchedulers{} compression schedulers with a measured noise floor and a
+\nSchedulersDistinct{} compression schedulers with a measured noise floor and a
 mechanism control, and three verdicts of which two are negative. We think the
 benchmark and the harness outlast the verdicts, and that reporting the verdicts
 as they came out is what makes the benchmark worth reusing.

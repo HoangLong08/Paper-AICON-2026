@@ -76,7 +76,8 @@ def table_e3() -> str | None:
     L = ["\\begin{table}[t]\\centering",
          f"\\caption{{E3: test accuracy (\\%) of the global model after 7 simulated days, mean $\\pm$ std over seeds, "
          f"by compression scheduler and downlink rate (uplink = 1/4). Bold: window-aware differs from the row by more than "
-         f"$2\\sigma$ of the seed noise floor and $p_{{\\mathrm{{Holm}}}}<0.05$.{why}{ph}}}", "\\label{tab:e3}",
+         f"$2\\sigma$ of the seed noise floor and $p_{{\\mathrm{{Holm}}}}<0.05$. Top-$k$ arms are affected by the "
+         f"error-feedback defect described in Section~\\ref{{sec:limits}}.{why}{ph}}}", "\\label{tab:e3}",
          "\\begin{tabular}{l" + "r" * len(rates) + "}\\toprule",
          "Scheduler & " + " & ".join(f"{r/1000:g} kbps" for r in rates) + " \\\\ \\midrule"]
     order = [k for k in SCHED_LABEL if k in set(s.scheduler)] + sorted(set(s.scheduler) - set(SCHED_LABEL))
@@ -165,7 +166,8 @@ def table_h1() -> str | None:
          f"Holm correction over the {n_tests} preregistered comparisons. $\\Delta$ = window-aware minus the row, in "
          f"accuracy points; CI is a 95\\% bootstrap interval on the paired mean difference. The smallest attainable "
          f"$p_{{\\mathrm{{Holm}}}}$ at this $n$ and family size is {holm_floor:.4f}. "
-         f"acc@7d is the primary endpoint, AUC the co-primary, last-24h an exploratory stability measure.}}",
+         f"acc@7d is the primary endpoint, AUC the co-primary, last-24h an exploratory stability measure. "
+         f"Top-$k$ arms are affected by the error-feedback defect described in Section~\\ref{{sec:limits}}.}}",
          "\\label{tab:h1}", "\\begin{tabular}{lrrrrr}\\toprule",
          "Compared with & $\\Delta$ acc@7d & 95\\% CI & $p_{\\mathrm{Holm}}$ & $r_{\\mathrm{rb}}$ & $\\Delta$ AUC \\\\ \\midrule"]
     auc = h.get(f"rate{DECISIVE_RATE}_acc_auc_norm", {}).get("vs", {})
@@ -200,7 +202,8 @@ def table_e4() -> str | None:
          "\\caption{E4: label-skew sweep (2.4 kbps, FedBuff, QI-KAN). Test accuracy (\\%) after 7 simulated days. "
          "JSD is the mean Jensen--Shannon divergence between a client's label distribution and the global one. "
          "The fixed baseline here was preregistered as top-20\\% q8, which E3 later showed to be the weakest level; "
-         "this table therefore shows only that window-aware beats a weak fixed baseline.}",
+         "this table therefore shows only that window-aware beats a weak fixed baseline. Top-$k$ arms are affected "
+         "by the error-feedback defect described in Section~\\ref{sec:limits}.}",
          "\\label{tab:e4}", "\\begin{tabular}{lrrrr}\\toprule",
          "Partition & JSD & No compression & Fixed top-20\\% q8 & Window-aware \\\\ \\midrule"]
     for k in sorted(g.key.unique(), key=lambda s: ("geo" in s, s)):
@@ -294,6 +297,8 @@ def macros() -> str | None:
         # --- cỡ mẫu và sàn nhiễu (E5b, H3)
         "nSeedsDecisive": f"{fin['n_seeds']}", "nSeedsFloor": f"{floor['n']}", "nSeedsCentral": "5",
         "nComparisons": f"{n_tests}", "nSchedulers": f"{fried['k']}",
+        # oracle trùng khít window-aware (σ = 0) => số scheduler PHÂN BIỆT = k − 1
+        "nSchedulersDistinct": f"{fried['k'] - 1}",
         "holmFloorDecisive": f"{min(1.0, 2.0 / 2 ** fin['n_seeds'] * n_tests):.4f}",
         "seedFloorStd": f"{floor['acc_final_std']*100:.2f}",
         "seedFloorTwoSigma": f"{floor['bold_threshold_2std']*100:.2f}",
@@ -336,7 +341,7 @@ def macros() -> str | None:
         "dQikanMlpCentral": f"{e1h['mlp']['mean_diff']*100:+.2f}",
         "nonInferiorityMargin": "0.5",
         # --- E5c khớp tham số (model-fits-window)
-        "paramsLinear": f"{int(lin_n.bytes_fp32/4):,}".replace(",", "{,}"),
+        "paramsLinear": f"{int((lin_n.bytes_fp32 - 12) / 4):,}".replace(",", "{,}"),   # trừ header 12 B
         "payloadLinearKB": f"{lin_n.bytes_fp32/1000:.1f}",
         "accLinearNone": f"{lin_n.acc_final_mean*100:.2f}", "accLinearWa": f"{lin_w.acc_final_mean*100:.2f}",
         "payloadQikanKB": f"{fam('qikan', 19500, 'window_aware').bytes_fp32/1000:.1f}",
