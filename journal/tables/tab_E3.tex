@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{Accuracy at day 7 (\%) by scheduler and downlink rate (uplink = rate/4), QI-KAN 19.5k, FedBuff $K{=}4$, Dirichlet 0.5, $n=16$. The 2.4\,kbps column is confirmatory (Table~\ref{tab:R1}); other rates are exploratory.}
+\label{tab:E3}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lcccc}
+\toprule
+Scheduler & 1.2\,kbps & 2.4\,kbps & 9.6\,kbps & 38.4\,kbps \\
+\midrule
+Window-aware (prereg.) & 86.7 $\pm$ 1.4 & 85.7 $\pm$ 2.2 & 88.6 $\pm$ 0.6 & 88.5 $\pm$ 0.8 \\
+Permuted control & 85.6 $\pm$ 2.4 & 79.0 $\pm$ 6.7 & 86.3 $\pm$ 3.3 & 88.6 $\pm$ 0.7 \\
+Fixed 8-bit & 17.1 $\pm$ 7.4 & 85.0 $\pm$ 2.2 & 88.5 $\pm$ 0.7 & 88.5 $\pm$ 0.9 \\
+Top-20\% 8-bit & 13.1 $\pm$ 6.6 & 11.0 $\pm$ 5.1 & 11.9 $\pm$ 5.1 & 15.4 $\pm$ 5.5 \\
+Top-10\% 4-bit & 24.3 $\pm$ 6.7 & 26.1 $\pm$ 9.8 & 24.2 $\pm$ 10.6 & 26.6 $\pm$ 9.8 \\
+Top-5\% 4-bit & 25.0 $\pm$ 11.4 & 24.2 $\pm$ 9.9 & 21.7 $\pm$ 9.7 & 25.0 $\pm$ 10.0 \\
+Top-2\% 4-bit & 17.3 $\pm$ 7.5 & 21.2 $\pm$ 8.5 & 18.8 $\pm$ 5.9 & 19.2 $\pm$ 6.4 \\
+No compression & 9.8 $\pm$ 1.7 & 15.9 $\pm$ 7.4 & 85.0 $\pm$ 2.4 & 88.6 $\pm$ 0.7 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

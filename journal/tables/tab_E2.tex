@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Exploratory E2: FL algorithm $\times$ compression policy, acc@7d (\%), 2.4\,kbps, $n=16$.}
+\label{tab:E2}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lcccc}
+\toprule
+Algorithm & No compr. & WA (prereg.) & WA (Pareto) & Fixed 8-bit \\
+\midrule
+FedAvg & 17.8 $\pm$ 5.8 & 88.6 $\pm$ 0.8 & 88.6 $\pm$ 0.9 & 88.7 $\pm$ 0.7 \\
+FedProx ($\mu{=}0.01$) & 17.9 $\pm$ 5.8 & 88.7 $\pm$ 0.8 & 88.7 $\pm$ 0.8 & 88.8 $\pm$ 0.7 \\
+FedBuff ($K{=}4$) & 15.9 $\pm$ 7.4 & 85.7 $\pm$ 2.2 & 88.8 $\pm$ 0.7 & 85.0 $\pm$ 2.2 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

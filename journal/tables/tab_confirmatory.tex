@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\caption{Confirmatory tests of the journal extension (preregistration Amendment 4). $\Delta$ in accuracy points (AUC points for H5); seeds used for the test in column 3 (H5 and H7 use seeds not seen when the hypothesis was formed).}
+\label{tab:confirm}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llcccc}
+\toprule
+Test & Statement & Seeds & $\Delta$ & $p_\mathrm{Holm}$ & Confirmed \\
+\midrule
+R1a & WA $>$ best fixed (Fixed 8-bit), acc@7d & 0--15 & +0.65 & 0.433 & no \\
+R1b & WA $>$ permuted control, acc@7d & 0--15 & +6.62 & 8.5e-04 & yes \\
+R2 & RESISC45: WA $>$ permuted (prereg.) & 0--15 & +13.11 & 6.1e-05 & yes \\
+R2 & RESISC45: WA $>$ permuted (Pareto) & 0--15 & +13.98 & 6.1e-05 & yes \\
+H5 & WA Pareto $>$ WA prereg., AUC & 5--15 & +9.24 & 0.003 & yes \\
+H7 & uplink 1/8: best linear (wa-ext) $>$ best QI-KAN (wa) & 8--15 & +6.65 & 0.031 & yes \\
+H7 & uplink 1/4: best linear (wa-ext) $>$ best QI-KAN (q4) & 8--15 & +4.88 & 0.031 & yes \\
+H7 & uplink 1/2: best linear (none) $>$ best QI-KAN (wa-ext) & 8--15 & +5.50 & 0.031 & yes \\
+H7 & uplink 1: best linear (none) $>$ best QI-KAN (q8) & 8--15 & +5.08 & 0.031 & yes \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}

@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{Centralised accuracy (\%) of each head family at matched parameter budgets (frozen ResNet-18 features, 30 epochs, selection on validation), $n=16$. Budgets: EuroSAT 19.5k/80k/320k; RESISC45 25k/80k/320k (linear: 5.1k and 23.1k).}
+\label{tab:E1}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{llccc}
+\toprule
+Dataset & Head & small & 80k & 320k \\
+\midrule
+EuroSAT & Linear & 94.82 $\pm$ 0.13 & -- & -- \\
+EuroSAT & MLP & 94.94 $\pm$ 0.26 & 95.04 $\pm$ 0.18 & 95.13 $\pm$ 0.21 \\
+EuroSAT & KAN & 87.04 $\pm$ 0.59 & 94.38 $\pm$ 0.24 & 94.69 $\pm$ 0.17 \\
+EuroSAT & QI-KAN & 89.58 $\pm$ 0.45 & 92.80 $\pm$ 0.33 & 93.21 $\pm$ 0.36 \\
+\midrule
+RESISC45 & Linear & 84.08 $\pm$ 0.17 & -- & -- \\
+RESISC45 & MLP & 83.23 $\pm$ 0.34 & 83.70 $\pm$ 0.35 & 84.56 $\pm$ 0.25 \\
+RESISC45 & KAN & 53.38 $\pm$ 0.90 & 78.61 $\pm$ 0.47 & 83.61 $\pm$ 0.40 \\
+RESISC45 & QI-KAN & 59.36 $\pm$ 0.53 & 75.17 $\pm$ 0.63 & 79.10 $\pm$ 0.33 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

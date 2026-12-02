@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\caption{Second dataset (RESISC45, 45 classes): acc@7d (\%), 2.4\,kbps unless noted, $n=16$. R2 (window-aware vs.\ permuted, QI-KAN) is confirmatory, Table~\ref{tab:confirm}.}
+\label{tab:D}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lccccccc}
+\toprule
+Head & None & WA & WA (Par.) & Perm. & Perm. (Par.) & 8-bit & 4-bit \\
+\midrule
+Linear (23.1k) & 54.8 $\pm$ 2.6 & -- & 79.8 $\pm$ 0.3 & -- & -- & 77.4 $\pm$ 1.2 & 80.0 $\pm$ 0.4 \\
+MLP 25k & 32.0 $\pm$ 4.3 & -- & 80.1 $\pm$ 0.5 & -- & -- & 78.2 $\pm$ 0.8 & 80.6 $\pm$ 0.3 \\
+QI-KAN 25k & 2.9 $\pm$ 1.0 & 52.3 $\pm$ 2.9 & 58.2 $\pm$ 0.8 & 39.2 $\pm$ 6.0 & 44.3 $\pm$ 9.5 & 55.2 $\pm$ 1.5 & 57.5 $\pm$ 0.7 \\
+\midrule
+Linear, 9.6\,kbps & 77.4 $\pm$ 1.2 & -- & 79.7 $\pm$ 0.3 & -- & -- & 80.0 $\pm$ 0.3 & -- \\
+MLP, 9.6\,kbps & 78.2 $\pm$ 0.8 & -- & 80.5 $\pm$ 0.4 & -- & -- & 80.5 $\pm$ 0.5 & -- \\
+QI-KAN, 9.6\,kbps & 55.2 $\pm$ 1.4 & -- & 58.0 $\pm$ 1.1 & -- & -- & 57.7 $\pm$ 0.7 & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}

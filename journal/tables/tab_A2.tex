@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Exploratory ablation A2: window-aware scheduling in one direction only, 2.4\,kbps, $n=16$. Down = satellite-to-ground update, up = ground-to-satellite global delta.}
+\label{tab:A2}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{lccc}
+\toprule
+Policy & acc@7d & AUC & last 24\,h \\
+\midrule
+WA both directions (prereg.) & 85.7 $\pm$ 2.2 & 64.2 $\pm$ 1.4 & 79.6 $\pm$ 1.8 \\
+WA down, q8 up & 83.0 $\pm$ 4.9 & 82.5 $\pm$ 1.4 & 83.2 $\pm$ 3.3 \\
+q8 down, WA up & 88.4 $\pm$ 1.6 & 64.8 $\pm$ 1.4 & 80.5 $\pm$ 2.1 \\
+WA both directions (Pareto) & 88.8 $\pm$ 0.7 & 73.1 $\pm$ 2.3 & 72.9 $\pm$ 2.9 \\
+WA (Pareto) down, q8 up & 81.6 $\pm$ 4.0 & 82.4 $\pm$ 1.0 & 82.8 $\pm$ 1.8 \\
+q8 down, WA (Pareto) up & 88.4 $\pm$ 0.8 & 74.6 $\pm$ 1.6 & 72.1 $\pm$ 4.4 \\
+q8 both directions & 85.0 $\pm$ 2.2 & 82.3 $\pm$ 1.3 & 85.4 $\pm$ 1.7 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

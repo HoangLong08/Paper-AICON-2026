@@ -38,3 +38,10 @@ results/j/_raw/
 results/j/runs/curves/
 journal-results-pack.zip
 results/j/_gate_raw/
+
+# LaTeX phu tro cua results book
+journal/*.aux
+journal/*.fdb_latexmk
+journal/*.fls
+journal/*.log
+journal/*.out
