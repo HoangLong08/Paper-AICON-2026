@@ -49,10 +49,12 @@ The rerun also exposed an implementation error shared with our earlier experimen
 the unsent remainder a second time when the server compresses against a tracked replica of the satellite model. It
 collapsed every top-$k$ baseline and raised the window-aware arm by \efInflateWa{} points. Under the corrected
 design all five affected confirmatory verdicts are kept by a rule fixed before the corrective runs, but the
-picture around them changes: the window-aware scheduler still ends above a control given the wrong windows, yet
-learns more slowly than that control, ends \fcWaVsQEightMag{} points below fixed 8-bit, and in the scarce-contact
-regimes where the defective runs suggested a benefit, a fixed sparsifying level does best. \pend{One sentence with
-the Amendment~7 verdicts on fresh seeds.} The rule that held throughout is simpler: choose the model and a fixed
+picture around them changes: the window-aware scheduler still ends above a control given the wrong windows but
+learns no faster than it, ends \fcWaVsQEightMag{} points below fixed 8-bit, and in the scarce-contact regimes where
+the defective runs suggested a benefit, a fixed sparsifying level does best. Preregistered tests on fresh seeds
+confirm that the scheduler reads its input and that dense 4-bit belongs in its ladder, and find no value of window
+information in any of four scarce-contact regimes: the window-aware scheduler never beats fixed 4-bit and is
+significantly worse in two of them. The rule that held throughout is simpler: choose the model and a fixed
 compression level so that the compressed update fits the window.
 \end{abstract}
 
@@ -85,13 +87,14 @@ quantity. It measures the damage done by \emph{wrong} window information, which 
 it shows that the scheduler reads its input, not that the input is worth having. Separating the two is the main
 change in how we read the results.
 
-The answer we report is narrower than the obvious hypothesis and, we think, more useful. At the decisive
-configuration a fixed dense 4-bit level does as well as window-aware scheduling at day seven and better over
-time. Under the preregistered design, exploratory sweeps suggested that window information has value where no fixed
-level fits most windows: a low link rate, a narrow uplink, or few ground stations. Under the corrected design that
-value does not reappear in the regimes we re-ran, and a fixed sparsifying level does best there. \pend{State here
-which of the four regimes the fresh-seed tests of Amendment~7 confirm.} Across both datasets the dependable lever
-is the size of the update itself.
+The answer we report is a negative one, and we think it is more useful than the obvious hypothesis. At the
+decisive configuration a fixed dense 4-bit level does as well as window-aware scheduling at day seven and better
+over time. Under the preregistered design, exploratory sweeps suggested that window information has value where no
+fixed level fits most windows: a low link rate, a narrow uplink, or few ground stations. Under the corrected design
+that value does not reappear in the regimes we re-ran, and a fixed sparsifying level does best there. The
+preregistered test on fresh seeds then finds it in none of the four regimes: window-aware scheduling never beats
+fixed 4-bit, and at a low rate and with a narrow uplink it is significantly worse. Across both datasets the
+dependable lever is the size of the update itself.
 
 The contributions, in order of how much we expect them to outlast this particular benchmark, are:
 \begin{itemize}
@@ -99,10 +102,9 @@ The contributions, in order of how much we expect them to outlast this particula
 schedule that drives a federated loop with a byte-exact codec. With pinned numerical libraries, every repeated job
 in the campaign is bit-identical across notebooks on the same CPU model, and confirmatory
 hypotheses, seeds and thresholds were committed before the runs they govern.
-\item \textbf{A regime map of when window information pays}, built from exploratory sweeps over link rate,
-uplink/downlink ratio, ground-station count, buffer size, horizon and label skew, re-run under the corrected
-design, and tested on fresh seeds (\pend{Amendment~7 verdict}). In the two regimes we re-ran, the apparent value
-of the window disappears once the defect below is removed.
+\item \textbf{A tested regime map with a negative answer.} Exploratory sweeps over link rate, uplink/downlink
+ratio, ground-station count, buffer size, horizon and label skew located four regimes in which window information
+appeared to pay. Re-run under the corrected design and tested on fresh seeds, none of them shows any value.
 \item \textbf{A design rule}: choose the head and the compression level so that the compressed update fits the
 window. A \paramsLinear{}-parameter linear head beats the default quantum-inspired head at every uplink ratio we
 tested, and on a 45-class dataset even the linear head must be compressed.
@@ -514,7 +516,14 @@ at 2.4\,kbps and \accFcHighTkTwenty{}\,\% at 9.6\,kbps, while without any EF it 
 
 \textbf{Fresh-seed re-test (Amendment~7, family A7-1, seeds 16--31).} Under client EF, R1b-r is
 \aSevROneBVerdict{} (\aSevROneBD{} points, CI \aSevROneBCI{}), R2-r is \aSevRTwoVerdict{} (\aSevRTwoD{}) and H5-r is
-\aSevHFiveVerdict{} (\aSevHFiveD{} AUC points). \pend{One or two sentences interpreting A7-1 against A6.}
+\aSevHFiveVerdict{} (\aSevHFiveD{} AUC points), all three within one Holm family of three tests
+($\phold = \aSevROneBP$, \aSevRTwoP{} and \aSevHFiveP{}). These are the only claims about the corrected design that
+the protocol lets us call confirmed. The metric pattern of Amendment~6 repeats on the new seeds. The Pareto ladder
+gains on every metric (\aSevHFiveAccD{} points at day seven, \aSevHFiveLastD{} over the last day). The window-aware
+arm beats the permuted control at day seven but not on AUC: on EuroSAT the AUC difference is
+\aSevROneBAucD{} points (CI \aSevROneBAucCI{}), and on RESISC45 the permuted control is again ahead, by
+\aSevRTwoAucMag{} points (CI \aSevRTwoAucCI{}). Wrong window information costs accuracy at the end of the run; it
+does not slow learning.
 
 % -----------------------------------------------------------------------------------------------------
 \subsection{When does knowing the window help?}\label{sec:regime}
@@ -561,14 +570,23 @@ client EF the one-station advantage over 4-bit disappears, and fixed top-20\,\% 
 
 \tabfile{tab_A7}
 
-\textbf{Fresh-seed test (Amendment~7, family A7-2).} Table~\ref{tab:A7} tests these four regimes on seeds 16--31
-under client EF against fixed 4-bit. One station: \aSevRegOneVerdict{}; two stations: \aSevRegTwoVerdict{};
-1.2\,kbps: \aSevRegLowVerdict{}; uplink 1/8: \aSevRegEighthVerdict{}. \pend{Two to three sentences: the confirmed
-regimes, effect sizes with CIs, and whether AUC agrees.} Amendment~7 chose fixed 4-bit as the comparator because
-it was the strongest uninformed policy on seeds 0--15 under the preregistered design. The client-EF runs, which
-finished after that choice was committed, show that a fixed top-$k$ level is stronger at 1.2\,kbps and with one
-station. A regime in which the window-aware arm passed A7-2 would therefore show an advantage over 4-bit, not a
-positive value of window information.
+\textbf{Fresh-seed test (Amendment~7, family A7-2): no regime passes.} Table~\ref{tab:A7} tests the four regimes
+on seeds 16--31 under client EF, each with both ladders, against fixed 4-bit, in one Holm family of eight tests.
+The verdict is the same in every regime: \aSevRegOneVerdict{}. With one or two ground stations both ladders end
+within a few points of fixed 4-bit, and every interval includes zero or lies below it (one station:
+\aSevRegOnePreD{} and \aSevRegOneParD{} points, CIs \aSevRegOnePreCI{} and \aSevRegOneParCI{}; two stations:
+\aSevRegTwoPreD{} and \aSevRegTwoParD{}, CIs \aSevRegTwoPreCI{} and \aSevRegTwoParCI{}). At 1.2\,kbps and with a
+1/8 uplink, window-aware scheduling is worse than the fixed level it was supposed to beat. With the preregistered
+ladder it trails by \aSevRegLowPreMag{} points at 1.2\,kbps (CI \aSevRegLowPreCI{}, $\phold = \aSevRegLowPreP$) and
+by \aSevRegEighthPreMag{} points at 1/8 (CI \aSevRegEighthPreCI{}, $\phold = \aSevRegEighthPreP$). With the Pareto
+ladder it trails by \aSevRegLowParMag{} and \aSevRegEighthParMag{} points ($\phold = \aSevRegLowParP$ and
+\aSevRegEighthParP{}). AUC points the same way and the gaps are larger: \aSevRegLowPreAucMag{} and
+\aSevRegEighthPreAucMag{} points with the preregistered ladder, \aSevRegLowParAucMag{} and
+\aSevRegEighthParAucMag{} with the Pareto ladder. Amendment~7 chose fixed 4-bit as the comparator because it was
+the strongest uninformed policy on seeds 0--15 under the preregistered design. The client-EF runs, which finished
+after that choice was committed, show that a fixed top-$k$ level is stronger still at 1.2\,kbps and with one
+station, so the value of window information in those regimes is, if anything, lower than Table~\ref{tab:A7}
+shows. None of the regimes that the exploratory map flagged survives the correction.
 
 % -----------------------------------------------------------------------------------------------------
 \subsection{Why window-aware scheduling behaves as it does}\label{sec:mech}
@@ -705,7 +723,7 @@ windows, keeps most of its centralised accuracy. Third, use that level as a fixe
 at 2.4\,kbps, which matches the best window-aware variant at day seven and is better over time; where contact is
 scarce, a fixed sparsifying level did better still in our corrected runs. Fourth, treat window-aware scheduling as
 an option to test, not a default. Under the corrected design it did not beat the best fixed level in any regime we
-re-ran, \pend{and Amendment~7 adds: which regimes, if any, pass on fresh seeds}. Finally, in an asynchronous
+re-ran, and on fresh seeds it beat fixed 4-bit in none of the four scarce-contact regimes. Finally, in an asynchronous
 buffer, check where error feedback sits before trusting a sparsified arm: in our runs a client-side residual hurt
 top-$k$ more the more often it transmitted, and top-$k$ without any residual was the most robust.
 
@@ -721,8 +739,9 @@ but removed every regime-level advantage of window-aware scheduling that we re-r
 window-aware arm over 8-bit would have been easy to report, and the AUC loss easy to call secondary. Without a
 preregistered diagnostic ablation, the top-$k$ collapse would have stayed an interesting late-stage failure mode.
 Without amendments committed before the corrective runs, the verdicts under the corrected design would be
-impossible to distinguish from a search for a better story. The record costs little to keep and is the only thing
-that lets a reader trust a result that changed during the study.
+impossible to distinguish from a search for a better story. Without a fresh-seed test fixed in advance, the
+exploratory regime map would have been reported as a positive finding; it did not survive. The record costs little
+to keep and is the only thing that lets a reader trust a result that changed during the study.
 
 % =====================================================================================================
 \section{Limitations}\label{sec:limits}
@@ -749,15 +768,15 @@ arms, and Amendment~7 uses seeds 16--31, which no earlier run touched.
 
 % =====================================================================================================
 \section{Conclusion}
-We asked when knowing the contact window helps federated learning over a LEO constellation. At the decisive
-configuration it does not: a fixed dense 4-bit level does as well at day seven and better over time, and the
-window-aware scheduler's confirmed advantage over a permuted control shows only that it reads its input. Along the
-way we found that a server-side error-feedback residual on top of replica tracking double-counts the unsent update,
-which had made every top-$k$ baseline collapse and had flattered the window-aware arm. Under the corrected design
-the five affected confirmatory verdicts are kept, but the regime-level advantages of window-aware scheduling that we
-re-ran disappear, and where contact is scarce a fixed sparsifying level does best; \pend{a clause with the
-Amendment~7 result}. The rule that held on both datasets is to choose the model and a fixed level so that the
-compressed update fits the window. We release the harness, the configurations, the preregistration with all amendments and the run
+We asked when knowing the contact window helps federated learning over a LEO constellation. In this harness, the
+answer is: in no regime we tested with the corrected design. At the decisive configuration a fixed dense 4-bit level does as well at day
+seven and better over time, and the window-aware scheduler's confirmed advantage over a permuted control shows
+only that it reads its input. Along the way we found that a server-side error-feedback residual on top of replica
+tracking double-counts the unsent update, which had made every top-$k$ baseline collapse and had flattered the
+window-aware arm. Under the corrected design the affected confirmatory verdicts are kept and replicate on fresh
+seeds, but the regimes in which window information had appeared to pay do not: in all four, window-aware
+scheduling fails to beat fixed 4-bit, and where contact is scarce a fixed sparsifying level does best. The rule
+that held on both datasets is to choose the model and a fixed level so that the compressed update fits the window. We release the harness, the configurations, the preregistration with all amendments and the run
 log, so that each of these statements can be checked and extended.
 
 % =====================================================================================================

@@ -233,7 +233,6 @@ def build() -> None:
     A("lastWaExt", "A1", "r2400_wa_ext", "acc_last24h")
     P("waExtVsQFour", "A1", "r2400_wa_ext", "r2400_q4")
     P("waExtVsQFourAuc", "A1", "r2400_wa_ext", "r2400_q4", "acc_auc_norm")
-    P("waExtVsQFourLast", "A1", "r2400_wa_ext", "r2400_q4", "acc_last24h")
     P("waVsQFour", "A1", "r2400_wa", "r2400_q4")
     RNG("accThreeEight", [("E3", f"{a}_r38400") for a in ("wa", "perm", "q8", "none")])
 
@@ -347,12 +346,19 @@ def build() -> None:
         ok = d is not None and d.get("verdict") != "PENDING"
         T(pre, d["test"] if ok else None, 6)
         M[pre + "Verdict"] = (d["verdict"].lower().replace("_", " ") if ok else pend(6))
+        for m, mk in (("acc_final", "Acc"), ("acc_auc_norm", "Auc"), ("acc_last24h", "Last")):
+            om = (d or {}).get("other_metrics", {}).get(m) if ok else None
+            if om is not None:
+                T(pre + mk, {k: v for k, v in om.items() if k != "p_holm"}, 6)
     for rho, k in (("gssvalbard", "One"), ("gssvalbard+punta_arenas", "Two"), ("r1200", "Low"),
                    ("u0p125", "Eighth")):
         for lad, lk in (("wa", "Pre"), ("wa_ext", "Par")):
             d = a7.get("A7_2", {}).get(f"{rho}:{lad}")
             ok = d is not None and d.get("verdict") != "PENDING"
             T("aSevReg" + k + lk, d["test"] if ok else None, 6)
+            om = (d or {}).get("other_metrics", {}).get("acc_auc_norm") if ok else None
+            if om is not None:
+                T("aSevReg" + k + lk + "Auc", {kk: v for kk, v in om.items() if kk != "p_holm"}, 6)
         v = a7.get("regime_verdict", {}).get(rho, "PENDING")
         M["aSevReg" + k + "Verdict"] = pend(6) if v == "PENDING" else v.lower().replace("_", " ")
 

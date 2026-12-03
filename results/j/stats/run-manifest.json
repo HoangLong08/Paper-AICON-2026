@@ -1,6 +1,6 @@
 {
   "experiment": "journal_stats",
-  "git_commit": "4133a4a13621bc870364517e957cd54cb1670e64",
+  "git_commit": "e3de9648d11b729361959fd27e3868557d39bcbd",
   "git_dirty": true,
   "config_hash": "7a4064d0907494cc",
   "seeds": null,
@@ -31,7 +31,7 @@
       "W0"
     ]
   },
-  "timestamp_utc": "2026-12-02T18:06:30.678029+00:00",
+  "timestamp_utc": "2026-12-03T06:52:21.130571+00:00",
   "lib_versions": {
     "python": "3.13.5",
     "numpy": "2.4.2",
@@ -47,7 +47,7 @@
   },
   "platform": "Windows-11-10.0.22621-SP0",
   "kaggle_kernel": null,
-  "n_runs": 5302,
+  "n_runs": 5782,
   "outputs": [
     "cells.csv",
     "confirmatory.json",
