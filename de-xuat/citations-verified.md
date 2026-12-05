@@ -128,3 +128,8 @@ Phương pháp: một agent kiểm từng mục trên nguồn chính thức (tra
   - Câu tương ứng trong bản thảo: "The double count follows directly from the EF21-P equivalence, but within the literature we searched we did not find it stated as an implementation pitfall". Câu này viết dạng giới hạn theo phạm vi đã tìm.
 - **MCM:** nén w_{k+1} − H_k với memory H mà cả hai phía cùng giữ. Biến thể Rand-MCM giữ một memory cho mỗi worker. Remark 2 của bài đối chiếu cách này với EF phía server (Dore, DoubleSqueeze).
 - **Không dùng:** Artemis (Philippenko & Dieuleveut, arXiv 2006.14591). Bài này chỉ có bản arXiv và MCM đã đủ thay thế.
+
+**`sqfl` (thử lại ngày 03/12/2026).**
+- DOAJ trả 403. AMiner render phía client nên không đọc được.
+- Kết quả tìm kiếm chỉ xác nhận: IEEE Access vol. 12, pp. 58239–58247 (2024), là "QFL application in satellite-ground communication" dùng slimmable QNN.
+- Vì vậy bản thảo journal chỉ viết "quantum federated learning has been proposed for satellite-ground systems". Không gán cho bài này ý "schedule against visibility windows".

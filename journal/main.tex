@@ -135,8 +135,10 @@ FedGSM exploits the deterministic, time-varying orbital topology to offset gradi
 FedSN targets heterogeneous satellite hardware and limited uplink~\cite{fedsn}; DFedSat removes the ground server
 entirely~\cite{dfedsat}; SFL-LEO splits the model between satellite and ground~\cite{sflleo}; FedOrbit personalises
 under non-IID partitions~\cite{fedorbit}. ``Bringing Federated Learning to Space'' drives federated algorithms over
-an orbital schedule obtained from commercial software~\cite{flspace}. Quantum variants schedule edge training
-against visibility windows and assume quantum resources in orbit~\cite{satqfl,orbqfl,sqfl,qflsagin}. These works
+an orbital schedule obtained from commercial software~\cite{flspace}. Quantum variants exist as well: sat-QFL
+schedules edge training against visibility windows~\cite{satqfl}, orb-QFL assumes local quantum processing and
+entanglement between satellites~\cite{orbqfl}, and quantum federated learning has been proposed for
+satellite-ground systems~\cite{sqfl} and surveyed for space-air-ground networks~\cite{qflsagin}. These works
 are the setting rather than our comparison targets: our variable is the number of bytes pushed per window, and the
 orbital determinism that FedGSM uses for aggregation weights is used here for payload sizing instead.
 
