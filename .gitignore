@@ -38,6 +38,8 @@ results/j/_raw/
 results/j/runs/curves/
 journal-overleaf.zip
 journal-results-pack.zip
+# goi cap nhat gui thay: build_journal_pack.py --results-only
+p5-results-pack.zip
 # ban sao du lieu tom tat do build_journal_pack.py chep tu results/j/ (nguon da commit)
 journal/data/
 results/j/_gate_raw/

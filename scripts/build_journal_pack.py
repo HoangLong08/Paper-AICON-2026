@@ -14,10 +14,20 @@ Cấu trúc zip (không có thư mục bọc, main.tex nằm ở gốc để Ove
     notes/REPORT.md, notes/REVIEW_ARS.md, notes/data/   báo cáo nội bộ, review, dữ liệu tóm tắt
     README.md                          commit, các chỗ còn \\pend / \\authorsconfirm
 mtime cố định để cùng nội dung thì zip trùng byte.
+
+    python scripts/build_journal_pack.py --results-only
+
+Gói cập nhật gửi thầy: p5-results-pack.zip, KHÔNG có bản thảo journal (main.tex, refs.bib, main.pdf).
+    REPORT.md, results_book.pdf        báo cáo cập nhật 16 seed + ablation + trade-off, đủ mọi hình và bảng
+    results_book.tex, figures/, tables/   nguồn để biên dịch lại results book
+    notes/REVIEW_ARS.md, notes/data/   review phương pháp, dữ liệu tóm tắt
+    README.md                          commit, nội dung gói
+Chế độ này không xoá journal-overleaf.zip hay journal-results-pack.zip.
 """
 
 from __future__ import annotations
 
+import argparse
 import re
 import shutil
 import subprocess
@@ -29,6 +39,7 @@ J = ROOT / "results" / "j"
 OUT = ROOT / "journal"
 ZIP = ROOT / "journal-overleaf.zip"
 OLD_ZIP = ROOT / "journal-results-pack.zip"
+RESULTS_ZIP = ROOT / "p5-results-pack.zip"
 FIXED_TIME = (2026, 12, 1, 0, 0, 0)
 
 
@@ -86,7 +97,30 @@ def readme(main_tex: str) -> str:
     return "\n".join(lines)
 
 
-def main() -> None:
+def results_readme() -> str:
+    commit = _git("rev-parse", "--short=12", "HEAD")
+    dirty = bool(_git("status", "--porcelain", "--", "journal", "scripts"))
+    return "\n".join([
+        "# Paper #5: gói cập nhật 16 seed + ablation",
+        "",
+        f"Sinh từ commit `{commit}`{' (có thay đổi chưa commit trong journal/ hoặc scripts/)' if dirty else ''}"
+        " bằng `python scripts/build_journal_pack.py --results-only`.",
+        "",
+        "Bài hội nghị giữ nguyên nội dung; nguồn LaTeX của bài nằm trong `paper-overleaf.zip`, không nằm ở đây.",
+        "",
+        "**Đọc trước:**",
+        "- `REPORT.md`: báo cáo cập nhật (tiếng Việt). Mục 0 đối chiếu từng kết luận của bài hội nghị;"
+        " mục 1 là trade-off của phương pháp; mục 7 là hàm ý đối với bài hội nghị.",
+        "- `results_book.pdf`: đủ mọi hình và bảng, caption tiếng Anh.",
+        "",
+        "**Nguồn:** `results_book.tex` + `figures/` + `tables/` biên dịch lại được bằng pdfLaTeX (IEEEtran)."
+        " Mọi bảng và macro số liệu do script sinh từ `results/j/`. `notes/data/` là dữ liệu tóm tắt"
+        " (thống kê theo cell, kiểm định khẳng định, kiểm tất định).",
+        "",
+    ])
+
+
+def collect_data() -> Path:
     data = OUT / "data"
     data.mkdir(parents=True, exist_ok=True)
     for src in (J / "stats" / "cells.csv", J / "stats" / "confirmatory.json", J / "stats" / "paired_explore.csv",
@@ -94,7 +128,43 @@ def main() -> None:
                 J / "runs" / "determinism.csv"):
         if src.exists():
             shutil.copy2(src, data / (src.name if src.parent.name == "stats" else f"runs_{src.name}"))
+    return data
 
+
+def write_zip(path: Path, entries: list[tuple[str, bytes]]) -> None:
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for arc, blob in entries:
+            info = zipfile.ZipInfo(arc, FIXED_TIME)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, blob)
+
+
+def main_results_only() -> None:
+    data = collect_data()
+    entries: list[tuple[str, bytes]] = []
+    for name in ("REPORT.md", "results_book.pdf", "results_book.tex"):
+        entries.append((name, (OUT / name).read_bytes()))
+    for sub in ("figures", "tables"):
+        entries += [(p.relative_to(OUT).as_posix(), p.read_bytes())
+                    for p in sorted((OUT / sub).rglob("*")) if p.is_file()]
+    if (OUT / "REVIEW_ARS.md").exists():
+        entries.append(("notes/REVIEW_ARS.md", (OUT / "REVIEW_ARS.md").read_bytes()))
+    entries += [(f"notes/{p.relative_to(OUT).as_posix()}", p.read_bytes())
+                for p in sorted(data.rglob("*")) if p.is_file()]
+    entries.append(("README.md", results_readme().encode("utf-8")))
+    write_zip(RESULTS_ZIP, entries)
+    print(f"[pack] {len(entries)} file -> {RESULTS_ZIP.name} ({RESULTS_ZIP.stat().st_size / 1e6:.1f} MB)")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--results-only", action="store_true",
+                    help="gói cập nhật gửi thầy (p5-results-pack.zip), không có bản thảo journal")
+    if ap.parse_args().results_only:
+        main_results_only()
+        return
+
+    data = collect_data()
     entries: list[tuple[str, bytes]] = []
     for name in ("main.tex", "refs.bib", "results_book.tex"):
         entries.append((name, (OUT / name).read_bytes()))
@@ -108,11 +178,7 @@ def main() -> None:
                 for p in sorted(data.rglob("*")) if p.is_file()]
     entries.append(("README.md", readme((OUT / "main.tex").read_text(encoding="utf-8")).encode("utf-8")))
 
-    with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
-        for arc, blob in entries:
-            info = zipfile.ZipInfo(arc, FIXED_TIME)
-            info.compress_type = zipfile.ZIP_DEFLATED
-            z.writestr(info, blob)
+    write_zip(ZIP, entries)
     if OLD_ZIP.exists():
         OLD_ZIP.unlink()
         print(f"[pack] đã xoá {OLD_ZIP.name} (thay bằng {ZIP.name})")
