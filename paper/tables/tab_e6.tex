@@ -1,0 +1,18 @@
+\begin{table}[t]\centering
+\small\setlength{\tabcolsep}{4pt}
+\caption{E6 (\textbf{exploratory}, preregistration Amendment 2; not used to support H1): extending the compression ladder with dense 4-bit quantisation. Test accuracy (\%) after 7 simulated days, mean $\pm$ std over seeds.}
+\label{tab:e6}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{llrr}\toprule
+Rate & Configuration & Acc. (\%) & Drop from peak (pts) \\ \midrule
+1.2 kbps & Window-aware, preregistered ladder & 85.64 $\pm$ 3.96 & 2.1 \\
+1.2 kbps & Window-aware, extended ladder & 83.85 $\pm$ 3.07 & 5.4 \\
+1.2 kbps & Fixed dense 4-bit & 82.56 $\pm$ 3.55 & 6.5 \\
+1.2 kbps & Permuted control, extended ladder & 67.45 $\pm$ 10.08 & 20.9 \\
+1.2 kbps & Fixed dense 2-bit & 13.18 $\pm$ 10.61 & 27.9 \\
+2.4 kbps & Fixed dense 4-bit & 88.75 $\pm$ 0.31 & 0.4 \\
+2.4 kbps & Window-aware, extended ladder & 88.69 $\pm$ 0.52 & 0.7 \\
+2.4 kbps & Window-aware, preregistered ladder & 87.53 $\pm$ 2.04 & 1.7 \\
+2.4 kbps & Permuted control, extended ladder & 81.17 $\pm$ 2.25 & 7.8 \\
+2.4 kbps & Fixed dense 2-bit & 18.76 $\pm$ 6.91 & 23.1 \\
+\bottomrule\end{tabular}}\end{table}

@@ -20,22 +20,31 @@ Phát hiện phụ có giá trị: top-k sparsification **phân kỳ muộn** (�
 
 `p5-features` (GPU T4, 14 phút) · `p5-e1-models` · `p5-e2-algos` · `p5-e3-s0..s3` · `p5-e3b-seeds` · `p5-e4-noniid` · `p5-e5-s0/s1` · `p5-e6-ladder`. Tổng GPU dùng: ~14 phút trên hạn mức 30 giờ/tuần. Mọi notebook sinh bởi `scripts/build_kaggle_script.py` (nhúng mã + sha12), đẩy bằng `scripts/push_kaggle.py`, tải về bằng `scripts/fetch_kaggle_results.py`.
 
-## Bài hội nghị — ĐÃ BỎ (02/12/2026), chỉ làm journal
+## Bài hội nghị — GIỮ NGUYÊN (khôi phục 05/12/2026)
 
-Người dùng đã bỏ bài hội nghị. Vì vậy `paper/`, `paper-overleaf.zip`, `scripts/build_tables.py`, `scripts/build_figures.py` và `scripts/make_overleaf_zip.py` đã được gỡ khỏi repo.
+**Ngày 02/12 đã hiểu sai ý thầy** khi bỏ bài hội nghị. Ý thầy thật ra là:
+- bài hội nghị giữ nguyên nội dung;
+- thầy chỉ cần một **bản cập nhật**: chạy nhiều seed và ablation thì kết quả ra sao, và **trade-off của phương pháp** là gì.
 
-Bản cuối nằm ở tag git **`conference-final`**: LNCS 17 trang, email thầy Hảo `haodp@dau.edu.vn`. Cần xem lại thì chạy `git checkout conference-final -- paper`.
+Ngày 05/12 đã khôi phục `paper/`, `scripts/build_tables.py`, `scripts/build_figures.py`, `scripts/make_overleaf_zip.py` và các dòng `.gitignore` từ tag **`conference-final`**.
+- Nội dung trùng tag từng byte: `git diff conference-final -- paper` rỗng.
+- LNCS 17 trang, `check_paper.py paper/main.tex` PASS.
+- **Không sửa `paper/`.** Mọi khác biệt do 16 seed và ablation đem lại đều nằm trong báo cáo cập nhật.
+- Đóng gói Overleaf: `python scripts/make_overleaf_zip.py` → `paper-overleaf.zip`.
+- Khi người dùng nói "paper", "overleaf" hay "paper-overleaf.zip" là nói về **bài hội nghị này**.
 
-Hiện chỉ còn **một** sản phẩm là **`journal-overleaf.zip`**, sinh bằng `scripts/build_journal_pack.py`. Zip này thay cho `journal-results-pack.zip` cũ (script tự xoá file cũ).
+**Bản cập nhật gửi thầy:**
+- `journal/REPORT.md` v2, xếp theo trục: bài hội nghị nói gì → 16 seed + ablation cho thấy gì → trade-off;
+- `p5-results-pack.zip`, sinh bằng `build_journal_pack.py --results-only`;
+- một trang báo cáo riêng tư.
 
-**Bản thảo journal: `journal/main.tex`** (IEEEtran `[journal]`, thêm `journal/refs.bib`).
-- Văn phong và khối tác giả chép từ `conference-final`. Khung bài: "When does knowing the contact window help?".
-- Mọi kết quả trong văn xuôi là macro của `journal/tables/paper_macros.tex`, sinh bằng `scripts/paper_macros_journal.py`.
-- `\pend{…}` (chữ đỏ) là chỗ chờ wave 5 hoặc wave 6. `\authorsconfirm{…}` (chữ xanh) là ô để thầy điền: CRediT, Funding, COI, AI-use, URL repo.
-- Tài liệu mới đều đã kiểm và ghi ở `de-xuat/citations-verified.md`, mục "Bổ sung cho bản journal".
+**Bản thảo journal (`journal/main.tex`, IEEEtran): TẠM DỪNG.**
+- Giữ trong repo, không nằm trong gói gửi thầy.
+- `journal-overleaf.zip` vẫn sinh bằng `build_journal_pack.py` (mặc định).
+- Bản này đã viết xong, còn 0 `\pend`; còn 5 ô `\authorsconfirm`.
 
 
-## BẢN JOURNAL — ĐANG CHẠY (cập nhật 30/11/2026)
+## CHIẾN DỊCH 16 SEED + ABLATION — XONG (cập nhật 05/12/2026)
 
 Yêu cầu: chạy lại thực nghiệm n=16 + ablation A–D, vẽ hình IEEE, gửi thầy (trang báo cáo riêng tư + zip). Kế hoạch đã duyệt, thiết kế khoá ở `docs/preregistration.md` **Amendment 4**.
 
@@ -56,7 +65,7 @@ Yêu cầu: chạy lại thực nghiệm n=16 + ablation A–D, vẽ hình IEEE,
 | W0 | cổng, nấc 2 | xong; canary_ref chốt |
 | 1–4 | w1s0–s5, w2s0–s3, m1s0–s9 | **xong, gộp đủ 100 % (4.630 job)**; thống kê/hình/bảng/results book v1 ở commit `8fdac67` |
 | 5 | w5s0–s4 (Amendment 5: EF server cộng residual hai lần → độ nhạy `ef=client`/`none`, 672 job) | **xong, gộp lúc 23:54 02/12** (canary identical, 0 lệch, commit `8fdac67`). **A6: cả 5 phán quyết GIỮ**, nhưng R1b-c và R2-c ngược dấu trên AUC (đối chứng hoán vị học nhanh hơn WA). Thăm dò dưới client EF: WA (thang prereg) thua q8 4,4 điểm ở 2,4 kbps. Ở 1,2 kbps và với 1 trạm, lợi thế của WA biến mất, còn top-k cố định là tốt nhất. Đã viết vào VI-B của `journal/main.tex`. |
-| 6 | w6s0–s3 (Amendment 7, seed 16–31, `ef=client`, 480 job) | đẩy khoảng 23:54 02/12, **đang RUNNING**. Mỗi shard tối đa khoảng 7,7 h, nên dự kiến xong khoảng 08:00 03/12. Lưu ý: so sánh A7-2 dùng q4, trong khi dưới client EF top-k mạnh hơn ở 1,2 kbps và với 1 trạm. Điều này đã ghi trong bài. |
+| 6 | w6s0–s3 (Amendment 7, seed 16–31, `ef=client`, 480 job) | **xong, gộp lúc 05:22 03/12** (commit `e45c99a`, `dirty=False`, canary identical, 0 lệch; tổng 5.782 dòng). **A7-1: cả 3 CONFIRMED** (R1b-r +11,4; R2-r +13,5; H5-r +13,9 AUC). **A7-2: NOT_SHOWN ở cả 4 chế độ.** WA kém q4 có ý nghĩa ở 1,2 kbps (−20,5) và uplink 1/8 (−31,1 với thang prereg, −4,6 với Pareto). Bản thảo đã viết theo nhánh "không chế độ nào đạt", còn 0 `\pend` (commit `f6a30ca`). |
 
 **Wave 6 (Amendment 7, commit `e45c99a`, 02/12 19:15).**
 - Khẳng định trên seed 16–31, `ef=client`. Nhóm G1/G2: 30 cell × 16 seed = 480 job, shard `w6s0..s3` (≤ 7,7 h mỗi shard). Notebook đã build `dirty=False`.
@@ -79,13 +88,9 @@ Bài học: hàng đợi đẩy chạy nền (kể cả process tách riêng) CH
 
 ## Việc kế tiếp
 
-1. Wave 5 xong (khoảng 01:00 ngày 03/12) → tải và gộp → `tab_A6` → chạy lại khâu phân tích → viết các `\pend` của mục VI-B (A6) trong `journal/main.tex`.
-2. Wave 6 xong (khoảng 09:00–10:00 ngày 03/12) → tải và gộp → `tab_A7` → viết VI-B (A7-1), VI-C (A7-2), đóng góp, Discussion, Conclusion và Abstract theo hai nhánh đã định trong plan.
-3. Cho tới khi `grep -c '\\pend' journal/main.tex` = 0:
-   - rà trích dẫn;
-   - review ARS (tối đa 2 vòng);
-   - `build_journal_pack.py`;
-   - làm trang báo cáo riêng tư cho thầy.
+1. ~~Khôi phục bài hội nghị~~: xong ngày 05/12.
+2. `journal/REPORT.md` v2 (cập nhật 16 seed + ablation + trade-off) → `p5-results-pack.zip` → trang báo cáo riêng tư cho thầy.
+3. Bản thảo journal: tạm dừng, chờ thầy quyết.
 
 ## Quyết định đã chốt (không mở lại nếu không có lý do mới)
 

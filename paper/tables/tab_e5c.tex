@@ -1,0 +1,15 @@
+\begin{table}[t]\centering
+\small\setlength{\tabcolsep}{4pt}
+\caption{E5c: matched-parameter control inside the FL simulation (2.4 kbps, FedBuff, Dirichlet 0.5): test accuracy (\%) after 7 simulated days, and the fp32 payload of one model update. The median uplink window at this rate carries 25.6\,KiB, so a payload below that line needs no compression at all.}
+\label{tab:e5c}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{llrrr}\toprule
+Family & Params & Payload (KB) & No compression & Window-aware \\ \midrule
+KAN (B-spline) & 18,819 & 75.3 & 33.19 $\pm$ 6.73 & 79.36 $\pm$ 3.47 \\
+Linear & 5,133 & 20.5 & 93.37 $\pm$ 0.55 & 93.70 $\pm$ 0.43 \\
+MLP & 19,364 & 77.5 & 70.09 $\pm$ 5.57 & 93.08 $\pm$ 1.02 \\
+QI-KAN (Fourier) & 20,365 & 81.5 & 15.93 $\pm$ 7.42 & 87.28 $\pm$ 2.80 \\
+KAN (B-spline) & 79,893 & 319.6 & 12.85 $\pm$ 5.77 & 27.01 $\pm$ 7.24 \\
+MLP & 80,032 & 320.1 & 9.76 $\pm$ 3.10 & 37.09 $\pm$ 5.63 \\
+QI-KAN (Fourier) & 79,949 & 319.8 & 10.11 $\pm$ 0.44 & 43.49 $\pm$ 8.02 \\
+\bottomrule\end{tabular}}\end{table}

@@ -1,0 +1,13 @@
+\begin{table}[t]\centering
+\small\setlength{\tabcolsep}{4pt}
+\caption{E4: label-skew sweep (2.4 kbps, FedBuff, QI-KAN). Test accuracy (\%) after 7 simulated days. JSD is the mean Jensen--Shannon divergence between a client's label distribution and the global one. The fixed baseline here was preregistered as top-20\% q8, which E3 later showed to be the weakest level; this table therefore shows only that window-aware beats a weak fixed baseline. Top-$k$ arms are affected by the error-feedback defect described in Section~\ref{sec:limits}.}
+\label{tab:e4}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{lrrrr}\toprule
+Partition & JSD & No compression & Fixed top-20\% q8 & Window-aware \\ \midrule
+Dirichlet $\alpha=0.1$ & 0.357 & 16.47 $\pm$ 3.72 & 9.76 $\pm$ 5.42 & 82.22 $\pm$ 5.79 \\
+Dirichlet $\alpha=0.5$ & 0.163 & 14.84 $\pm$ 6.12 & 10.93 $\pm$ 4.05 & 87.53 $\pm$ 2.04 \\
+Dirichlet $\alpha=1.0$ & 0.100 & 16.48 $\pm$ 7.68 & 10.64 $\pm$ 5.39 & 88.43 $\pm$ 1.01 \\
+IID & 0.000 & 22.21 $\pm$ 8.01 & 8.57 $\pm$ 4.47 & 84.69 $\pm$ 4.08 \\
+geo (GeoTIFF k-means) & 0.156 & 14.20 $\pm$ 6.17 & 10.59 $\pm$ 1.87 & 83.93 $\pm$ 5.22 \\
+\bottomrule\end{tabular}}\end{table}

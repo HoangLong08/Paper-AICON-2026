@@ -1,0 +1,17 @@
+\begin{table}[t]\centering
+\small\setlength{\tabcolsep}{4pt}
+\caption{E3: test accuracy (\%) of the global model after 7 simulated days, mean $\pm$ std over seeds, by compression scheduler and downlink rate (uplink = 1/4). Bold: window-aware differs from the row by more than $2\sigma$ of the seed noise floor and $p_{\mathrm{Holm}}<0.05$. Top-$k$ arms are affected by the error-feedback defect described in Section~\ref{sec:limits}.}
+\label{tab:e3}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{lrrrr}\toprule
+Scheduler & 1.2 kbps & 2.4 kbps & 9.6 kbps & 38.4 kbps \\ \midrule
+Window-aware (C1) & 85.09 $\pm$ 3.55 & 86.42 $\pm$ 2.28 & 88.59 $\pm$ 0.33 & 88.54 $\pm$ 0.63 \\
+Oracle (true window) & -- & 86.42 $\pm$ 2.28 & -- & -- \\
+Permuted-schedule control & 86.65 $\pm$ 1.73 & \textbf{76.75 $\pm$ 8.05} & 86.68 $\pm$ 3.55 & 88.73 $\pm$ 0.47 \\
+No compression & \textbf{9.55 $\pm$ 0.68} & \textbf{15.93 $\pm$ 7.42} & 84.28 $\pm$ 2.27 & 88.80 $\pm$ 0.51 \\
+Fixed q8 & -- & 84.91 $\pm$ 2.18 & 88.78 $\pm$ 0.47 & -- \\
+Fixed top-20\% q8 & \textbf{14.98 $\pm$ 3.26} & \textbf{12.72 $\pm$ 5.36} & \textbf{11.51 $\pm$ 4.81} & \textbf{11.53 $\pm$ 6.06} \\
+Fixed top-10\% q4 & -- & \textbf{22.39 $\pm$ 9.58} & -- & -- \\
+Fixed top-5\% q4 & \textbf{23.58 $\pm$ 6.50} & \textbf{25.73 $\pm$ 5.75} & \textbf{26.24 $\pm$ 11.13} & -- \\
+Fixed top-2\% q4 & \textbf{25.80 $\pm$ 6.86} & \textbf{18.07 $\pm$ 6.04} & -- & -- \\
+\bottomrule\end{tabular}}\end{table}
