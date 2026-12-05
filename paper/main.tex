@@ -15,6 +15,10 @@
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{figures/}}
 \input{tables/macros}
+% Mục cập nhật (sec:rerun): macro của lượt chạy lại, tiền tố rr, sinh bởi
+% scripts/build_update_section.py; array cho cột p{} canh trái trong hai bảng mới.
+\usepackage{array}
+\input{tables/macros_update}
 
 % Hiện tên tác giả. Nếu venue bình duyệt kín hai chiều (double-blind, như bản
 % mẫu "Anonymous Submission") thì đổi thành \anonymoustrue trước khi nộp.
@@ -71,6 +75,10 @@ of \paramsLinear{} parameters (\payloadLinearKB{}\,KB) fits the
 \capUpMedianKiB{}\,KiB median uplink window uncompressed and reaches
 \accLinearWa{}\,\%, above every scheduler and every larger head we tested.
 Shrinking the model to the window beats scheduling compression into it.
+A rerun with \rrNSeeds{} seeds per cell, ablations and a fresh-seed test
+(Section~\ref{sec:rerun}) does not reproduce the primary-endpoint gain, finds
+no regime in which window information pays, and supports fitting the
+compressed update to the window.
 
 \keywords{Federated learning \and LEO satellite constellations \and Model
 compression \and Non-terrestrial networks \and Reproducibility \and Negative
@@ -134,6 +142,10 @@ arithmetic error that made the original significance threshold unattainable at
 any data. We consider that record part of the contribution, because the paper
 reports a hypothesis that failed and the reader needs to be able to check that
 the failure was not reinterpreted after the fact.
+
+Section~\ref{sec:rerun} adds a larger rerun of the whole grid, with ablations
+and a test on fresh seeds, and states which of the verdicts reported here it
+keeps, changes or refutes.
 
 \section{Related Work}
 
@@ -545,6 +557,135 @@ divergence to an implementation error rather than to sparsification
 the top-$k$ levels no longer diverge. In these runs the window-aware arm has the
 smallest drop from its own peak of any arm.
 
+\section{Extended Evaluation: 16 Seeds, Ablations and Trade-offs}
+\label{sec:rerun}
+
+Sections~\ref{sec:h1}--\ref{sec:e6} report the original round as computed. After
+it we reran the whole grid with \rrNSeeds{} seeds for every configuration, where
+the original round used \nSeedsDecisive{} seeds only at the decisive rate, added
+RESISC45 as a second dataset, and ran ablations of the mechanism (ladder
+composition, scheduling direction, error feedback), the link regime (rate,
+uplink ratio), the geometry (constellation, number of ground stations), the
+buffer and the prediction error. The campaign comprises \rrNConfigs{}
+configurations and \rrNRunsAll{} runs, about \rrCpuHours{} CPU-hours. Every run
+pins the numerical libraries, every notebook first checks a reference run, the
+\rrNDupJobs{} jobs that ran twice produced \rrNMismatch{} mismatching curves, and
+all rows come from one CPU model. Four further preregistration amendments were
+committed before the runs they govern. Amendment~4 fixed the confirmatory tests
+of the rerun; Amendment~5 recorded the error-feedback defect of
+Section~\ref{sec:limits}; Amendment~6 fixed a keep, qualify or withdraw rule for
+the affected verdicts under the corrected design, which keeps error feedback on
+the clients only; Amendment~7 moved the confirmatory question to fresh seeds
+16--31 under that design. This section reports what the rerun keeps, changes
+and refutes (Table~\ref{tab:rerun}), what the ablations show, and the
+trade-offs that follow (Table~\ref{tab:tradeoffs}).
+
+\input{tables/tab_update_verdicts}
+
+\subsection{What the rerun keeps, changes and refutes}
+
+The verdict on H1a is kept and becomes clearer. With the same configuration on
+the pinned harness, the window-aware scheduler ends \rrROneAaccD{} points above
+fixed 8-bit at day seven (95\,\% CI \rrROneAaccCI{},
+$p_{\mathrm{Holm}} = \rrROneAaccP$), so the \dAccFixedQEight{}-point gain of
+Section~\ref{sec:h1} does not reproduce, while the AUC deficit does
+(\rrROneAaucMag{} points, $p_{\mathrm{Holm}} = \rrROneAaucP$). The permutation
+control still separates at day seven, on fresh seeds (\rrASevROneBD{} points,
+CI \rrASevROneBCI{}, $p_{\mathrm{Holm}} = \rrASevROneBP$) and on RESISC45
+(\rrASevRTwoD{} points), but under the corrected design it no longer wins on AUC
+(\rrASevROneBAucD{} points on fresh seeds, CI \rrASevROneBAucCI{}). We therefore
+read H1b as a manipulation check: the scheduler uses its input, which is a
+smaller claim than ``window information is valuable''. The negative result on
+the quantum-inspired head stands; with one frequency per edge, re-matched to the
+budget, it reaches \rrCenNfOne{}\,\%, an improvement that comes from making the
+head simpler rather than from its quantum-inspired structure.
+
+\subsection{Ablations}
+
+\textbf{Error feedback.} Ablation A3 confirms the diagnosis of
+Section~\ref{sec:limits}: top-20\,\% reaches \rrAccEfBothTkTwenty{}\,\% at day
+seven with error feedback on both sides and \rrAccEfNoneTkTwenty{}\,\% with
+none, while 8-bit quantisation is unaffected (\rrAccEfBothQEight{} against
+\rrAccEfNoneQEight{}\,\%). The defect also flattered the window-aware arm, which
+sends \rrShareTopkUpWa{}\,\% of its uplinks with top-$k$ levels: removing the
+server residual lowers its day-seven accuracy by \rrEfInflateMag{} points (CI
+\rrEfInflateCI{}) to \rrAccEfClientWa{}\,\%, which is \rrFcWaVsQEightMag{} points
+below fixed 8-bit. Under the corrected design the five affected confirmatory
+verdicts are all kept on seeds 0--15 (Amendment~6), and the three re-tested on
+fresh seeds replicate (Amendment~7, Fig.~\ref{fig:a7}, top). Even client-side
+error feedback hurts top-$k$ in the asynchronous buffer
+(\rrAccEfClientTkTwenty{}\,\% for top-20\,\%).
+
+\textbf{Ladder and direction.} At 2.4\,kbps a ladder of dense levels only
+reaches \rrAccADenseTwoFour{}\,\% and fixed 4-bit \rrAccAQFourTwoFour{}\,\%,
+while fixed 2-bit destroys the model (\rrAccAQTwoTwoFour{}\,\%). The Pareto
+ladder, which adds dense 4-bit and drops top-20\,\%, raises the AUC over the
+preregistered ladder by \rrHFiveAucMag{} points under the preregistered design,
+by \rrASixHFiveMag{} under the corrected one, and by \rrASevHFiveMag{} on fresh
+seeds. Splitting the scheduler by direction locates the cost: window-aware
+scheduling on the uplink only reaches \rrAccAUpOnly{}\,\% with an AUC of
+\rrAucAUpOnly{}, on the downlink only \rrAccADownOnly{}\,\% with an AUC of
+\rrAucADownOnly{}. A satellite that receives a sparsified global delta trains on
+an incomplete model.
+
+\begin{figure}[t]\centering
+  \includegraphics[width=\textwidth]{fig_update_a7.pdf}
+  \caption{Confirmatory tests of Amendment~7 on fresh seeds 16--31 under the corrected error-feedback design: mean paired difference with 95\,\% bootstrap CI. Top: replication family (Holm over three tests). Bottom: window-aware scheduling against fixed 4-bit in four scarce-contact regimes, each with both ladders (Holm over eight tests); a regime would show value for window information if either ladder were confirmed, and none is.}
+  \label{fig:a7}
+\end{figure}
+
+\textbf{Value of window information.} Exploratory sweeps under the
+preregistered design suggested four scarce-contact regimes in which the
+window-aware arm led fixed 4-bit: one or two ground stations, 1.2\,kbps, and an
+uplink ratio of 1/8. Amendment~7 tested them on fresh seeds under the corrected
+design (Fig.~\ref{fig:a7}, bottom), and no regime passes. With one or two
+stations both ladders end within a few points of fixed 4-bit; at 1.2\,kbps and
+with a 1/8 uplink the preregistered ladder trails it by \rrASevRegLowPreMag{}
+and \rrASevRegEighthPreMag{} points ($p_{\mathrm{Holm}} = \rrASevRegLowPreP$ and
+\rrASevRegEighthPreP{}). Where a fixed level fits, from 3.6\,kbps upwards, every
+compressing policy reaches \rrAccBHighLo{}--\rrAccBHighHi{}\,\%. In the scarcest
+regimes the best policy we ran under the corrected design was a fixed top-$k$
+level: top-5\,\% reaches \rrAccFcLowTkFive{}\,\% at 1.2\,kbps and top-20\,\%
+reaches \rrAccFcOneTkTwenty{}\,\% with one ground station.
+
+\textbf{Head size and a second dataset.} The linear head of
+Section~\ref{sec:e5c} reaches \rrAccHLinNone{}\,\% uncompressed while its update
+fits, but \rrAccBLinNoneOneTwo{}\,\% at 1.2\,kbps, where it no longer does. A
+19.5k multilayer perceptron with the Pareto ladder reaches
+\rrAccHMlpWaExt{}\,\%, \rrMlpVsLinMag{} points above the linear head at day
+seven and \rrMlpVsLinAucMag{} points below it on AUC. On RESISC45 the 45-class
+linear head has \rrParamsLinearResisc{} parameters and a
+\rrPayloadLinearResiscKB{}\,KB update that does not fit; it reaches
+\rrAccResLinNone{}\,\% uncompressed and \rrAccResLinQFour{}\,\% at 4 bits. The
+rule that holds on both datasets is that the \emph{compressed} update must fit
+the window.
+
+\textbf{Buffer, staleness and prediction error.} A buffer of $K=4$ is not the
+best choice: $K=8$ raises the AUC of the window-aware arm from \rrAucWa{} to
+\rrAucKEightWa{}, and removing the staleness weight drops fixed 8-bit to
+\rrAccKNoSwQEight{}\,\%, so every confirmatory verdict is conditional on $K=4$.
+With Gaussian error of up to 60\,s in the true pass durations the window-aware
+arm stays within \rrAccCThreeWaLo{}--\rrAccCThreeWaHi{}\,\% for every margin from
+0 to 20\,\%, so the degradation at 60\,s seen in the original round does not
+reproduce, and a 20\,\% margin costs \rrMarginTwentyMag{} points at day
+seven and \rrMarginTwentyAucMag{} points of AUC.
+
+\subsection{Trade-offs}
+
+\input{tables/tab_update_tradeoffs}
+
+Table~\ref{tab:tradeoffs} collects the trade-offs of the method. The central one
+is between final accuracy and learning speed: window-aware scheduling ends level
+with a well-chosen fixed level but gets there more slowly, and in our direction
+ablation the cost sits in sparsified updates on the uplink. The others follow
+from the window constraint itself. Together they suggest a simple procedure for
+a mission designer: compute the payload of each candidate head at each level
+and the window capacities of the planned constellation and link; choose the head
+and a fixed level so that the compressed update fits most windows while keeping
+most of the centralised accuracy; keep error feedback on one side only; and
+treat window-aware scheduling as an option to test rather than a default. In
+this harness it did not beat the best fixed level in any regime we re-tested.
+
 \section{Limitations}
 \label{sec:limits}
 
@@ -601,6 +742,10 @@ actionable: in this link regime the binding constraint is bytes per window, and
 the most effective response is to choose a model whose update already fits,
 which here means a \paramsLinear{}-parameter linear head at
 \payloadLinearKB{}\,KB reaching \accLinearWa{}\,\%.
+The rerun of Section~\ref{sec:rerun} sharpens this picture: the
+primary-endpoint gain does not reproduce, no scarce-contact regime shows value
+for window information, and the rule that holds on both datasets is to choose
+the head and a fixed level so that the compressed update fits.
 
 What we offer, then, is an open harness that takes a public TLE snapshot to a
 federated learning curve on free-tier hardware, a preregistered benchmark of

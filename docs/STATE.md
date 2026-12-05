@@ -20,7 +20,7 @@ Phát hiện phụ có giá trị: top-k sparsification **phân kỳ muộn** (�
 
 `p5-features` (GPU T4, 14 phút) · `p5-e1-models` · `p5-e2-algos` · `p5-e3-s0..s3` · `p5-e3b-seeds` · `p5-e4-noniid` · `p5-e5-s0/s1` · `p5-e6-ladder`. Tổng GPU dùng: ~14 phút trên hạn mức 30 giờ/tuần. Mọi notebook sinh bởi `scripts/build_kaggle_script.py` (nhúng mã + sha12), đẩy bằng `scripts/push_kaggle.py`, tải về bằng `scripts/fetch_kaggle_results.py`.
 
-## Bài hội nghị — GIỮ NGUYÊN (khôi phục 05/12/2026)
+## Bài hội nghị — PHẦN CŨ GIỮ NGUYÊN + MỤC 7 CẬP NHẬT (05/12/2026)
 
 **Ngày 02/12 đã hiểu sai ý thầy** khi bỏ bài hội nghị. Ý thầy thật ra là:
 - bài hội nghị giữ nguyên nội dung;
@@ -29,7 +29,10 @@ Phát hiện phụ có giá trị: top-k sparsification **phân kỳ muộn** (�
 Ngày 05/12 đã khôi phục `paper/`, `scripts/build_tables.py`, `scripts/build_figures.py`, `scripts/make_overleaf_zip.py` và các dòng `.gitignore` từ tag **`conference-final`**.
 - Nội dung trùng tag từng byte: `git diff conference-final -- paper` rỗng.
 - LNCS 17 trang, `check_paper.py paper/main.tex` PASS.
-- **Không sửa `paper/`.** Mọi khác biệt do 16 seed và ablation đem lại đều nằm trong báo cáo cập nhật.
+- ~~Không sửa `paper/`~~ (hiểu chưa đủ). Người dùng xác nhận lại ý thầy ngày 05/12: **giữ phần cũ, thêm phần 16 seed + ablation + trade-off vào bài**.
+- Đã thêm **Mục 7 `sec:rerun`** ("Extended Evaluation: 16 Seeds, Ablations and Trade-offs") giữa Results và Limitations, cộng 3 câu dẫn (Tóm tắt, Introduction, Conclusion). `git diff conference-final -- paper/main.tex` chỉ có dòng thêm, 0 dòng xoá. Bài 21 trang, `check_paper.py` PASS.
+  - Số của Mục 7: `scripts/build_update_section.py` → `paper/tables/macros_update.tex` (macro journal đổi tiền tố `rr`, tránh 11 tên trùng), `tab_update_verdicts.tex`, `tab_update_tradeoffs.tex`, `figures/fig_update_a7.pdf`.
+  - Quy tắc: **không sửa câu cũ**; mọi cập nhật thêm vào Mục 7.
 - Đóng gói Overleaf: `python scripts/make_overleaf_zip.py` → `paper-overleaf.zip`.
 - Khi người dùng nói "paper", "overleaf" hay "paper-overleaf.zip" là nói về **bài hội nghị này**.
 

@@ -1,0 +1,23 @@
+% SINH TỰ ĐỘNG bởi scripts/build_update_section.py -- KHÔNG sửa tay.
+\begin{table}[t]
+\centering
+\caption{Trade-offs of the method, from the rerun (\rrNSeeds{} seeds, EuroSAT, 2.4\,kbps unless noted).
+Accuracy at day~7 in \%, AUC in points. Rows other than the fresh-seed tests are exploratory.}
+\label{tab:tradeoffs}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{3.1cm}@{}}
+\toprule
+Trade-off & Evidence & Practical choice \\
+\midrule
+Final accuracy vs.\ learning speed & window-aware against fixed 8-bit: \rrROneAaccD{} at day~7 but \ensuremath{-}\rrROneAaucMag{} AUC; Pareto window-aware against fixed 4-bit: \rrWaExtVsQFourD{} and \ensuremath{-}\rrWaExtVsQFourAucMag{}; window-aware on the uplink only gives AUC \rrAucAUpOnly{}, on the downlink only \rrAucADownOnly{} & If the whole run matters, a fixed dense 4-bit level \\
+Ladder fidelity vs.\ bytes & a dense-only ladder reaches \rrAccADenseTwoFour{}\,\%, fixed 4-bit \rrAccAQFourTwoFour{}\,\%, fixed 2-bit \rrAccAQTwoTwoFour{}\,\%; Pareto against preregistered ladder, AUC $+$\rrHFiveAucMag{} (prereg.\ design), $+$\rrASixHFiveMag{} (client EF), $+$\rrASevHFiveMag{} (fresh seeds) & Keep dense 4-bit in the ladder; avoid 2-bit and sparsified global deltas \\
+Window information vs.\ simplicity & scarce-contact regimes passing on fresh seeds: none of four; at 1.2\,kbps and uplink 1/8 window-aware trails fixed 4-bit by \rrASevRegLowPreMag{} and \rrASevRegEighthPreMag{} points; from 3.6\,kbps every compressing policy reaches \rrAccBHighLo{}--\rrAccBHighHi{}\,\% & A fixed level; under scarce contact a fixed top-$k$ level did best \\
+Model size vs.\ window fit & linear head \rrAccHLinNone{}\,\% while it fits, \rrAccBLinNoneOneTwo{}\,\% at 1.2\,kbps where it no longer does; compressed MLP \rrAccHMlpWaExt{}\,\% at \ensuremath{-}\rrMlpVsLinAucMag{} AUC; RESISC45 linear \rrAccResLinNone{}\,\% uncompressed, \rrAccResLinQFour{}\,\% at 4 bits & Choose head and level so that the compressed update fits most windows \\
+Where error feedback sits & top-20\,\% at \rrAccEfBothTkTwenty{} / \rrAccEfClientTkTwenty{} / \rrAccEfNoneTkTwenty{}\,\% with EF on both sides / client only / none; the server residual raised window-aware by \rrEfInflateMag{} \rrEfInflateCI{} & No server residual when the server tracks replicas; top-$k$ without EF was the most robust \\
+Buffer size and staleness & $K{=}2$: window-aware \rrAccKTwoWa{}\,\% at day~7; $K{=}8$: its AUC \rrAucKEightWa{} against \rrAucWa{} at $K{=}4$; no staleness weight: fixed 8-bit \rrAccKNoSwQEight{}\,\% & $K{=}8$ here; keep $1/\sqrt{1+\tau}$; every verdict is conditional on $K{=}4$ \\
+Safety margin & window-aware \rrAccCThreeWaLo{}--\rrAccCThreeWaHi{}\,\% for $\sigma \le 60$\,s; a 20\,\% margin costs \rrMarginTwentyMag{} points at day~7 and \rrMarginTwentyAucMag{} of AUC & No margin at the error levels tested \\
+\bottomrule
+\end{tabular}
+\end{table}

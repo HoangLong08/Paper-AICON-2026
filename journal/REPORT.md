@@ -3,7 +3,7 @@
 *Window-aware compression cho federated learning qua chòm vệ tinh LEO.*
 Phiên bản 2.0 · 05/12/2026 · 5.782 dòng kết quả. Đã gộp đủ 6 lượt chạy, gồm wave 5 (hiệu chỉnh EF) và wave 6 (kiểm định trên seed mới).
 
-**Bài hội nghị giữ nguyên nội dung** (`paper/`, tag `conference-final`). Báo cáo này trả lời hai câu hỏi:
+**Bài hội nghị giữ nguyên phần cũ** (tag `conference-final`) và có thêm **Mục 7** "Extended Evaluation: 16 Seeds, Ablations and Trade-offs" tóm tắt báo cáo này (`paper-overleaf.zip`). Báo cáo này trả lời hai câu hỏi:
 1. Chạy lại với 16 seed và thêm ablation thì kết quả thay đổi thế nào?
 2. Trade-off của phương pháp là gì?
 
@@ -433,9 +433,9 @@ acc@7d, thiết kế gốc:
 
 ---
 
-## 7. Hàm ý đối với bài hội nghị (nội dung bài giữ nguyên)
+## 7. Hàm ý đối với bài hội nghị (phần cũ giữ nguyên, thêm Mục 7)
 
-Bài hội nghị **không sửa**. Mục này liệt kê các câu trong bài mà kết quả mới làm thay đổi ý nghĩa, để thầy tự quyết có cần làm gì không (ví dụ khi trả lời reviewer, hoặc khi viết bản mở rộng sau này).
+Phần cũ của bài hội nghị **không sửa câu nào**. Bài có thêm Mục 7 (`sec:rerun`) với Bảng 8 (đối chiếu kết luận), Bảng 9 (trade-off) và Hình 5 (Amendment 7), cùng ba câu dẫn ở Tóm tắt, Introduction và Conclusion. Mục này liệt kê các câu trong bài mà kết quả mới làm thay đổi ý nghĩa, để thầy tự quyết có cần làm gì không (ví dụ khi trả lời reviewer, hoặc khi viết bản mở rộng sau này).
 
 | Vị trí trong bài | Câu trong bài | Kết quả mới |
 |---|---|---|

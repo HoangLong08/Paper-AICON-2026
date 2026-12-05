@@ -56,6 +56,11 @@ Mọi bảng trong `tables/` và mọi con số trong văn xuôi (qua `tables/ma
 `figures/` sinh bằng `scripts/build_figures.py`. **Đừng sửa số trực tiếp trong
 các file đó** — sửa ở repo rồi đóng gói lại.
 
+Mục 7 (`sec:rerun`, chạy lại 16 seed + ablation + trade-off) thêm vào sau, phần
+cũ giữ nguyên. Số của nó qua `tables/macros_update.tex` (tiền tố `rr`), hai bảng
+`tables/tab_update_*.tex` và hình `figures/fig_update_a7.pdf`, đều sinh bằng
+`scripts/build_update_section.py` từ kết quả chiến dịch đã commit (`results/j/`).
+
 Đóng gói lúc: {stamp}
 Commit: {commit} (nhánh {branch}){dirty}
 """

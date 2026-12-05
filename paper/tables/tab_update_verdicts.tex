@@ -1,0 +1,28 @@
+% SINH TỰ ĐỘNG bởi scripts/build_update_section.py -- KHÔNG sửa tay.
+\begin{table}[t]
+\centering
+\caption{What the rerun keeps, changes and refutes. Left: claims of Sections~\ref{sec:h1}--\ref{sec:e6} and
+their numbers as computed in the original round. Right: the rerun with \rrNSeeds{} seeds per cell on the pinned
+harness, under the preregistered design unless marked ``client EF'' (corrected error-feedback design, seeds
+0--15) or ``fresh seeds'' (seeds 16--31, client EF). Differences in accuracy or AUC points, 95\,\% bootstrap CI in
+brackets.}
+\label{tab:rerun}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.35cm}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{1.75cm}@{}}
+\toprule
+Claim in this paper & Original & Rerun & Status \\
+\midrule
+H1a, primary: window-aware above fixed 8-bit at day~7 (Sect.~\ref{sec:h1}) & \dAccFixedQEight{}, $p_{\mathrm{Holm}}$$=$\pHolmFixedQEight{} & \rrROneAaccD{} \rrROneAaccCI{}, $p_{\mathrm{Holm}}$$=$\rrROneAaccP{}; client EF: \ensuremath{-}\rrFcWaVsQEightMag{} & Gain not reproduced; verdict kept \\
+H1a, co-primary: AUC against fixed 8-bit & \dAucFixedQEight{} & \ensuremath{-}\rrROneAaucMag{}, $p_{\mathrm{Holm}}$$=$\rrROneAaucP{} & Kept \\
+H1b: window-aware above the permuted control (day~7 / AUC) & \dAccPermuted{} / \dAucPermuted{} & prereg.\ design \rrROneBaccD{} / $+$\rrROneBaucMag{}; client EF \rrASixROneBD{} / \ensuremath{-}\rrASixROneBAucMag{}; fresh seeds \rrASevROneBD{} / \rrASevROneBAucD{} & Changed: holds at day~7 only \\
+Linear head above every scheduler and every larger head (Sect.~\ref{sec:e5c}) & \accLinearWa{}\,\% & linear \rrAccHLinNone{}\,\% uncompressed; MLP with Pareto ladder \rrAccHMlpWaExt{}\,\%, but \ensuremath{-}\rrMlpVsLinAucMag{} AUC; on RESISC45 the linear update does not fit & Changed: the compressed update must fit \\
+QI-KAN below MLP, centralised, 19.5k (Sect.~\ref{sec:c2}) & \accQikanCentral{} vs \accMlpCentral{}\,\% & \rrCenEuQkSmall{} vs \rrCenEuMlpSmall{}\,\%; with one frequency \rrCenNfOne{}\,\% & Kept \\
+Top-$k$ divergence caused by the server-side EF residual (Sect.~\ref{sec:limits}) & stated & top-20\,\%: \rrAccEfBothTkTwenty{}\,\% with EF on both sides, \rrAccEfNoneTkTwenty{}\,\% without; the residual raised window-aware by \rrEfInflateMag{} points & Kept, now measured \\
+60\,s window error degrades window-aware; a 10\,\% margin recovers it & \accWaNoiseSixty{} / \accWaMarginNoiseSixty{}\,\% & \rrAccCThreeWaLo{}--\rrAccCThreeWaHi{}\,\% for every $\sigma \le 60$\,s and margin 0--20\,\% & Changed: no degradation \\
+At 1.2\,kbps the preregistered ladder does better (Sect.~\ref{sec:e6}) & \accWaExtLowRate{} vs \accFixedQFourLowRate{}\,\% & client EF: window-aware \rrAccFcLowWa{}\,\%, fixed 4-bit \rrAccFcLowQFour{}\,\%, top-5\,\% \rrAccFcLowTkFive{}\,\% & Refuted (EF defect) \\
+Seed noise floor $2\sigma$ (Sect.~\ref{sec:setup}) & \seedFloorTwoSigma{} (\nSeedsFloor{} seeds) & \rrFloorTwoSigma{} (\rrNSeeds{} seeds) & Updated \\
+\bottomrule
+\end{tabular}
+\end{table}

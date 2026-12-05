@@ -1,0 +1,1348 @@
+% SINH TỰ ĐỘNG bởi scripts/build_update_section.py -- KHÔNG sửa tay.
+% Macro của chiến dịch chạy lại (16 seed + ablation), đổi tên với tiền tố `rr`
+% để không đụng macro của phần cũ (tables/macros.tex).
+% Nguồn: journal/tables/paper_macros.tex sha12 3b242e6cd934, journal/tables/macros.tex sha12 6e61d3143763; commit 7945754ae147.
+\newcommand{\rrASevHFiveAccCI}{[+4.2, +11.0]}
+\newcommand{\rrASevHFiveAccD}{+7.2}
+\newcommand{\rrASevHFiveAccHL}{+5.7}
+\newcommand{\rrASevHFiveAccHLCI}{[+3.3, +10.4]}
+\newcommand{\rrASevHFiveAccMag}{7.2}
+\newcommand{\rrASevHFiveAccPraw}{\ensuremath{4.4\times10^{-4}}}
+\newcommand{\rrASevHFiveAccR}{+1.00}
+\newcommand{\rrASevHFiveCI}{[+13.1, +14.7]}
+\newcommand{\rrASevHFiveD}{+13.9}
+\newcommand{\rrASevHFiveHL}{+13.9}
+\newcommand{\rrASevHFiveHLCI}{[+12.9, +14.9]}
+\newcommand{\rrASevHFiveLastCI}{[+3.6, +7.6]}
+\newcommand{\rrASevHFiveLastD}{+5.7}
+\newcommand{\rrASevHFiveLastHL}{+5.4}
+\newcommand{\rrASevHFiveLastHLCI}{[+3.4, +8.1]}
+\newcommand{\rrASevHFiveLastMag}{5.7}
+\newcommand{\rrASevHFiveLastPraw}{\ensuremath{3.1\times10^{-4}}}
+\newcommand{\rrASevHFiveLastR}{+0.93}
+\newcommand{\rrASevHFiveMag}{13.9}
+\newcommand{\rrASevHFiveP}{\ensuremath{9.2\times10^{-5}}}
+\newcommand{\rrASevHFivePraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrASevHFiveR}{+1.00}
+\newcommand{\rrASevHFiveVerdict}{confirmed}
+\newcommand{\rrASevROneBAucCI}{[\ensuremath{-}2.2, +0.8]}
+\newcommand{\rrASevROneBAucD}{\ensuremath{-}0.7}
+\newcommand{\rrASevROneBAucHL}{\ensuremath{-}0.6}
+\newcommand{\rrASevROneBAucHLCI}{[\ensuremath{-}2.5, +1.1]}
+\newcommand{\rrASevROneBAucMag}{0.7}
+\newcommand{\rrASevROneBAucPraw}{0.464}
+\newcommand{\rrASevROneBAucR}{\ensuremath{-}0.22}
+\newcommand{\rrASevROneBCI}{[+4.1, +19.4]}
+\newcommand{\rrASevROneBD}{+11.4}
+\newcommand{\rrASevROneBHL}{+10.0}
+\newcommand{\rrASevROneBHLCI}{[+1.8, +20.9]}
+\newcommand{\rrASevROneBLastCI}{[+2.3, +9.7]}
+\newcommand{\rrASevROneBLastD}{+5.8}
+\newcommand{\rrASevROneBLastHL}{+5.1}
+\newcommand{\rrASevROneBLastHLCI}{[+1.2, +10.1]}
+\newcommand{\rrASevROneBLastMag}{5.8}
+\newcommand{\rrASevROneBLastPraw}{0.009}
+\newcommand{\rrASevROneBLastR}{+0.72}
+\newcommand{\rrASevROneBMag}{11.4}
+\newcommand{\rrASevROneBP}{0.011}
+\newcommand{\rrASevROneBPraw}{0.011}
+\newcommand{\rrASevROneBR}{+0.71}
+\newcommand{\rrASevROneBVerdict}{confirmed}
+\newcommand{\rrASevRTwoAucCI}{[\ensuremath{-}10.5, \ensuremath{-}6.7]}
+\newcommand{\rrASevRTwoAucD}{\ensuremath{-}8.6}
+\newcommand{\rrASevRTwoAucHL}{\ensuremath{-}8.6}
+\newcommand{\rrASevRTwoAucHLCI}{[\ensuremath{-}10.9, \ensuremath{-}6.4]}
+\newcommand{\rrASevRTwoAucMag}{8.6}
+\newcommand{\rrASevRTwoAucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrASevRTwoAucR}{\ensuremath{-}1.00}
+\newcommand{\rrASevRTwoCI}{[+7.8, +19.8]}
+\newcommand{\rrASevRTwoD}{+13.5}
+\newcommand{\rrASevRTwoHL}{+11.9}
+\newcommand{\rrASevRTwoHLCI}{[+6.2, +20.3]}
+\newcommand{\rrASevRTwoLastCI}{[\ensuremath{-}0.9, +7.1]}
+\newcommand{\rrASevRTwoLastD}{+3.2}
+\newcommand{\rrASevRTwoLastHL}{+2.9}
+\newcommand{\rrASevRTwoLastHLCI}{[\ensuremath{-}2.0, +8.1]}
+\newcommand{\rrASevRTwoLastMag}{3.2}
+\newcommand{\rrASevRTwoLastPraw}{0.159}
+\newcommand{\rrASevRTwoLastR}{+0.41}
+\newcommand{\rrASevRTwoMag}{13.5}
+\newcommand{\rrASevRTwoP}{\ensuremath{1.8\times10^{-4}}}
+\newcommand{\rrASevRTwoPraw}{\ensuremath{9.2\times10^{-5}}}
+\newcommand{\rrASevRTwoR}{+0.97}
+\newcommand{\rrASevRTwoVerdict}{confirmed}
+\newcommand{\rrASevRegEighthParAucCI}{[\ensuremath{-}18.6, \ensuremath{-}16.5]}
+\newcommand{\rrASevRegEighthParAucD}{\ensuremath{-}17.7}
+\newcommand{\rrASevRegEighthParAucHL}{\ensuremath{-}18.0}
+\newcommand{\rrASevRegEighthParAucHLCI}{[\ensuremath{-}18.9, \ensuremath{-}16.4]}
+\newcommand{\rrASevRegEighthParAucMag}{17.7}
+\newcommand{\rrASevRegEighthParAucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrASevRegEighthParAucR}{\ensuremath{-}1.00}
+\newcommand{\rrASevRegEighthParCI}{[\ensuremath{-}7.5, \ensuremath{-}1.9]}
+\newcommand{\rrASevRegEighthParD}{\ensuremath{-}4.6}
+\newcommand{\rrASevRegEighthParHL}{\ensuremath{-}3.7}
+\newcommand{\rrASevRegEighthParHLCI}{[\ensuremath{-}7.9, \ensuremath{-}0.9]}
+\newcommand{\rrASevRegEighthParMag}{4.6}
+\newcommand{\rrASevRegEighthParP}{0.038}
+\newcommand{\rrASevRegEighthParPraw}{0.006}
+\newcommand{\rrASevRegEighthParR}{\ensuremath{-}0.75}
+\newcommand{\rrASevRegEighthPreAucCI}{[\ensuremath{-}35.3, \ensuremath{-}30.5]}
+\newcommand{\rrASevRegEighthPreAucD}{\ensuremath{-}32.8}
+\newcommand{\rrASevRegEighthPreAucHL}{\ensuremath{-}32.5}
+\newcommand{\rrASevRegEighthPreAucHLCI}{[\ensuremath{-}35.1, \ensuremath{-}30.1]}
+\newcommand{\rrASevRegEighthPreAucMag}{32.8}
+\newcommand{\rrASevRegEighthPreAucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrASevRegEighthPreAucR}{\ensuremath{-}1.00}
+\newcommand{\rrASevRegEighthPreCI}{[\ensuremath{-}41.2, \ensuremath{-}21.4]}
+\newcommand{\rrASevRegEighthPreD}{\ensuremath{-}31.1}
+\newcommand{\rrASevRegEighthPreHL}{\ensuremath{-}29.8}
+\newcommand{\rrASevRegEighthPreHLCI}{[\ensuremath{-}44.0, \ensuremath{-}19.0]}
+\newcommand{\rrASevRegEighthPreMag}{31.1}
+\newcommand{\rrASevRegEighthPreP}{\ensuremath{2.4\times10^{-4}}}
+\newcommand{\rrASevRegEighthPrePraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrASevRegEighthPreR}{\ensuremath{-}1.00}
+\newcommand{\rrASevRegEighthVerdict}{not shown}
+\newcommand{\rrASevRegLowParAucCI}{[\ensuremath{-}18.2, \ensuremath{-}16.2]}
+\newcommand{\rrASevRegLowParAucD}{\ensuremath{-}17.2}
+\newcommand{\rrASevRegLowParAucHL}{\ensuremath{-}17.3}
+\newcommand{\rrASevRegLowParAucHLCI}{[\ensuremath{-}18.6, \ensuremath{-}16.0]}
+\newcommand{\rrASevRegLowParAucMag}{17.2}
+\newcommand{\rrASevRegLowParAucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrASevRegLowParAucR}{\ensuremath{-}1.00}
+\newcommand{\rrASevRegLowParCI}{[\ensuremath{-}12.3, \ensuremath{-}0.7]}
+\newcommand{\rrASevRegLowParD}{\ensuremath{-}6.0}
+\newcommand{\rrASevRegLowParHL}{\ensuremath{-}3.9}
+\newcommand{\rrASevRegLowParHLCI}{[\ensuremath{-}13.4, +0.9]}
+\newcommand{\rrASevRegLowParMag}{6.0}
+\newcommand{\rrASevRegLowParP}{0.575}
+\newcommand{\rrASevRegLowParPraw}{0.144}
+\newcommand{\rrASevRegLowParR}{\ensuremath{-}0.43}
+\newcommand{\rrASevRegLowPreAucCI}{[\ensuremath{-}38.6, \ensuremath{-}34.6]}
+\newcommand{\rrASevRegLowPreAucD}{\ensuremath{-}36.6}
+\newcommand{\rrASevRegLowPreAucHL}{\ensuremath{-}36.7}
+\newcommand{\rrASevRegLowPreAucHLCI}{[\ensuremath{-}38.9, \ensuremath{-}34.4]}
+\newcommand{\rrASevRegLowPreAucMag}{36.6}
+\newcommand{\rrASevRegLowPreAucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrASevRegLowPreAucR}{\ensuremath{-}1.00}
+\newcommand{\rrASevRegLowPreCI}{[\ensuremath{-}29.8, \ensuremath{-}11.9]}
+\newcommand{\rrASevRegLowPreD}{\ensuremath{-}20.5}
+\newcommand{\rrASevRegLowPreHL}{\ensuremath{-}20.6}
+\newcommand{\rrASevRegLowPreHLCI}{[\ensuremath{-}30.6, \ensuremath{-}9.0]}
+\newcommand{\rrASevRegLowPreMag}{20.5}
+\newcommand{\rrASevRegLowPreP}{0.003}
+\newcommand{\rrASevRegLowPrePraw}{\ensuremath{4.3\times10^{-4}}}
+\newcommand{\rrASevRegLowPreR}{\ensuremath{-}0.91}
+\newcommand{\rrASevRegLowVerdict}{not shown}
+\newcommand{\rrASevRegOneParAucCI}{[\ensuremath{-}0.4, +2.9]}
+\newcommand{\rrASevRegOneParAucD}{+1.1}
+\newcommand{\rrASevRegOneParAucHL}{+0.9}
+\newcommand{\rrASevRegOneParAucHLCI}{[\ensuremath{-}0.9, +3.2]}
+\newcommand{\rrASevRegOneParAucMag}{1.1}
+\newcommand{\rrASevRegOneParAucPraw}{0.348}
+\newcommand{\rrASevRegOneParAucR}{+0.28}
+\newcommand{\rrASevRegOneParCI}{[\ensuremath{-}4.7, +4.0]}
+\newcommand{\rrASevRegOneParD}{\ensuremath{-}0.3}
+\newcommand{\rrASevRegOneParHL}{+0.3}
+\newcommand{\rrASevRegOneParHLCI}{[\ensuremath{-}5.4, +5.7]}
+\newcommand{\rrASevRegOneParMag}{0.3}
+\newcommand{\rrASevRegOneParP}{0.927}
+\newcommand{\rrASevRegOneParPraw}{0.900}
+\newcommand{\rrASevRegOneParR}{+0.04}
+\newcommand{\rrASevRegOnePreAucCI}{[\ensuremath{-}2.3, +1.5]}
+\newcommand{\rrASevRegOnePreAucD}{\ensuremath{-}0.4}
+\newcommand{\rrASevRegOnePreAucHL}{\ensuremath{-}0.5}
+\newcommand{\rrASevRegOnePreAucHLCI}{[\ensuremath{-}2.8, +2.0]}
+\newcommand{\rrASevRegOnePreAucMag}{0.4}
+\newcommand{\rrASevRegOnePreAucPraw}{0.706}
+\newcommand{\rrASevRegOnePreAucR}{\ensuremath{-}0.12}
+\newcommand{\rrASevRegOnePreCI}{[\ensuremath{-}5.9, +4.5]}
+\newcommand{\rrASevRegOnePreD}{\ensuremath{-}1.1}
+\newcommand{\rrASevRegOnePreHL}{\ensuremath{-}1.9}
+\newcommand{\rrASevRegOnePreHLCI}{[\ensuremath{-}6.8, +3.9]}
+\newcommand{\rrASevRegOnePreMag}{1.1}
+\newcommand{\rrASevRegOnePreP}{0.927}
+\newcommand{\rrASevRegOnePrePraw}{0.464}
+\newcommand{\rrASevRegOnePreR}{\ensuremath{-}0.22}
+\newcommand{\rrASevRegOneVerdict}{not shown}
+\newcommand{\rrASevRegTwoParAucCI}{[+0.2, +1.7]}
+\newcommand{\rrASevRegTwoParAucD}{+0.9}
+\newcommand{\rrASevRegTwoParAucHL}{+1.0}
+\newcommand{\rrASevRegTwoParAucHLCI}{[\ensuremath{-}0.0, +1.9]}
+\newcommand{\rrASevRegTwoParAucMag}{0.9}
+\newcommand{\rrASevRegTwoParAucPraw}{0.065}
+\newcommand{\rrASevRegTwoParAucR}{+0.53}
+\newcommand{\rrASevRegTwoParCI}{[\ensuremath{-}11.4, \ensuremath{-}1.1]}
+\newcommand{\rrASevRegTwoParD}{\ensuremath{-}6.1}
+\newcommand{\rrASevRegTwoParHL}{\ensuremath{-}6.3}
+\newcommand{\rrASevRegTwoParHLCI}{[\ensuremath{-}12.5, +0.2]}
+\newcommand{\rrASevRegTwoParMag}{6.1}
+\newcommand{\rrASevRegTwoParP}{0.253}
+\newcommand{\rrASevRegTwoParPraw}{0.051}
+\newcommand{\rrASevRegTwoParR}{\ensuremath{-}0.56}
+\newcommand{\rrASevRegTwoPreAucCI}{[\ensuremath{-}2.9, \ensuremath{-}0.9]}
+\newcommand{\rrASevRegTwoPreAucD}{\ensuremath{-}2.0}
+\newcommand{\rrASevRegTwoPreAucHL}{\ensuremath{-}2.1}
+\newcommand{\rrASevRegTwoPreAucHLCI}{[\ensuremath{-}3.2, \ensuremath{-}0.9]}
+\newcommand{\rrASevRegTwoPreAucMag}{2.0}
+\newcommand{\rrASevRegTwoPreAucPraw}{0.006}
+\newcommand{\rrASevRegTwoPreAucR}{\ensuremath{-}0.75}
+\newcommand{\rrASevRegTwoPreCI}{[\ensuremath{-}6.3, +2.1]}
+\newcommand{\rrASevRegTwoPreD}{\ensuremath{-}2.4}
+\newcommand{\rrASevRegTwoPreHL}{\ensuremath{-}3.7}
+\newcommand{\rrASevRegTwoPreHLCI}{[\ensuremath{-}7.9, +3.2]}
+\newcommand{\rrASevRegTwoPreMag}{2.4}
+\newcommand{\rrASevRegTwoPreP}{0.757}
+\newcommand{\rrASevRegTwoPrePraw}{0.252}
+\newcommand{\rrASevRegTwoPreR}{\ensuremath{-}0.34}
+\newcommand{\rrASevRegTwoVerdict}{not shown}
+\newcommand{\rrASixHFiveAccCI}{[+4.3, +13.8]}
+\newcommand{\rrASixHFiveAccD}{+8.1}
+\newcommand{\rrASixHFiveAccHL}{+6.3}
+\newcommand{\rrASixHFiveAccHLCI}{[+3.6, +15.7]}
+\newcommand{\rrASixHFiveAccMag}{8.1}
+\newcommand{\rrASixHFiveAccPraw}{\ensuremath{9.8\times10^{-4}}}
+\newcommand{\rrASixHFiveAccR}{+1.00}
+\newcommand{\rrASixHFiveCI}{[+13.9, +15.9]}
+\newcommand{\rrASixHFiveD}{+14.8}
+\newcommand{\rrASixHFiveHL}{+14.6}
+\newcommand{\rrASixHFiveHLCI}{[+13.5, +16.2]}
+\newcommand{\rrASixHFiveLastCI}{[+4.5, +8.9]}
+\newcommand{\rrASixHFiveLastD}{+6.5}
+\newcommand{\rrASixHFiveLastHL}{+5.7}
+\newcommand{\rrASixHFiveLastHLCI}{[+3.7, +9.7]}
+\newcommand{\rrASixHFiveLastMag}{6.5}
+\newcommand{\rrASixHFiveLastPraw}{\ensuremath{9.8\times10^{-4}}}
+\newcommand{\rrASixHFiveLastR}{+1.00}
+\newcommand{\rrASixHFiveMag}{14.8}
+\newcommand{\rrASixHFiveP}{0.004}
+\newcommand{\rrASixHFivePraw}{\ensuremath{9.8\times10^{-4}}}
+\newcommand{\rrASixHFiveR}{+1.00}
+\newcommand{\rrASixHFiveVerdict}{keep}
+\newcommand{\rrASixHSevenAucCI}{[+8.1, +9.5]}
+\newcommand{\rrASixHSevenAucD}{+8.8}
+\newcommand{\rrASixHSevenAucHL}{+8.8}
+\newcommand{\rrASixHSevenAucHLCI}{[+7.9, +9.8]}
+\newcommand{\rrASixHSevenAucMag}{8.8}
+\newcommand{\rrASixHSevenAucPraw}{0.008}
+\newcommand{\rrASixHSevenAucR}{+1.00}
+\newcommand{\rrASixHSevenCI}{[+3.9, +5.6]}
+\newcommand{\rrASixHSevenD}{+4.8}
+\newcommand{\rrASixHSevenHL}{+4.8}
+\newcommand{\rrASixHSevenHLCI}{[+3.6, +6.2]}
+\newcommand{\rrASixHSevenLastCI}{[+6.4, +8.8]}
+\newcommand{\rrASixHSevenLastD}{+7.5}
+\newcommand{\rrASixHSevenLastHL}{+7.2}
+\newcommand{\rrASixHSevenLastHLCI}{[+6.1, +9.4]}
+\newcommand{\rrASixHSevenLastMag}{7.5}
+\newcommand{\rrASixHSevenLastPraw}{0.008}
+\newcommand{\rrASixHSevenLastR}{+1.00}
+\newcommand{\rrASixHSevenMag}{4.8}
+\newcommand{\rrASixHSevenP}{0.016}
+\newcommand{\rrASixHSevenPraw}{0.008}
+\newcommand{\rrASixHSevenR}{+1.00}
+\newcommand{\rrASixHSevenVerdict}{keep}
+\newcommand{\rrASixROneBAucCI}{[\ensuremath{-}5.0, \ensuremath{-}0.9]}
+\newcommand{\rrASixROneBAucD}{\ensuremath{-}2.8}
+\newcommand{\rrASixROneBAucHL}{\ensuremath{-}2.4}
+\newcommand{\rrASixROneBAucHLCI}{[\ensuremath{-}5.3, \ensuremath{-}0.3]}
+\newcommand{\rrASixROneBAucMag}{2.8}
+\newcommand{\rrASixROneBAucPraw}{0.021}
+\newcommand{\rrASixROneBAucR}{\ensuremath{-}0.65}
+\newcommand{\rrASixROneBCI}{[+2.0, +11.4]}
+\newcommand{\rrASixROneBD}{+6.3}
+\newcommand{\rrASixROneBHL}{+5.2}
+\newcommand{\rrASixROneBHLCI}{[+0.7, +10.5]}
+\newcommand{\rrASixROneBLastCI}{[+0.9, +6.4]}
+\newcommand{\rrASixROneBLastD}{+3.4}
+\newcommand{\rrASixROneBLastHL}{+3.0}
+\newcommand{\rrASixROneBLastHLCI}{[+0.3, +6.0]}
+\newcommand{\rrASixROneBLastMag}{3.4}
+\newcommand{\rrASixROneBLastPraw}{0.029}
+\newcommand{\rrASixROneBLastR}{+0.62}
+\newcommand{\rrASixROneBMag}{6.3}
+\newcommand{\rrASixROneBP}{0.029}
+\newcommand{\rrASixROneBPraw}{0.029}
+\newcommand{\rrASixROneBR}{+0.62}
+\newcommand{\rrASixROneBVerdict}{keep}
+\newcommand{\rrASixRTwoAucCI}{[\ensuremath{-}12.3, \ensuremath{-}8.3]}
+\newcommand{\rrASixRTwoAucD}{\ensuremath{-}10.2}
+\newcommand{\rrASixRTwoAucHL}{\ensuremath{-}10.0}
+\newcommand{\rrASixRTwoAucHLCI}{[\ensuremath{-}12.5, \ensuremath{-}7.9]}
+\newcommand{\rrASixRTwoAucMag}{10.2}
+\newcommand{\rrASixRTwoAucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrASixRTwoAucR}{\ensuremath{-}1.00}
+\newcommand{\rrASixRTwoCI}{[+7.6, +23.0]}
+\newcommand{\rrASixRTwoD}{+15.5}
+\newcommand{\rrASixRTwoHL}{+15.7}
+\newcommand{\rrASixRTwoHLCI}{[+6.1, +25.2]}
+\newcommand{\rrASixRTwoLastCI}{[\ensuremath{-}2.9, +3.2]}
+\newcommand{\rrASixRTwoLastD}{+0.2}
+\newcommand{\rrASixRTwoLastHL}{+0.4}
+\newcommand{\rrASixRTwoLastHLCI}{[\ensuremath{-}3.4, +4.2]}
+\newcommand{\rrASixRTwoLastMag}{0.2}
+\newcommand{\rrASixRTwoLastPraw}{0.860}
+\newcommand{\rrASixRTwoLastR}{+0.06}
+\newcommand{\rrASixRTwoMag}{15.5}
+\newcommand{\rrASixRTwoP}{0.008}
+\newcommand{\rrASixRTwoPraw}{0.003}
+\newcommand{\rrASixRTwoR}{+0.81}
+\newcommand{\rrASixRTwoVerdict}{keep}
+\newcommand{\rrASixRTwoXAucCI}{[+1.9, +6.4]}
+\newcommand{\rrASixRTwoXAucD}{+4.3}
+\newcommand{\rrASixRTwoXAucHL}{+4.7}
+\newcommand{\rrASixRTwoXAucHLCI}{[+1.7, +7.2]}
+\newcommand{\rrASixRTwoXAucMag}{4.3}
+\newcommand{\rrASixRTwoXAucPraw}{0.003}
+\newcommand{\rrASixRTwoXAucR}{+0.79}
+\newcommand{\rrASixRTwoXCI}{[+14.0, +27.5]}
+\newcommand{\rrASixRTwoXD}{+20.7}
+\newcommand{\rrASixRTwoXHL}{+20.9}
+\newcommand{\rrASixRTwoXHLCI}{[+12.2, +29.4]}
+\newcommand{\rrASixRTwoXLastCI}{[+4.5, +11.0]}
+\newcommand{\rrASixRTwoXLastD}{+7.8}
+\newcommand{\rrASixRTwoXLastHL}{+7.6}
+\newcommand{\rrASixRTwoXLastHLCI}{[+4.0, +11.9]}
+\newcommand{\rrASixRTwoXLastMag}{7.8}
+\newcommand{\rrASixRTwoXLastPraw}{0.001}
+\newcommand{\rrASixRTwoXLastR}{+0.85}
+\newcommand{\rrASixRTwoXMag}{20.7}
+\newcommand{\rrASixRTwoXP}{\ensuremath{3.1\times10^{-4}}}
+\newcommand{\rrASixRTwoXPraw}{\ensuremath{6.1\times10^{-5}}}
+\newcommand{\rrASixRTwoXR}{+0.99}
+\newcommand{\rrASixRTwoXVerdict}{keep}
+\newcommand{\rrAccADenseOneTwo}{64.1}
+\newcommand{\rrAccADenseTwoFour}{88.8}
+\newcommand{\rrAccADownOnly}{83.0}
+\newcommand{\rrAccAPermOneTwo}{85.6}
+\newcommand{\rrAccAPermTwoFour}{79.0}
+\newcommand{\rrAccAQEightOneTwo}{17.1}
+\newcommand{\rrAccAQEightTwoFour}{85.0}
+\newcommand{\rrAccAQFourOneTwo}{83.1}
+\newcommand{\rrAccAQFourTwoFour}{88.7}
+\newcommand{\rrAccAQTwoOneTwo}{10.4}
+\newcommand{\rrAccAQTwoTwoFour}{11.2}
+\newcommand{\rrAccASkipEightOneTwo}{17.1}
+\newcommand{\rrAccASkipEightTwoFour}{85.0}
+\newcommand{\rrAccASkipFourOneTwo}{83.0}
+\newcommand{\rrAccASkipFourTwoFour}{88.8}
+\newcommand{\rrAccAUpOnly}{88.4}
+\newcommand{\rrAccAWaExtOneTwo}{84.1}
+\newcommand{\rrAccAWaExtTwoFour}{88.8}
+\newcommand{\rrAccAWaOneTwo}{86.7}
+\newcommand{\rrAccAWaTwoFour}{85.7}
+\newcommand{\rrAccBHighHi}{88.9}
+\newcommand{\rrAccBHighLo}{88.3}
+\newcommand{\rrAccBLinNoneHighHi}{93.8}
+\newcommand{\rrAccBLinNoneHighLo}{93.4}
+\newcommand{\rrAccBLinNoneOneTwo}{76.9}
+\newcommand{\rrAccBMlpNoneMidHi}{71.5}
+\newcommand{\rrAccBMlpNoneMidLo}{69.1}
+\newcommand{\rrAccBMlpNoneNineSix}{92.7}
+\newcommand{\rrAccBMlpNoneOneTwo}{9.8}
+\newcommand{\rrAccBMlpWaExtHi}{94.1}
+\newcommand{\rrAccBMlpWaExtLo}{93.0}
+\newcommand{\rrAccBNoneNineSix}{85.0}
+\newcommand{\rrAccBNoneOneEight}{14.7}
+\newcommand{\rrAccBNoneOneTwo}{9.8}
+\newcommand{\rrAccBNoneTwoFour}{15.9}
+\newcommand{\rrAccBQEightNineSix}{88.5}
+\newcommand{\rrAccBQEightOneEight}{88.0}
+\newcommand{\rrAccBQEightOneTwo}{17.1}
+\newcommand{\rrAccBQEightTwoFour}{85.0}
+\newcommand{\rrAccBQFourNineSix}{88.5}
+\newcommand{\rrAccBQFourOneEight}{88.8}
+\newcommand{\rrAccBQFourOneTwo}{83.1}
+\newcommand{\rrAccBQFourTwoFour}{88.7}
+\newcommand{\rrAccBWaExtNineSix}{88.6}
+\newcommand{\rrAccBWaExtOneEight}{88.2}
+\newcommand{\rrAccBWaExtOneTwo}{84.1}
+\newcommand{\rrAccBWaExtTwoFour}{88.8}
+\newcommand{\rrAccBWaNineSix}{88.6}
+\newcommand{\rrAccBWaOneEight}{70.0}
+\newcommand{\rrAccBWaOneTwo}{86.7}
+\newcommand{\rrAccBWaTwoFour}{85.7}
+\newcommand{\rrAccCFourPerm}{81.6}
+\newcommand{\rrAccCFourQEight}{87.9}
+\newcommand{\rrAccCFourQFour}{88.4}
+\newcommand{\rrAccCFourWa}{88.9}
+\newcommand{\rrAccCFourWaExt}{89.3}
+\newcommand{\rrAccCThreeWaHi}{86.7}
+\newcommand{\rrAccCThreeWaLo}{83.6}
+\newcommand{\rrAccCWalkerHi}{88.4}
+\newcommand{\rrAccCWalkerLo}{88.1}
+\newcommand{\rrAccEAsyncHi}{88.8}
+\newcommand{\rrAccEAsyncLo}{88.6}
+\newcommand{\rrAccEFourQEightSkew}{77.5}
+\newcommand{\rrAccEFourWaExtIid}{89.5}
+\newcommand{\rrAccEFourWaExtSkew}{85.0}
+\newcommand{\rrAccEFourWaGeo}{85.0}
+\newcommand{\rrAccEFourWaSkew}{80.6}
+\newcommand{\rrAccEfBothQEight}{85.0}
+\newcommand{\rrAccEfBothTkFive}{24.2}
+\newcommand{\rrAccEfBothTkTwenty}{11.0}
+\newcommand{\rrAccEfBothWa}{85.7}
+\newcommand{\rrAccEfBothWaExt}{88.8}
+\newcommand{\rrAccEfClientTkTwenty}{69.6}
+\newcommand{\rrAccEfClientWa}{80.6}
+\newcommand{\rrAccEfNoneQEight}{84.9}
+\newcommand{\rrAccEfNoneTkFive}{85.5}
+\newcommand{\rrAccEfNoneTkTwenty}{88.0}
+\newcommand{\rrAccEfNoneWa}{80.0}
+\newcommand{\rrAccEfNoneWaExt}{88.4}
+\newcommand{\rrAccEfServerTkTwenty}{11.4}
+\newcommand{\rrAccEfServerWa}{85.6}
+\newcommand{\rrAccFcHighPerm}{87.0}
+\newcommand{\rrAccFcHighQEight}{88.5}
+\newcommand{\rrAccFcHighQFour}{88.5}
+\newcommand{\rrAccFcHighTkFive}{87.8}
+\newcommand{\rrAccFcHighTkTwenty}{41.3}
+\newcommand{\rrAccFcHighWa}{88.5}
+\newcommand{\rrAccFcHighWaExt}{88.6}
+\newcommand{\rrAccFcLowPerm}{86.3}
+\newcommand{\rrAccFcLowQEight}{17.1}
+\newcommand{\rrAccFcLowQFour}{83.4}
+\newcommand{\rrAccFcLowTkFive}{87.7}
+\newcommand{\rrAccFcLowTkTwenty}{86.9}
+\newcommand{\rrAccFcLowWa}{55.3}
+\newcommand{\rrAccFcLowWaExt}{80.3}
+\newcommand{\rrAccFcOnePerm}{57.4}
+\newcommand{\rrAccFcOneQEight}{50.1}
+\newcommand{\rrAccFcOneQFour}{63.3}
+\newcommand{\rrAccFcOneTkTwenty}{83.3}
+\newcommand{\rrAccFcOneWa}{61.1}
+\newcommand{\rrAccFcOneWaExt}{63.5}
+\newcommand{\rrAccFcPerm}{74.3}
+\newcommand{\rrAccFcQEight}{85.0}
+\newcommand{\rrAccFcQFour}{88.8}
+\newcommand{\rrAccFcTkFive}{87.9}
+\newcommand{\rrAccFcTkTwenty}{69.6}
+\newcommand{\rrAccFcWa}{80.6}
+\newcommand{\rrAccFcWaExt}{88.6}
+\newcommand{\rrAccFnHighTkFive}{85.8}
+\newcommand{\rrAccFnHighTkTwenty}{87.9}
+\newcommand{\rrAccFnHighWaExt}{88.6}
+\newcommand{\rrAccFnLowTkFive}{85.0}
+\newcommand{\rrAccFnLowTkTwenty}{88.2}
+\newcommand{\rrAccFnLowWaExt}{80.1}
+\newcommand{\rrAccFnTkFive}{85.5}
+\newcommand{\rrAccFnTkTwenty}{88.0}
+\newcommand{\rrAccFnWaExt}{88.4}
+\newcommand{\rrAccGsOnePerm}{59.0}
+\newcommand{\rrAccGsOneQEight}{52.5}
+\newcommand{\rrAccGsOneQFour}{62.1}
+\newcommand{\rrAccGsOneWa}{69.5}
+\newcommand{\rrAccGsOneWaExt}{67.5}
+\newcommand{\rrAccGsTwoPerm}{70.9}
+\newcommand{\rrAccGsTwoQEight}{63.0}
+\newcommand{\rrAccGsTwoQFour}{72.6}
+\newcommand{\rrAccGsTwoWa}{75.5}
+\newcommand{\rrAccGsTwoWaExt}{71.1}
+\newcommand{\rrAccHKanBigNone}{12.5}
+\newcommand{\rrAccHKanBigWa}{22.6}
+\newcommand{\rrAccHKanBigWaExt}{24.8}
+\newcommand{\rrAccHKanNone}{31.4}
+\newcommand{\rrAccHKanWa}{79.3}
+\newcommand{\rrAccHKanWaExt}{84.2}
+\newcommand{\rrAccHLinNone}{93.4}
+\newcommand{\rrAccHLinWa}{93.6}
+\newcommand{\rrAccHLinWaExt}{93.6}
+\newcommand{\rrAccHMlpBigNone}{10.3}
+\newcommand{\rrAccHMlpBigWa}{35.9}
+\newcommand{\rrAccHMlpBigWaExt}{42.7}
+\newcommand{\rrAccHMlpNone}{71.5}
+\newcommand{\rrAccHMlpWa}{92.9}
+\newcommand{\rrAccHMlpWaExt}{94.0}
+\newcommand{\rrAccHQkBigNone}{9.8}
+\newcommand{\rrAccHQkBigWa}{39.4}
+\newcommand{\rrAccHQkBigWaExt}{38.9}
+\newcommand{\rrAccHQkNone}{15.9}
+\newcommand{\rrAccHQkWa}{85.7}
+\newcommand{\rrAccHQkWaExt}{88.8}
+\newcommand{\rrAccKEightQEight}{88.7}
+\newcommand{\rrAccKEightWa}{88.1}
+\newcommand{\rrAccKEightWaExt}{88.6}
+\newcommand{\rrAccKNoSwQEight}{68.4}
+\newcommand{\rrAccKNoSwWa}{81.6}
+\newcommand{\rrAccKNoSwWaExt}{86.7}
+\newcommand{\rrAccKTwoQEight}{87.9}
+\newcommand{\rrAccKTwoWa}{88.9}
+\newcommand{\rrAccKTwoWaExt}{89.2}
+\newcommand{\rrAccLinNoneEighth}{76.3}
+\newcommand{\rrAccNoneTwoFour}{15.9}
+\newcommand{\rrAccOracle}{85.7}
+\newcommand{\rrAccPerm}{79.0}
+\newcommand{\rrAccQEight}{85.0}
+\newcommand{\rrAccQFour}{88.7}
+\newcommand{\rrAccResFcLinQFour}{79.9}
+\newcommand{\rrAccResFcLinTkTwenty}{79.4}
+\newcommand{\rrAccResFcLinWaExt}{79.8}
+\newcommand{\rrAccResFcPerm}{35.4}
+\newcommand{\rrAccResFcQEight}{55.2}
+\newcommand{\rrAccResFcQFour}{56.1}
+\newcommand{\rrAccResFcTkTwenty}{56.3}
+\newcommand{\rrAccResFcWa}{50.8}
+\newcommand{\rrAccResFcWaExt}{56.1}
+\newcommand{\rrAccResLinNone}{54.8}
+\newcommand{\rrAccResLinNoneNineSix}{77.4}
+\newcommand{\rrAccResLinQFour}{80.0}
+\newcommand{\rrAccResLinWaExt}{79.8}
+\newcommand{\rrAccResMlpNone}{32.0}
+\newcommand{\rrAccResMlpQFour}{80.6}
+\newcommand{\rrAccResMlpWaExt}{80.1}
+\newcommand{\rrAccResNone}{2.9}
+\newcommand{\rrAccResPerm}{39.2}
+\newcommand{\rrAccResPermExt}{44.3}
+\newcommand{\rrAccResQEight}{55.2}
+\newcommand{\rrAccResQFour}{57.5}
+\newcommand{\rrAccResWa}{52.3}
+\newcommand{\rrAccResWaExt}{58.2}
+\newcommand{\rrAccThreeEightHi}{88.6}
+\newcommand{\rrAccThreeEightLo}{88.5}
+\newcommand{\rrAccTkTwentyBoth}{11.0}
+\newcommand{\rrAccUNoneEighth}{15.9}
+\newcommand{\rrAccUNoneHalf}{15.9}
+\newcommand{\rrAccUNoneOne}{84.2}
+\newcommand{\rrAccUQEightEighth}{16.5}
+\newcommand{\rrAccUQEightHalf}{88.7}
+\newcommand{\rrAccUQEightOne}{88.6}
+\newcommand{\rrAccUQFourEighth}{84.3}
+\newcommand{\rrAccUQFourHalf}{88.6}
+\newcommand{\rrAccUQFourOne}{88.7}
+\newcommand{\rrAccUWaEighth}{86.5}
+\newcommand{\rrAccUWaExtEighth}{83.9}
+\newcommand{\rrAccUWaExtHalf}{88.5}
+\newcommand{\rrAccUWaExtOne}{88.4}
+\newcommand{\rrAccUWaHalf}{88.5}
+\newcommand{\rrAccUWaOne}{88.6}
+\newcommand{\rrAccUWideHi}{88.7}
+\newcommand{\rrAccUWideLo}{88.4}
+\newcommand{\rrAccWa}{85.7}
+\newcommand{\rrAccWaExt}{88.8}
+\newcommand{\rrAucADenseOneTwo}{64.9}
+\newcommand{\rrAucADenseTwoFour}{76.4}
+\newcommand{\rrAucADownOnly}{82.5}
+\newcommand{\rrAucAPermOneTwo}{53.3}
+\newcommand{\rrAucAPermTwoFour}{60.8}
+\newcommand{\rrAucAQEightOneTwo}{17.1}
+\newcommand{\rrAucAQEightTwoFour}{82.3}
+\newcommand{\rrAucAQFourOneTwo}{81.9}
+\newcommand{\rrAucAQFourTwoFour}{83.3}
+\newcommand{\rrAucAQTwoOneTwo}{15.1}
+\newcommand{\rrAucAQTwoTwoFour}{16.2}
+\newcommand{\rrAucASkipEightOneTwo}{17.1}
+\newcommand{\rrAucASkipEightTwoFour}{82.3}
+\newcommand{\rrAucASkipFourOneTwo}{82.0}
+\newcommand{\rrAucASkipFourTwoFour}{82.1}
+\newcommand{\rrAucAUpOnly}{64.8}
+\newcommand{\rrAucAWaExtOneTwo}{61.8}
+\newcommand{\rrAucAWaExtTwoFour}{73.1}
+\newcommand{\rrAucAWaOneTwo}{55.7}
+\newcommand{\rrAucAWaTwoFour}{64.2}
+\newcommand{\rrAucCFourPerm}{70.7}
+\newcommand{\rrAucCFourQEight}{83.9}
+\newcommand{\rrAucCFourQFour}{84.9}
+\newcommand{\rrAucCFourWa}{72.9}
+\newcommand{\rrAucCFourWaExt}{76.4}
+\newcommand{\rrAucCScarceHi}{51.6}
+\newcommand{\rrAucCScarceLo}{38.6}
+\newcommand{\rrAucEAsyncHi}{83.5}
+\newcommand{\rrAucEAsyncLo}{83.0}
+\newcommand{\rrAucEfBothQEight}{82.3}
+\newcommand{\rrAucEfBothTkFive}{33.6}
+\newcommand{\rrAucEfBothTkTwenty}{19.1}
+\newcommand{\rrAucEfBothWa}{64.2}
+\newcommand{\rrAucEfBothWaExt}{73.1}
+\newcommand{\rrAucEfClientTkTwenty}{82.0}
+\newcommand{\rrAucEfClientWa}{66.4}
+\newcommand{\rrAucEfNoneQEight}{82.3}
+\newcommand{\rrAucEfNoneTkFive}{80.0}
+\newcommand{\rrAucEfNoneTkTwenty}{85.2}
+\newcommand{\rrAucEfNoneWa}{68.3}
+\newcommand{\rrAucEfNoneWaExt}{81.2}
+\newcommand{\rrAucEfServerTkTwenty}{24.8}
+\newcommand{\rrAucEfServerWa}{64.7}
+\newcommand{\rrAucFcHighPerm}{83.1}
+\newcommand{\rrAucFcHighQEight}{83.8}
+\newcommand{\rrAucFcHighQFour}{82.8}
+\newcommand{\rrAucFcHighTkFive}{83.1}
+\newcommand{\rrAucFcHighTkTwenty}{74.2}
+\newcommand{\rrAucFcHighWa}{83.5}
+\newcommand{\rrAucFcHighWaExt}{83.6}
+\newcommand{\rrAucFcLowPerm}{82.4}
+\newcommand{\rrAucFcLowQEight}{17.1}
+\newcommand{\rrAucFcLowQFour}{82.4}
+\newcommand{\rrAucFcLowTkFive}{82.6}
+\newcommand{\rrAucFcLowTkTwenty}{83.6}
+\newcommand{\rrAucFcLowWa}{46.4}
+\newcommand{\rrAucFcLowWaExt}{64.7}
+\newcommand{\rrAucFcOnePerm}{41.1}
+\newcommand{\rrAucFcOneQEight}{42.2}
+\newcommand{\rrAucFcOneQFour}{42.5}
+\newcommand{\rrAucFcOneTkTwenty}{80.1}
+\newcommand{\rrAucFcOneWa}{41.6}
+\newcommand{\rrAucFcOneWaExt}{43.4}
+\newcommand{\rrAucFcPerm}{69.2}
+\newcommand{\rrAucFcQEight}{82.3}
+\newcommand{\rrAucFcQFour}{82.8}
+\newcommand{\rrAucFcTkFive}{82.9}
+\newcommand{\rrAucFcTkTwenty}{82.0}
+\newcommand{\rrAucFcWa}{66.4}
+\newcommand{\rrAucFcWaExt}{81.1}
+\newcommand{\rrAucGsOnePerm}{38.6}
+\newcommand{\rrAucGsOneQEight}{42.2}
+\newcommand{\rrAucGsOneQFour}{43.2}
+\newcommand{\rrAucGsOneWa}{40.8}
+\newcommand{\rrAucGsOneWaExt}{43.4}
+\newcommand{\rrAucGsTwoPerm}{46.1}
+\newcommand{\rrAucGsTwoQEight}{49.2}
+\newcommand{\rrAucGsTwoQFour}{51.0}
+\newcommand{\rrAucGsTwoWa}{48.8}
+\newcommand{\rrAucGsTwoWaExt}{51.6}
+\newcommand{\rrAucHLinNone}{91.5}
+\newcommand{\rrAucHMlpWaExt}{89.4}
+\newcommand{\rrAucKEightQEight}{84.9}
+\newcommand{\rrAucKEightWa}{82.4}
+\newcommand{\rrAucKEightWaExt}{84.9}
+\newcommand{\rrAucKNoSwQEight}{61.7}
+\newcommand{\rrAucKNoSwWa}{60.4}
+\newcommand{\rrAucKNoSwWaExt}{63.4}
+\newcommand{\rrAucKTwoQEight}{67.9}
+\newcommand{\rrAucKTwoWa}{64.3}
+\newcommand{\rrAucKTwoWaExt}{67.8}
+\newcommand{\rrAucQEight}{82.3}
+\newcommand{\rrAucQFour}{83.3}
+\newcommand{\rrAucResFcPerm}{35.4}
+\newcommand{\rrAucResFcQEight}{47.1}
+\newcommand{\rrAucResFcQFour}{47.9}
+\newcommand{\rrAucResFcTkTwenty}{52.0}
+\newcommand{\rrAucResFcWa}{25.2}
+\newcommand{\rrAucResFcWaExt}{39.7}
+\newcommand{\rrAucWa}{64.2}
+\newcommand{\rrAucWaExt}{73.1}
+\newcommand{\rrCOneWaVsPermCI}{[+4.6, +16.5]}
+\newcommand{\rrCOneWaVsPermD}{+10.5}
+\newcommand{\rrCOneWaVsPermHL}{+9.4}
+\newcommand{\rrCOneWaVsPermHLCI}{[+2.5, +17.3]}
+\newcommand{\rrCOneWaVsPermMag}{10.5}
+\newcommand{\rrCOneWaVsPermPraw}{0.004}
+\newcommand{\rrCOneWaVsPermR}{+0.78}
+\newcommand{\rrCOneWaVsQEightCI}{[+12.2, +22.5]}
+\newcommand{\rrCOneWaVsQEightD}{+17.0}
+\newcommand{\rrCOneWaVsQEightHL}{+15.6}
+\newcommand{\rrCOneWaVsQEightHLCI}{[+10.3, +22.7]}
+\newcommand{\rrCOneWaVsQEightMag}{17.0}
+\newcommand{\rrCOneWaVsQEightPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrCOneWaVsQEightR}{+1.00}
+\newcommand{\rrCOneWaVsQFourCI}{[+1.9, +13.2]}
+\newcommand{\rrCOneWaVsQFourD}{+7.4}
+\newcommand{\rrCOneWaVsQFourHL}{+7.5}
+\newcommand{\rrCOneWaVsQFourHLCI}{[+2.6, +12.9]}
+\newcommand{\rrCOneWaVsQFourMag}{7.4}
+\newcommand{\rrCOneWaVsQFourPraw}{0.016}
+\newcommand{\rrCOneWaVsQFourR}{+0.68}
+\newcommand{\rrCTwoWaVsPermCI}{[\ensuremath{-}0.4, +9.3]}
+\newcommand{\rrCTwoWaVsPermD}{+4.5}
+\newcommand{\rrCTwoWaVsPermHL}{+4.3}
+\newcommand{\rrCTwoWaVsPermHLCI}{[\ensuremath{-}0.7, +9.2]}
+\newcommand{\rrCTwoWaVsPermMag}{4.5}
+\newcommand{\rrCTwoWaVsPermPraw}{0.105}
+\newcommand{\rrCTwoWaVsPermR}{+0.47}
+\newcommand{\rrCTwoWaVsQEightCI}{[+8.6, +16.5]}
+\newcommand{\rrCTwoWaVsQEightD}{+12.5}
+\newcommand{\rrCTwoWaVsQEightHL}{+12.5}
+\newcommand{\rrCTwoWaVsQEightHLCI}{[+7.4, +17.0]}
+\newcommand{\rrCTwoWaVsQEightMag}{12.5}
+\newcommand{\rrCTwoWaVsQEightPraw}{\ensuremath{6.1\times10^{-5}}}
+\newcommand{\rrCTwoWaVsQEightR}{+0.99}
+\newcommand{\rrCTwoWaVsQFourCI}{[\ensuremath{-}1.8, +7.5]}
+\newcommand{\rrCTwoWaVsQFourD}{+2.9}
+\newcommand{\rrCTwoWaVsQFourHL}{+2.8}
+\newcommand{\rrCTwoWaVsQFourHLCI}{[\ensuremath{-}2.5, +8.6]}
+\newcommand{\rrCTwoWaVsQFourMag}{2.9}
+\newcommand{\rrCTwoWaVsQFourPraw}{0.234}
+\newcommand{\rrCTwoWaVsQFourR}{+0.34}
+\newcommand{\rrCapDownMedianKiB}{102.5}
+\newcommand{\rrCapUpMedianKiB}{25.6}
+\newcommand{\rrCapUpMedianKiBEighth}{12.8}
+\newcommand{\rrCapUpMedianKiBLow}{12.8}
+\newcommand{\rrCenEuKanBig}{94.7}
+\newcommand{\rrCenEuKanMid}{94.4}
+\newcommand{\rrCenEuKanSmall}{87.0}
+\newcommand{\rrCenEuLin}{94.8}
+\newcommand{\rrCenEuMlpBig}{95.1}
+\newcommand{\rrCenEuMlpMid}{95.0}
+\newcommand{\rrCenEuMlpSmall}{94.9}
+\newcommand{\rrCenEuQkBig}{93.2}
+\newcommand{\rrCenEuQkMid}{92.8}
+\newcommand{\rrCenEuQkSmall}{89.6}
+\newcommand{\rrCenLrBestKan}{87.7}
+\newcommand{\rrCenLrBestLin}{94.8}
+\newcommand{\rrCenLrBestMlp}{95.0}
+\newcommand{\rrCenLrBestQk}{89.7}
+\newcommand{\rrCenNfEight}{21.1}
+\newcommand{\rrCenNfFive}{63.7}
+\newcommand{\rrCenNfOne}{93.9}
+\newcommand{\rrCenNfThree}{89.6}
+\newcommand{\rrCenResKanBig}{83.6}
+\newcommand{\rrCenResKanMid}{78.6}
+\newcommand{\rrCenResKanSmall}{53.4}
+\newcommand{\rrCenResLin}{84.1}
+\newcommand{\rrCenResMlpBig}{84.6}
+\newcommand{\rrCenResMlpMid}{83.7}
+\newcommand{\rrCenResMlpSmall}{83.2}
+\newcommand{\rrCenResQkBig}{79.1}
+\newcommand{\rrCenResQkMid}{75.2}
+\newcommand{\rrCenResQkSmall}{59.4}
+\newcommand{\rrContactFracPlanet}{8.3}
+\newcommand{\rrCpuHours}{922}
+\newcommand{\rrCpuModel}{Intel Xeon CPU at 2.20~GHz}
+\newcommand{\rrEfInflateAucCI}{[\ensuremath{-}3.0, \ensuremath{-}1.3]}
+\newcommand{\rrEfInflateAucD}{\ensuremath{-}2.2}
+\newcommand{\rrEfInflateAucHL}{\ensuremath{-}2.1}
+\newcommand{\rrEfInflateAucHLCI}{[\ensuremath{-}3.3, \ensuremath{-}1.2]}
+\newcommand{\rrEfInflateAucMag}{2.2}
+\newcommand{\rrEfInflateAucPraw}{\ensuremath{7.6\times10^{-4}}}
+\newcommand{\rrEfInflateAucR}{\ensuremath{-}0.88}
+\newcommand{\rrEfInflateCI}{[+2.5, +8.5]}
+\newcommand{\rrEfInflateD}{+5.1}
+\newcommand{\rrEfInflateHL}{+3.6}
+\newcommand{\rrEfInflateHLCI}{[+1.9, +7.1]}
+\newcommand{\rrEfInflateMag}{5.1}
+\newcommand{\rrEfInflatePraw}{\ensuremath{1.5\times10^{-4}}}
+\newcommand{\rrEfInflateR}{+0.96}
+\newcommand{\rrEfInflateWa}{5.1}
+\newcommand{\rrEighthWaVsQFourAucCI}{[\ensuremath{-}29.3, \ensuremath{-}26.5]}
+\newcommand{\rrEighthWaVsQFourAucD}{\ensuremath{-}28.0}
+\newcommand{\rrEighthWaVsQFourAucHL}{\ensuremath{-}28.2}
+\newcommand{\rrEighthWaVsQFourAucHLCI}{[\ensuremath{-}29.9, \ensuremath{-}26.4]}
+\newcommand{\rrEighthWaVsQFourAucMag}{28.0}
+\newcommand{\rrEighthWaVsQFourAucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrEighthWaVsQFourAucR}{\ensuremath{-}1.00}
+\newcommand{\rrEighthWaVsQFourCI}{[+0.8, +3.5]}
+\newcommand{\rrEighthWaVsQFourD}{+2.2}
+\newcommand{\rrEighthWaVsQFourHL}{+2.2}
+\newcommand{\rrEighthWaVsQFourHLCI}{[+0.6, +4.0]}
+\newcommand{\rrEighthWaVsQFourMag}{2.2}
+\newcommand{\rrEighthWaVsQFourPraw}{0.013}
+\newcommand{\rrEighthWaVsQFourR}{+0.69}
+\newcommand{\rrFcLowPermVsQFourAucCI}{[\ensuremath{-}0.7, +0.6]}
+\newcommand{\rrFcLowPermVsQFourAucD}{\ensuremath{-}0.1}
+\newcommand{\rrFcLowPermVsQFourAucHL}{\ensuremath{-}0.2}
+\newcommand{\rrFcLowPermVsQFourAucHLCI}{[\ensuremath{-}0.8, +0.7]}
+\newcommand{\rrFcLowPermVsQFourAucMag}{0.1}
+\newcommand{\rrFcLowPermVsQFourAucPraw}{0.744}
+\newcommand{\rrFcLowPermVsQFourAucR}{\ensuremath{-}0.10}
+\newcommand{\rrFcLowPermVsQFourCI}{[+1.2, +4.7]}
+\newcommand{\rrFcLowPermVsQFourD}{+2.9}
+\newcommand{\rrFcLowPermVsQFourHL}{+2.5}
+\newcommand{\rrFcLowPermVsQFourHLCI}{[+0.7, +5.0]}
+\newcommand{\rrFcLowPermVsQFourMag}{2.9}
+\newcommand{\rrFcLowPermVsQFourPraw}{0.006}
+\newcommand{\rrFcLowPermVsQFourR}{+0.78}
+\newcommand{\rrFcLowPermVsWaCI}{[+20.6, +41.2]}
+\newcommand{\rrFcLowPermVsWaD}{+31.0}
+\newcommand{\rrFcLowPermVsWaHL}{+30.4}
+\newcommand{\rrFcLowPermVsWaHLCI}{[+19.0, +43.7]}
+\newcommand{\rrFcLowPermVsWaMag}{31.0}
+\newcommand{\rrFcLowPermVsWaPraw}{\ensuremath{9.2\times10^{-5}}}
+\newcommand{\rrFcLowPermVsWaR}{+0.97}
+\newcommand{\rrFcLowTkFiveVsQFourAucCI}{[\ensuremath{-}0.4, +0.8]}
+\newcommand{\rrFcLowTkFiveVsQFourAucD}{+0.2}
+\newcommand{\rrFcLowTkFiveVsQFourAucHL}{+0.2}
+\newcommand{\rrFcLowTkFiveVsQFourAucHLCI}{[\ensuremath{-}0.7, +0.9]}
+\newcommand{\rrFcLowTkFiveVsQFourAucMag}{0.2}
+\newcommand{\rrFcLowTkFiveVsQFourAucPraw}{0.669}
+\newcommand{\rrFcLowTkFiveVsQFourAucR}{+0.13}
+\newcommand{\rrFcLowTkFiveVsQFourCI}{[+2.5, +6.2]}
+\newcommand{\rrFcLowTkFiveVsQFourD}{+4.4}
+\newcommand{\rrFcLowTkFiveVsQFourHL}{+4.1}
+\newcommand{\rrFcLowTkFiveVsQFourHLCI}{[+1.9, +6.5]}
+\newcommand{\rrFcLowTkFiveVsQFourMag}{4.4}
+\newcommand{\rrFcLowTkFiveVsQFourPraw}{\ensuremath{5.8\times10^{-4}}}
+\newcommand{\rrFcLowTkFiveVsQFourR}{+0.90}
+\newcommand{\rrFcLowTkTwentyVsQFourAucCI}{[+0.6, +1.7]}
+\newcommand{\rrFcLowTkTwentyVsQFourAucD}{+1.1}
+\newcommand{\rrFcLowTkTwentyVsQFourAucHL}{+1.0}
+\newcommand{\rrFcLowTkTwentyVsQFourAucHLCI}{[+0.5, +1.7]}
+\newcommand{\rrFcLowTkTwentyVsQFourAucMag}{1.1}
+\newcommand{\rrFcLowTkTwentyVsQFourAucPraw}{0.001}
+\newcommand{\rrFcLowTkTwentyVsQFourAucR}{+0.87}
+\newcommand{\rrFcLowTkTwentyVsQFourCI}{[+1.7, +5.4]}
+\newcommand{\rrFcLowTkTwentyVsQFourD}{+3.5}
+\newcommand{\rrFcLowTkTwentyVsQFourHL}{+3.1}
+\newcommand{\rrFcLowTkTwentyVsQFourHLCI}{[+1.1, +5.7]}
+\newcommand{\rrFcLowTkTwentyVsQFourMag}{3.5}
+\newcommand{\rrFcLowTkTwentyVsQFourPraw}{0.003}
+\newcommand{\rrFcLowTkTwentyVsQFourR}{+0.85}
+\newcommand{\rrFcLowWaExtVsQFourAucCI}{[\ensuremath{-}18.7, \ensuremath{-}16.7]}
+\newcommand{\rrFcLowWaExtVsQFourAucD}{\ensuremath{-}17.8}
+\newcommand{\rrFcLowWaExtVsQFourAucHL}{\ensuremath{-}17.7}
+\newcommand{\rrFcLowWaExtVsQFourAucHLCI}{[\ensuremath{-}18.9, \ensuremath{-}16.5]}
+\newcommand{\rrFcLowWaExtVsQFourAucMag}{17.8}
+\newcommand{\rrFcLowWaExtVsQFourAucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrFcLowWaExtVsQFourAucR}{\ensuremath{-}1.00}
+\newcommand{\rrFcLowWaExtVsQFourCI}{[\ensuremath{-}8.9, +1.6]}
+\newcommand{\rrFcLowWaExtVsQFourD}{\ensuremath{-}3.1}
+\newcommand{\rrFcLowWaExtVsQFourHL}{\ensuremath{-}0.1}
+\newcommand{\rrFcLowWaExtVsQFourHLCI}{[\ensuremath{-}11.1, +2.3]}
+\newcommand{\rrFcLowWaExtVsQFourMag}{3.1}
+\newcommand{\rrFcLowWaExtVsQFourPraw}{0.900}
+\newcommand{\rrFcLowWaExtVsQFourR}{\ensuremath{-}0.04}
+\newcommand{\rrFcLowWaVsQFourAucCI}{[\ensuremath{-}37.7, \ensuremath{-}34.2]}
+\newcommand{\rrFcLowWaVsQFourAucD}{\ensuremath{-}36.0}
+\newcommand{\rrFcLowWaVsQFourAucHL}{\ensuremath{-}36.1}
+\newcommand{\rrFcLowWaVsQFourAucHLCI}{[\ensuremath{-}38.0, \ensuremath{-}34.5]}
+\newcommand{\rrFcLowWaVsQFourAucMag}{36.0}
+\newcommand{\rrFcLowWaVsQFourAucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrFcLowWaVsQFourAucR}{\ensuremath{-}1.00}
+\newcommand{\rrFcLowWaVsQFourCI}{[\ensuremath{-}38.9, \ensuremath{-}16.8]}
+\newcommand{\rrFcLowWaVsQFourD}{\ensuremath{-}28.1}
+\newcommand{\rrFcLowWaVsQFourHL}{\ensuremath{-}27.6}
+\newcommand{\rrFcLowWaVsQFourHLCI}{[\ensuremath{-}42.8, \ensuremath{-}14.6]}
+\newcommand{\rrFcLowWaVsQFourMag}{28.1}
+\newcommand{\rrFcLowWaVsQFourPraw}{\ensuremath{5.8\times10^{-4}}}
+\newcommand{\rrFcLowWaVsQFourR}{\ensuremath{-}0.90}
+\newcommand{\rrFcOnePermVsQFourAucCI}{[\ensuremath{-}3.5, +0.8]}
+\newcommand{\rrFcOnePermVsQFourAucD}{\ensuremath{-}1.3}
+\newcommand{\rrFcOnePermVsQFourAucHL}{\ensuremath{-}1.2}
+\newcommand{\rrFcOnePermVsQFourAucHLCI}{[\ensuremath{-}3.8, +1.2]}
+\newcommand{\rrFcOnePermVsQFourAucMag}{1.3}
+\newcommand{\rrFcOnePermVsQFourAucPraw}{0.298}
+\newcommand{\rrFcOnePermVsQFourAucR}{\ensuremath{-}0.31}
+\newcommand{\rrFcOnePermVsQFourCI}{[\ensuremath{-}11.2, \ensuremath{-}1.0]}
+\newcommand{\rrFcOnePermVsQFourD}{\ensuremath{-}5.9}
+\newcommand{\rrFcOnePermVsQFourHL}{\ensuremath{-}5.8}
+\newcommand{\rrFcOnePermVsQFourHLCI}{[\ensuremath{-}11.6, +0.6]}
+\newcommand{\rrFcOnePermVsQFourMag}{5.9}
+\newcommand{\rrFcOnePermVsQFourPraw}{0.083}
+\newcommand{\rrFcOnePermVsQFourR}{\ensuremath{-}0.50}
+\newcommand{\rrFcOneTkTwentyVsQFourAucCI}{[+36.4, +39.0]}
+\newcommand{\rrFcOneTkTwentyVsQFourAucD}{+37.7}
+\newcommand{\rrFcOneTkTwentyVsQFourAucHL}{+37.7}
+\newcommand{\rrFcOneTkTwentyVsQFourAucHLCI}{[+36.3, +39.2]}
+\newcommand{\rrFcOneTkTwentyVsQFourAucMag}{37.7}
+\newcommand{\rrFcOneTkTwentyVsQFourAucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrFcOneTkTwentyVsQFourAucR}{+1.00}
+\newcommand{\rrFcOneTkTwentyVsQFourCI}{[+16.3, +24.0]}
+\newcommand{\rrFcOneTkTwentyVsQFourD}{+20.0}
+\newcommand{\rrFcOneTkTwentyVsQFourHL}{+19.5}
+\newcommand{\rrFcOneTkTwentyVsQFourHLCI}{[+15.6, +24.4]}
+\newcommand{\rrFcOneTkTwentyVsQFourMag}{20.0}
+\newcommand{\rrFcOneTkTwentyVsQFourPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrFcOneTkTwentyVsQFourR}{+1.00}
+\newcommand{\rrFcOneWaExtVsQFourAucCI}{[\ensuremath{-}0.7, +2.6]}
+\newcommand{\rrFcOneWaExtVsQFourAucD}{+1.0}
+\newcommand{\rrFcOneWaExtVsQFourAucHL}{+1.2}
+\newcommand{\rrFcOneWaExtVsQFourAucHLCI}{[\ensuremath{-}1.0, +2.7]}
+\newcommand{\rrFcOneWaExtVsQFourAucMag}{1.0}
+\newcommand{\rrFcOneWaExtVsQFourAucPraw}{0.274}
+\newcommand{\rrFcOneWaExtVsQFourAucR}{+0.32}
+\newcommand{\rrFcOneWaExtVsQFourCI}{[\ensuremath{-}4.1, +4.5]}
+\newcommand{\rrFcOneWaExtVsQFourD}{+0.2}
+\newcommand{\rrFcOneWaExtVsQFourHL}{+0.4}
+\newcommand{\rrFcOneWaExtVsQFourHLCI}{[\ensuremath{-}5.4, +5.3]}
+\newcommand{\rrFcOneWaExtVsQFourMag}{0.2}
+\newcommand{\rrFcOneWaExtVsQFourPraw}{0.669}
+\newcommand{\rrFcOneWaExtVsQFourR}{+0.13}
+\newcommand{\rrFcOneWaVsQFourAucCI}{[\ensuremath{-}2.6, +0.7]}
+\newcommand{\rrFcOneWaVsQFourAucD}{\ensuremath{-}0.9}
+\newcommand{\rrFcOneWaVsQFourAucHL}{\ensuremath{-}0.7}
+\newcommand{\rrFcOneWaVsQFourAucHLCI}{[\ensuremath{-}2.9, +1.4]}
+\newcommand{\rrFcOneWaVsQFourAucMag}{0.9}
+\newcommand{\rrFcOneWaVsQFourAucPraw}{0.298}
+\newcommand{\rrFcOneWaVsQFourAucR}{\ensuremath{-}0.31}
+\newcommand{\rrFcOneWaVsQFourCI}{[\ensuremath{-}6.9, +2.2]}
+\newcommand{\rrFcOneWaVsQFourD}{\ensuremath{-}2.3}
+\newcommand{\rrFcOneWaVsQFourHL}{\ensuremath{-}2.2}
+\newcommand{\rrFcOneWaVsQFourHLCI}{[\ensuremath{-}7.8, +2.9]}
+\newcommand{\rrFcOneWaVsQFourMag}{2.3}
+\newcommand{\rrFcOneWaVsQFourPraw}{0.495}
+\newcommand{\rrFcOneWaVsQFourR}{\ensuremath{-}0.21}
+\newcommand{\rrFcPermVsQFourAucCI}{[\ensuremath{-}15.6, \ensuremath{-}11.6]}
+\newcommand{\rrFcPermVsQFourAucD}{\ensuremath{-}13.6}
+\newcommand{\rrFcPermVsQFourAucHL}{\ensuremath{-}13.8}
+\newcommand{\rrFcPermVsQFourAucHLCI}{[\ensuremath{-}16.3, \ensuremath{-}11.5]}
+\newcommand{\rrFcPermVsQFourAucMag}{13.6}
+\newcommand{\rrFcPermVsQFourAucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrFcPermVsQFourAucR}{\ensuremath{-}1.00}
+\newcommand{\rrFcPermVsQFourCI}{[\ensuremath{-}20.1, \ensuremath{-}9.8]}
+\newcommand{\rrFcPermVsQFourD}{\ensuremath{-}14.5}
+\newcommand{\rrFcPermVsQFourHL}{\ensuremath{-}13.5}
+\newcommand{\rrFcPermVsQFourHLCI}{[\ensuremath{-}19.9, \ensuremath{-}8.0]}
+\newcommand{\rrFcPermVsQFourMag}{14.5}
+\newcommand{\rrFcPermVsQFourPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrFcPermVsQFourR}{\ensuremath{-}1.00}
+\newcommand{\rrFcTkFiveVsQFourAucCI}{[\ensuremath{-}0.3, +0.5]}
+\newcommand{\rrFcTkFiveVsQFourAucD}{+0.1}
+\newcommand{\rrFcTkFiveVsQFourAucHL}{+0.1}
+\newcommand{\rrFcTkFiveVsQFourAucHLCI}{[\ensuremath{-}0.4, +0.6]}
+\newcommand{\rrFcTkFiveVsQFourAucMag}{0.1}
+\newcommand{\rrFcTkFiveVsQFourAucPraw}{0.782}
+\newcommand{\rrFcTkFiveVsQFourAucR}{+0.09}
+\newcommand{\rrFcTkFiveVsQFourCI}{[\ensuremath{-}1.3, \ensuremath{-}0.4]}
+\newcommand{\rrFcTkFiveVsQFourD}{\ensuremath{-}0.9}
+\newcommand{\rrFcTkFiveVsQFourHL}{\ensuremath{-}0.8}
+\newcommand{\rrFcTkFiveVsQFourHLCI}{[\ensuremath{-}1.4, \ensuremath{-}0.4]}
+\newcommand{\rrFcTkFiveVsQFourMag}{0.9}
+\newcommand{\rrFcTkFiveVsQFourPraw}{0.002}
+\newcommand{\rrFcTkFiveVsQFourR}{\ensuremath{-}0.84}
+\newcommand{\rrFcTkTwentyVsQFourAucCI}{[\ensuremath{-}1.9, +0.1]}
+\newcommand{\rrFcTkTwentyVsQFourAucD}{\ensuremath{-}0.8}
+\newcommand{\rrFcTkTwentyVsQFourAucHL}{\ensuremath{-}0.5}
+\newcommand{\rrFcTkTwentyVsQFourAucHLCI}{[\ensuremath{-}1.9, +0.4]}
+\newcommand{\rrFcTkTwentyVsQFourAucMag}{0.8}
+\newcommand{\rrFcTkTwentyVsQFourAucPraw}{0.298}
+\newcommand{\rrFcTkTwentyVsQFourAucR}{\ensuremath{-}0.31}
+\newcommand{\rrFcTkTwentyVsQFourCI}{[\ensuremath{-}28.5, \ensuremath{-}11.2]}
+\newcommand{\rrFcTkTwentyVsQFourD}{\ensuremath{-}19.2}
+\newcommand{\rrFcTkTwentyVsQFourHL}{\ensuremath{-}15.4}
+\newcommand{\rrFcTkTwentyVsQFourHLCI}{[\ensuremath{-}29.0, \ensuremath{-}8.3]}
+\newcommand{\rrFcTkTwentyVsQFourMag}{19.2}
+\newcommand{\rrFcTkTwentyVsQFourPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrFcTkTwentyVsQFourR}{\ensuremath{-}1.00}
+\newcommand{\rrFcWaExtVsQFourAucCI}{[\ensuremath{-}2.4, \ensuremath{-}1.0]}
+\newcommand{\rrFcWaExtVsQFourAucD}{\ensuremath{-}1.7}
+\newcommand{\rrFcWaExtVsQFourAucHL}{\ensuremath{-}1.6}
+\newcommand{\rrFcWaExtVsQFourAucHLCI}{[\ensuremath{-}2.5, \ensuremath{-}0.8]}
+\newcommand{\rrFcWaExtVsQFourAucMag}{1.7}
+\newcommand{\rrFcWaExtVsQFourAucPraw}{\ensuremath{3.1\times10^{-4}}}
+\newcommand{\rrFcWaExtVsQFourAucR}{\ensuremath{-}0.93}
+\newcommand{\rrFcWaExtVsQFourCI}{[\ensuremath{-}0.5, +0.2]}
+\newcommand{\rrFcWaExtVsQFourD}{\ensuremath{-}0.1}
+\newcommand{\rrFcWaExtVsQFourHL}{\ensuremath{-}0.1}
+\newcommand{\rrFcWaExtVsQFourHLCI}{[\ensuremath{-}0.4, +0.3]}
+\newcommand{\rrFcWaExtVsQFourMag}{0.1}
+\newcommand{\rrFcWaExtVsQFourPraw}{0.623}
+\newcommand{\rrFcWaExtVsQFourR}{\ensuremath{-}0.14}
+\newcommand{\rrFcWaVsQEightAucCI}{[\ensuremath{-}16.7, \ensuremath{-}15.1]}
+\newcommand{\rrFcWaVsQEightAucD}{\ensuremath{-}16.0}
+\newcommand{\rrFcWaVsQEightAucHL}{\ensuremath{-}16.0}
+\newcommand{\rrFcWaVsQEightAucHLCI}{[\ensuremath{-}17.0, \ensuremath{-}15.0]}
+\newcommand{\rrFcWaVsQEightAucMag}{16.0}
+\newcommand{\rrFcWaVsQEightAucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrFcWaVsQEightAucR}{\ensuremath{-}1.00}
+\newcommand{\rrFcWaVsQEightCI}{[\ensuremath{-}8.3, \ensuremath{-}1.6]}
+\newcommand{\rrFcWaVsQEightD}{\ensuremath{-}4.4}
+\newcommand{\rrFcWaVsQEightHL}{\ensuremath{-}3.7}
+\newcommand{\rrFcWaVsQEightHLCI}{[\ensuremath{-}6.1, \ensuremath{-}0.8]}
+\newcommand{\rrFcWaVsQEightMag}{4.4}
+\newcommand{\rrFcWaVsQEightPraw}{0.005}
+\newcommand{\rrFcWaVsQEightR}{\ensuremath{-}0.76}
+\newcommand{\rrFcWaVsQFourAucCI}{[\ensuremath{-}17.2, \ensuremath{-}15.7]}
+\newcommand{\rrFcWaVsQFourAucD}{\ensuremath{-}16.5}
+\newcommand{\rrFcWaVsQFourAucHL}{\ensuremath{-}16.5}
+\newcommand{\rrFcWaVsQFourAucHLCI}{[\ensuremath{-}17.5, \ensuremath{-}15.3]}
+\newcommand{\rrFcWaVsQFourAucMag}{16.5}
+\newcommand{\rrFcWaVsQFourAucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrFcWaVsQFourAucR}{\ensuremath{-}1.00}
+\newcommand{\rrFcWaVsQFourCI}{[\ensuremath{-}12.0, \ensuremath{-}5.4]}
+\newcommand{\rrFcWaVsQFourD}{\ensuremath{-}8.2}
+\newcommand{\rrFcWaVsQFourHL}{\ensuremath{-}7.2}
+\newcommand{\rrFcWaVsQFourHLCI}{[\ensuremath{-}9.6, \ensuremath{-}5.0]}
+\newcommand{\rrFcWaVsQFourMag}{8.2}
+\newcommand{\rrFcWaVsQFourPraw}{\ensuremath{5.3\times10^{-4}}}
+\newcommand{\rrFcWaVsQFourR}{\ensuremath{-}0.99}
+\newcommand{\rrFloorTwoSigma}{4.3}
+\newcommand{\rrGapMedianPlanetMin}{59}
+\newcommand{\rrHFiveAccCI}{[+2.4, +4.2]}
+\newcommand{\rrHFiveAccD}{+3.3}
+\newcommand{\rrHFiveAccHL}{+3.3}
+\newcommand{\rrHFiveAccHLCI}{[+2.0, +4.5]}
+\newcommand{\rrHFiveAccMag}{3.3}
+\newcommand{\rrHFiveAccP}{0.003}
+\newcommand{\rrHFiveAccPraw}{\ensuremath{9.8\times10^{-4}}}
+\newcommand{\rrHFiveAccR}{+1.00}
+\newcommand{\rrHFiveAucCI}{[+7.8, +10.8]}
+\newcommand{\rrHFiveAucD}{+9.2}
+\newcommand{\rrHFiveAucHL}{+9.2}
+\newcommand{\rrHFiveAucHLCI}{[+7.6, +11.1]}
+\newcommand{\rrHFiveAucMag}{9.2}
+\newcommand{\rrHFiveAucP}{0.003}
+\newcommand{\rrHFiveAucPraw}{\ensuremath{9.8\times10^{-4}}}
+\newcommand{\rrHFiveAucR}{+1.00}
+\newcommand{\rrHFiveLastCI}{[\ensuremath{-}7.5, \ensuremath{-}3.8]}
+\newcommand{\rrHFiveLastD}{\ensuremath{-}5.6}
+\newcommand{\rrHFiveLastHL}{\ensuremath{-}5.5}
+\newcommand{\rrHFiveLastHLCI}{[\ensuremath{-}7.9, \ensuremath{-}3.0]}
+\newcommand{\rrHFiveLastMag}{5.6}
+\newcommand{\rrHFiveLastP}{0.003}
+\newcommand{\rrHFiveLastPraw}{\ensuremath{9.8\times10^{-4}}}
+\newcommand{\rrHFiveLastR}{\ensuremath{-}1.00}
+\newcommand{\rrHSevenEighthCI}{[+5.6, +7.8]}
+\newcommand{\rrHSevenEighthD}{+6.7}
+\newcommand{\rrHSevenEighthHL}{+6.7}
+\newcommand{\rrHSevenEighthHLCI}{[+5.0, +8.3]}
+\newcommand{\rrHSevenEighthLin}{93.6}
+\newcommand{\rrHSevenEighthMag}{6.7}
+\newcommand{\rrHSevenEighthP}{0.031}
+\newcommand{\rrHSevenEighthPraw}{0.008}
+\newcommand{\rrHSevenEighthQk}{86.5}
+\newcommand{\rrHSevenEighthR}{+1.00}
+\newcommand{\rrHSevenHalfCI}{[+5.1, +5.9]}
+\newcommand{\rrHSevenHalfD}{+5.5}
+\newcommand{\rrHSevenHalfHL}{+5.4}
+\newcommand{\rrHSevenHalfHLCI}{[+4.9, +6.1]}
+\newcommand{\rrHSevenHalfLin}{93.7}
+\newcommand{\rrHSevenHalfMag}{5.5}
+\newcommand{\rrHSevenHalfP}{0.031}
+\newcommand{\rrHSevenHalfPraw}{0.008}
+\newcommand{\rrHSevenHalfQk}{88.5}
+\newcommand{\rrHSevenHalfR}{+1.00}
+\newcommand{\rrHSevenOneCI}{[+4.5, +5.5]}
+\newcommand{\rrHSevenOneD}{+5.1}
+\newcommand{\rrHSevenOneHL}{+5.3}
+\newcommand{\rrHSevenOneHLCI}{[+4.3, +5.7]}
+\newcommand{\rrHSevenOneLin}{93.6}
+\newcommand{\rrHSevenOneMag}{5.1}
+\newcommand{\rrHSevenOneP}{0.031}
+\newcommand{\rrHSevenOnePraw}{0.008}
+\newcommand{\rrHSevenOneQk}{88.6}
+\newcommand{\rrHSevenOneR}{+1.00}
+\newcommand{\rrHSevenQuarterCI}{[+4.4, +5.4]}
+\newcommand{\rrHSevenQuarterD}{+4.9}
+\newcommand{\rrHSevenQuarterHL}{+4.8}
+\newcommand{\rrHSevenQuarterHLCI}{[+4.1, +5.6]}
+\newcommand{\rrHSevenQuarterLin}{93.6}
+\newcommand{\rrHSevenQuarterMag}{4.9}
+\newcommand{\rrHSevenQuarterP}{0.031}
+\newcommand{\rrHSevenQuarterPraw}{0.008}
+\newcommand{\rrHSevenQuarterQk}{88.7}
+\newcommand{\rrHSevenQuarterR}{+1.00}
+\newcommand{\rrHeaderBytes}{12}
+\newcommand{\rrJAccLinearNone}{93.4}
+\newcommand{\rrJAccPerm}{79.0}
+\newcommand{\rrJAccQEight}{85.0}
+\newcommand{\rrJAccQFour}{88.7}
+\newcommand{\rrJAccWa}{85.7}
+\newcommand{\rrJAccWaExt}{88.8}
+\newcommand{\rrJDAccNone}{+69.74}
+\newcommand{\rrJDAccPerm}{+6.62}
+\newcommand{\rrJDAccQEight}{+0.65}
+\newcommand{\rrJDAccTkFive}{+61.43}
+\newcommand{\rrJDAccTkOneZero}{+59.56}
+\newcommand{\rrJDAccTkTwo}{+64.51}
+\newcommand{\rrJDAccTkTwoZero}{+74.67}
+\newcommand{\rrJDAucNone}{+48.42}
+\newcommand{\rrJDAucPerm}{+3.41}
+\newcommand{\rrJDAucQEight}{-18.12}
+\newcommand{\rrJDAucTkFive}{+30.63}
+\newcommand{\rrJDAucTkOneZero}{+32.63}
+\newcommand{\rrJDAucTkTwo}{+37.30}
+\newcommand{\rrJDAucTkTwoZero}{+45.14}
+\newcommand{\rrJFloorTwoSigma}{4.30}
+\newcommand{\rrJNSeeds}{16}
+\newcommand{\rrJROneA}{not confirmed}
+\newcommand{\rrJROneB}{confirmed}
+\newcommand{\rrJSigmaWa}{2.15}
+\newcommand{\rrJsdGeo}{0.15}
+\newcommand{\rrLastEfBothQEight}{85.4}
+\newcommand{\rrLastEfBothTkFive}{24.2}
+\newcommand{\rrLastEfBothTkTwenty}{11.6}
+\newcommand{\rrLastEfBothWa}{79.6}
+\newcommand{\rrLastEfBothWaExt}{72.9}
+\newcommand{\rrLastEfClientTkTwenty}{76.9}
+\newcommand{\rrLastEfClientWa}{76.8}
+\newcommand{\rrLastEfNoneQEight}{85.4}
+\newcommand{\rrLastEfNoneTkFive}{85.7}
+\newcommand{\rrLastEfNoneTkTwenty}{88.1}
+\newcommand{\rrLastEfNoneWa}{77.0}
+\newcommand{\rrLastEfNoneWaExt}{83.9}
+\newcommand{\rrLastEfServerTkTwenty}{10.9}
+\newcommand{\rrLastEfServerWa}{78.6}
+\newcommand{\rrLastQFour}{85.9}
+\newcommand{\rrLastWa}{79.6}
+\newcommand{\rrLastWaExt}{72.9}
+\newcommand{\rrLowWaVsQFourAucCI}{[\ensuremath{-}26.9, \ensuremath{-}25.5]}
+\newcommand{\rrLowWaVsQFourAucD}{\ensuremath{-}26.2}
+\newcommand{\rrLowWaVsQFourAucHL}{\ensuremath{-}26.3}
+\newcommand{\rrLowWaVsQFourAucHLCI}{[\ensuremath{-}27.2, \ensuremath{-}25.4]}
+\newcommand{\rrLowWaVsQFourAucMag}{26.2}
+\newcommand{\rrLowWaVsQFourAucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrLowWaVsQFourAucR}{\ensuremath{-}1.00}
+\newcommand{\rrLowWaVsQFourCI}{[+2.2, +5.1]}
+\newcommand{\rrLowWaVsQFourD}{+3.7}
+\newcommand{\rrLowWaVsQFourHL}{+3.6}
+\newcommand{\rrLowWaVsQFourHLCI}{[+1.9, +5.4]}
+\newcommand{\rrLowWaVsQFourMag}{3.7}
+\newcommand{\rrLowWaVsQFourPraw}{\ensuremath{2.1\times10^{-4}}}
+\newcommand{\rrLowWaVsQFourR}{+0.94}
+\newcommand{\rrMarginTwentyAucCI}{[\ensuremath{-}11.4, \ensuremath{-}8.6]}
+\newcommand{\rrMarginTwentyAucD}{\ensuremath{-}9.9}
+\newcommand{\rrMarginTwentyAucHL}{\ensuremath{-}9.8}
+\newcommand{\rrMarginTwentyAucHLCI}{[\ensuremath{-}11.3, \ensuremath{-}8.4]}
+\newcommand{\rrMarginTwentyAucMag}{9.9}
+\newcommand{\rrMarginTwentyAucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrMarginTwentyAucR}{\ensuremath{-}1.00}
+\newcommand{\rrMarginTwentyCI}{[\ensuremath{-}3.2, +0.2]}
+\newcommand{\rrMarginTwentyD}{\ensuremath{-}1.4}
+\newcommand{\rrMarginTwentyHL}{\ensuremath{-}1.1}
+\newcommand{\rrMarginTwentyHLCI}{[\ensuremath{-}3.3, +0.7]}
+\newcommand{\rrMarginTwentyMag}{1.4}
+\newcommand{\rrMarginTwentyPraw}{0.187}
+\newcommand{\rrMarginTwentyR}{\ensuremath{-}0.38}
+\newcommand{\rrMinWaExtSeed}{87.2}
+\newcommand{\rrMlpVsLinAucCI}{[\ensuremath{-}2.4, \ensuremath{-}1.9]}
+\newcommand{\rrMlpVsLinAucD}{\ensuremath{-}2.1}
+\newcommand{\rrMlpVsLinAucHL}{\ensuremath{-}2.1}
+\newcommand{\rrMlpVsLinAucHLCI}{[\ensuremath{-}2.4, \ensuremath{-}1.8]}
+\newcommand{\rrMlpVsLinAucMag}{2.1}
+\newcommand{\rrMlpVsLinAucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrMlpVsLinAucR}{\ensuremath{-}1.00}
+\newcommand{\rrMlpVsLinCI}{[+0.3, +0.9]}
+\newcommand{\rrMlpVsLinD}{+0.6}
+\newcommand{\rrMlpVsLinHL}{+0.6}
+\newcommand{\rrMlpVsLinHLCI}{[+0.2, +0.9]}
+\newcommand{\rrMlpVsLinMag}{0.6}
+\newcommand{\rrMlpVsLinPraw}{0.001}
+\newcommand{\rrMlpVsLinR}{+0.87}
+\newcommand{\rrNBoot}{2{,}000}
+\newcommand{\rrNConfigs}{292}
+\newcommand{\rrNDupJobs}{8}
+\newcommand{\rrNMismatch}{0}
+\newcommand{\rrNPassPlanet}{3{,}105}
+\newcommand{\rrNPassWalker}{3{,}527}
+\newcommand{\rrNRunsAll}{5{,}782}
+\newcommand{\rrNRunsMain}{4{,}622}
+\newcommand{\rrNRunsWaveFive}{672}
+\newcommand{\rrNRunsWaveSix}{480}
+\newcommand{\rrNSeeds}{16}
+\newcommand{\rrParamsLinear}{5{,}130}
+\newcommand{\rrParamsLinearResisc}{23{,}085}
+\newcommand{\rrParamsMlp}{19{,}361}
+\newcommand{\rrParamsQikan}{20{,}362}
+\newcommand{\rrParamsQikanResisc}{25{,}003}
+\newcommand{\rrPassMedianPlanet}{360}
+\newcommand{\rrPassMedianWalker}{439}
+\newcommand{\rrPassPerSatDay}{22}
+\newcommand{\rrPayloadLinearKB}{20.5}
+\newcommand{\rrPayloadLinearResiscKB}{92.4}
+\newcommand{\rrPayloadMlpKB}{77.5}
+\newcommand{\rrPayloadQikanKB}{81.5}
+\newcommand{\rrPayloadQikanQEightKB}{20.4}
+\newcommand{\rrPayloadQikanQFourKB}{10.2}
+\newcommand{\rrPayloadQikanTkTwentyKB}{12.2}
+\newcommand{\rrPayloadQikanTkTwoKB}{1.0}
+\newcommand{\rrROneAaccCI}{[\ensuremath{-}0.7, +2.0]}
+\newcommand{\rrROneAaccD}{+0.6}
+\newcommand{\rrROneAaccHL}{+0.8}
+\newcommand{\rrROneAaccHLCI}{[\ensuremath{-}1.0, +2.3]}
+\newcommand{\rrROneAaccMag}{0.6}
+\newcommand{\rrROneAaccP}{0.433}
+\newcommand{\rrROneAaccPraw}{0.433}
+\newcommand{\rrROneAaccR}{+0.24}
+\newcommand{\rrROneAaucCI}{[\ensuremath{-}19.0, \ensuremath{-}17.1]}
+\newcommand{\rrROneAaucD}{\ensuremath{-}18.1}
+\newcommand{\rrROneAaucHL}{\ensuremath{-}18.4}
+\newcommand{\rrROneAaucHLCI}{[\ensuremath{-}18.9, \ensuremath{-}17.4]}
+\newcommand{\rrROneAaucMag}{18.1}
+\newcommand{\rrROneAaucP}{\ensuremath{2.1\times10^{-4}}}
+\newcommand{\rrROneAaucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrROneAaucR}{\ensuremath{-}1.00}
+\newcommand{\rrROneAlastCI}{[\ensuremath{-}7.1, \ensuremath{-}4.3]}
+\newcommand{\rrROneAlastD}{\ensuremath{-}5.8}
+\newcommand{\rrROneAlastHL}{\ensuremath{-}6.1}
+\newcommand{\rrROneAlastHLCI}{[\ensuremath{-}7.4, \ensuremath{-}4.6]}
+\newcommand{\rrROneAlastMag}{5.8}
+\newcommand{\rrROneAlastP}{\ensuremath{2.1\times10^{-4}}}
+\newcommand{\rrROneAlastPraw}{\ensuremath{9.2\times10^{-5}}}
+\newcommand{\rrROneAlastR}{\ensuremath{-}0.97}
+\newcommand{\rrROneBaccCI}{[+3.8, +9.2]}
+\newcommand{\rrROneBaccD}{+6.6}
+\newcommand{\rrROneBaccHL}{+6.8}
+\newcommand{\rrROneBaccHLCI}{[+3.5, +10.1]}
+\newcommand{\rrROneBaccMag}{6.6}
+\newcommand{\rrROneBaccP}{\ensuremath{8.5\times10^{-4}}}
+\newcommand{\rrROneBaccPraw}{\ensuremath{4.3\times10^{-4}}}
+\newcommand{\rrROneBaccR}{+0.91}
+\newcommand{\rrROneBaucCI}{[+2.4, +4.5]}
+\newcommand{\rrROneBaucD}{+3.4}
+\newcommand{\rrROneBaucHL}{+3.2}
+\newcommand{\rrROneBaucHLCI}{[+2.2, +4.4]}
+\newcommand{\rrROneBaucMag}{3.4}
+\newcommand{\rrROneBaucP}{\ensuremath{2.1\times10^{-4}}}
+\newcommand{\rrROneBaucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrROneBaucR}{+1.00}
+\newcommand{\rrROneBlastCI}{[+1.6, +5.7]}
+\newcommand{\rrROneBlastD}{+3.5}
+\newcommand{\rrROneBlastHL}{+2.9}
+\newcommand{\rrROneBlastHLCI}{[+0.9, +5.5]}
+\newcommand{\rrROneBlastMag}{3.5}
+\newcommand{\rrROneBlastP}{0.004}
+\newcommand{\rrROneBlastPraw}{0.004}
+\newcommand{\rrROneBlastR}{+0.78}
+\newcommand{\rrROneNoneaccCI}{[+65.5, +73.5]}
+\newcommand{\rrROneNoneaccD}{+69.7}
+\newcommand{\rrROneNoneaccHL}{+70.5}
+\newcommand{\rrROneNoneaccHLCI}{[+64.5, +75.1]}
+\newcommand{\rrROneNoneaccMag}{69.7}
+\newcommand{\rrROneNoneaccP}{\ensuremath{2.1\times10^{-4}}}
+\newcommand{\rrROneNoneaccPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrROneNoneaccR}{+1.00}
+\newcommand{\rrROneNoneaucCI}{[+44.5, +51.8]}
+\newcommand{\rrROneNoneaucD}{+48.4}
+\newcommand{\rrROneNoneaucHL}{+48.8}
+\newcommand{\rrROneNoneaucHLCI}{[+43.4, +53.3]}
+\newcommand{\rrROneNoneaucMag}{48.4}
+\newcommand{\rrROneNoneaucP}{\ensuremath{2.1\times10^{-4}}}
+\newcommand{\rrROneNoneaucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrROneNoneaucR}{+1.00}
+\newcommand{\rrROneNonelastCI}{[+59.9, +66.9]}
+\newcommand{\rrROneNonelastD}{+63.7}
+\newcommand{\rrROneNonelastHL}{+64.3}
+\newcommand{\rrROneNonelastHLCI}{[+59.6, +68.5]}
+\newcommand{\rrROneNonelastMag}{63.7}
+\newcommand{\rrROneNonelastP}{\ensuremath{2.1\times10^{-4}}}
+\newcommand{\rrROneNonelastPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrROneNonelastR}{+1.00}
+\newcommand{\rrROneTkTwentyaccCI}{[+71.9, +77.4]}
+\newcommand{\rrROneTkTwentyaccD}{+74.7}
+\newcommand{\rrROneTkTwentyaccHL}{+74.8}
+\newcommand{\rrROneTkTwentyaccHLCI}{[+71.5, +77.8]}
+\newcommand{\rrROneTkTwentyaccMag}{74.7}
+\newcommand{\rrROneTkTwentyaccP}{\ensuremath{2.1\times10^{-4}}}
+\newcommand{\rrROneTkTwentyaccPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrROneTkTwentyaccR}{+1.00}
+\newcommand{\rrROneTkTwentyaucCI}{[+43.5, +47.0]}
+\newcommand{\rrROneTkTwentyaucD}{+45.1}
+\newcommand{\rrROneTkTwentyaucHL}{+45.1}
+\newcommand{\rrROneTkTwentyaucHLCI}{[+43.0, +47.4]}
+\newcommand{\rrROneTkTwentyaucMag}{45.1}
+\newcommand{\rrROneTkTwentyaucP}{\ensuremath{2.1\times10^{-4}}}
+\newcommand{\rrROneTkTwentyaucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrROneTkTwentyaucR}{+1.00}
+\newcommand{\rrROneTkTwentylastCI}{[+65.7, +70.4]}
+\newcommand{\rrROneTkTwentylastD}{+68.0}
+\newcommand{\rrROneTkTwentylastHL}{+67.9}
+\newcommand{\rrROneTkTwentylastHLCI}{[+65.3, +71.1]}
+\newcommand{\rrROneTkTwentylastMag}{68.0}
+\newcommand{\rrROneTkTwentylastP}{\ensuremath{2.1\times10^{-4}}}
+\newcommand{\rrROneTkTwentylastPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrROneTkTwentylastR}{+1.00}
+\newcommand{\rrROneTkTwoaccCI}{[+59.7, +68.4]}
+\newcommand{\rrROneTkTwoaccD}{+64.5}
+\newcommand{\rrROneTkTwoaccHL}{+65.9}
+\newcommand{\rrROneTkTwoaccHLCI}{[+60.0, +70.2]}
+\newcommand{\rrROneTkTwoaccMag}{64.5}
+\newcommand{\rrROneTkTwoaccP}{\ensuremath{2.1\times10^{-4}}}
+\newcommand{\rrROneTkTwoaccPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrROneTkTwoaccR}{+1.00}
+\newcommand{\rrROneTkTwoaucCI}{[+33.6, +40.4]}
+\newcommand{\rrROneTkTwoaucD}{+37.3}
+\newcommand{\rrROneTkTwoaucHL}{+38.2}
+\newcommand{\rrROneTkTwoaucHLCI}{[+33.8, +41.4]}
+\newcommand{\rrROneTkTwoaucMag}{37.3}
+\newcommand{\rrROneTkTwoaucP}{\ensuremath{2.1\times10^{-4}}}
+\newcommand{\rrROneTkTwoaucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrROneTkTwoaucR}{+1.00}
+\newcommand{\rrROneTkTwolastCI}{[+54.9, +62.3]}
+\newcommand{\rrROneTkTwolastD}{+59.0}
+\newcommand{\rrROneTkTwolastHL}{+59.3}
+\newcommand{\rrROneTkTwolastHLCI}{[+55.5, +63.2]}
+\newcommand{\rrROneTkTwolastMag}{59.0}
+\newcommand{\rrROneTkTwolastP}{\ensuremath{2.1\times10^{-4}}}
+\newcommand{\rrROneTkTwolastPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrROneTkTwolastR}{+1.00}
+\newcommand{\rrRTwoCI}{[+10.5, +15.7]}
+\newcommand{\rrRTwoD}{+13.1}
+\newcommand{\rrRTwoHL}{+13.0}
+\newcommand{\rrRTwoHLCI}{[+9.9, +16.3]}
+\newcommand{\rrRTwoMag}{13.1}
+\newcommand{\rrRTwoP}{\ensuremath{6.1\times10^{-5}}}
+\newcommand{\rrRTwoPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrRTwoR}{+1.00}
+\newcommand{\rrRTwoXCI}{[+10.0, +18.6]}
+\newcommand{\rrRTwoXD}{+14.0}
+\newcommand{\rrRTwoXHL}{+11.8}
+\newcommand{\rrRTwoXHLCI}{[+8.5, +19.8]}
+\newcommand{\rrRTwoXMag}{14.0}
+\newcommand{\rrRTwoXP}{\ensuremath{6.1\times10^{-5}}}
+\newcommand{\rrRTwoXPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrRTwoXR}{+1.00}
+\newcommand{\rrReplicaQEightEF}{0.001}
+\newcommand{\rrReplicaQEightNoEF}{0.000}
+\newcommand{\rrReplicaRounds}{40}
+\newcommand{\rrReplicaTkFiveEF}{332}
+\newcommand{\rrReplicaTkFiveNoEF}{0.083}
+\newcommand{\rrReplicaTkTwentyEF}{132}
+\newcommand{\rrReplicaTkTwentyNoEF}{0.035}
+\newcommand{\rrSdEfBothQEight}{2.2}
+\newcommand{\rrSdEfBothTkFive}{9.9}
+\newcommand{\rrSdEfBothTkTwenty}{5.1}
+\newcommand{\rrSdEfBothWa}{2.2}
+\newcommand{\rrSdEfBothWaExt}{0.7}
+\newcommand{\rrSdEfClientTkTwenty}{18.4}
+\newcommand{\rrSdEfClientWa}{7.0}
+\newcommand{\rrSdEfNoneQEight}{2.3}
+\newcommand{\rrSdEfNoneTkFive}{1.9}
+\newcommand{\rrSdEfNoneTkTwenty}{0.8}
+\newcommand{\rrSdEfNoneWa}{6.3}
+\newcommand{\rrSdEfNoneWaExt}{0.5}
+\newcommand{\rrSdEfServerTkTwenty}{5.1}
+\newcommand{\rrSdEfServerWa}{2.6}
+\newcommand{\rrSdFcHighPerm}{1.1}
+\newcommand{\rrSdFcHighQEight}{0.7}
+\newcommand{\rrSdFcHighQFour}{0.8}
+\newcommand{\rrSdFcHighTkFive}{1.0}
+\newcommand{\rrSdFcHighTkTwenty}{14.6}
+\newcommand{\rrSdFcHighWa}{0.6}
+\newcommand{\rrSdFcHighWaExt}{0.7}
+\newcommand{\rrSdFcLowPerm}{2.5}
+\newcommand{\rrSdFcLowQEight}{7.4}
+\newcommand{\rrSdFcLowQFour}{3.5}
+\newcommand{\rrSdFcLowTkFive}{0.9}
+\newcommand{\rrSdFcLowTkTwenty}{2.6}
+\newcommand{\rrSdFcLowWa}{21.6}
+\newcommand{\rrSdFcLowWaExt}{10.4}
+\newcommand{\rrSdFcOnePerm}{9.7}
+\newcommand{\rrSdFcOneQEight}{11.3}
+\newcommand{\rrSdFcOneQFour}{7.2}
+\newcommand{\rrSdFcOneTkTwenty}{4.5}
+\newcommand{\rrSdFcOneWa}{9.4}
+\newcommand{\rrSdFcOneWaExt}{5.6}
+\newcommand{\rrSdFcPerm}{10.3}
+\newcommand{\rrSdFcQEight}{2.3}
+\newcommand{\rrSdFcQFour}{0.6}
+\newcommand{\rrSdFcTkFive}{0.7}
+\newcommand{\rrSdFcTkTwenty}{18.4}
+\newcommand{\rrSdFcWa}{7.0}
+\newcommand{\rrSdFcWaExt}{0.6}
+\newcommand{\rrSdWa}{2.2}
+\newcommand{\rrShareNoneDownWa}{77}
+\newcommand{\rrShareQEightDownWa}{22}
+\newcommand{\rrShareQEightUpWa}{77}
+\newcommand{\rrShareQFourUpWaExt}{17}
+\newcommand{\rrShareTkTwentyUpWa}{15}
+\newcommand{\rrShareTopkUpWa}{23}
+\newcommand{\rrShareTopkUpWaLow}{100}
+\newcommand{\rrSigmaWa}{2.15}
+\newcommand{\rrSkewWaVsQEightCI}{[\ensuremath{-}0.8, +7.6]}
+\newcommand{\rrSkewWaVsQEightD}{+3.1}
+\newcommand{\rrSkewWaVsQEightHL}{+2.2}
+\newcommand{\rrSkewWaVsQEightHLCI}{[\ensuremath{-}1.5, +7.1]}
+\newcommand{\rrSkewWaVsQEightMag}{3.1}
+\newcommand{\rrSkewWaVsQEightPraw}{0.175}
+\newcommand{\rrSkewWaVsQEightR}{+0.40}
+\newcommand{\rrTorchVersion}{2.11.0}
+\newcommand{\rrUpOkQEightLow}{0}
+\newcommand{\rrUpOkQFourLow}{76}
+\newcommand{\rrWaExtVsQFourAucCI}{[\ensuremath{-}11.3, \ensuremath{-}9.1]}
+\newcommand{\rrWaExtVsQFourAucD}{\ensuremath{-}10.2}
+\newcommand{\rrWaExtVsQFourAucHL}{\ensuremath{-}9.9}
+\newcommand{\rrWaExtVsQFourAucHLCI}{[\ensuremath{-}11.5, \ensuremath{-}9.0]}
+\newcommand{\rrWaExtVsQFourAucMag}{10.2}
+\newcommand{\rrWaExtVsQFourAucPraw}{\ensuremath{3.1\times10^{-5}}}
+\newcommand{\rrWaExtVsQFourAucR}{\ensuremath{-}1.00}
+\newcommand{\rrWaExtVsQFourCI}{[\ensuremath{-}0.4, +0.5]}
+\newcommand{\rrWaExtVsQFourD}{+0.1}
+\newcommand{\rrWaExtVsQFourHL}{+0.1}
+\newcommand{\rrWaExtVsQFourHLCI}{[\ensuremath{-}0.4, +0.6]}
+\newcommand{\rrWaExtVsQFourMag}{0.1}
+\newcommand{\rrWaExtVsQFourPraw}{0.679}
+\newcommand{\rrWaExtVsQFourR}{+0.12}
+\newcommand{\rrWaVsQFourCI}{[\ensuremath{-}4.2, \ensuremath{-}2.1]}
+\newcommand{\rrWaVsQFourD}{\ensuremath{-}3.1}
+\newcommand{\rrWaVsQFourHL}{\ensuremath{-}3.0}
+\newcommand{\rrWaVsQFourHLCI}{[\ensuremath{-}4.3, \ensuremath{-}1.7]}
+\newcommand{\rrWaVsQFourMag}{3.1}
+\newcommand{\rrWaVsQFourPraw}{\ensuremath{6.1\times10^{-5}}}
+\newcommand{\rrWaVsQFourR}{\ensuremath{-}0.99}
