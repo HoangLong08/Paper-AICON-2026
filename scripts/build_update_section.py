@@ -29,7 +29,6 @@ import hashlib
 import json
 import os
 import re
-import subprocess
 import sys
 from pathlib import Path
 
@@ -107,14 +106,6 @@ def sha12(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()[:12]
 
 
-def git_head() -> str:
-    try:
-        return subprocess.run(["git", "rev-parse", "--short=12", "HEAD"], cwd=ROOT, capture_output=True,
-                              text=True, check=True).stdout.strip()
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        return "?"
-
-
 def build_macros() -> dict[str, str]:
     src: dict[str, str] = {}
     for p in SRC_MACROS:
@@ -138,11 +129,13 @@ def build_macros() -> dict[str, str]:
         "% SINH TỰ ĐỘNG bởi scripts/build_update_section.py -- KHÔNG sửa tay.",
         "% Macro của chiến dịch chạy lại (16 seed + ablation), đổi tên với tiền tố `rr`",
         "% để không đụng macro của phần cũ (tables/macros.tex).",
+        # Chỉ ghi sha12 nguồn (không ghi HEAD): sinh lại cùng nguồn phải ra file y hệt.
+        # Commit của lần đóng gói nằm trong README-overleaf.md của zip.
         f"% Nguồn: journal/tables/paper_macros.tex sha12 {sha12(SRC_MACROS[0])}, "
-        f"journal/tables/macros.tex sha12 {sha12(SRC_MACROS[1])}; commit {git_head()}.",
+        f"journal/tables/macros.tex sha12 {sha12(SRC_MACROS[1])}.",
     ]
     body = [f"\\newcommand{{\\{n}}}{{{v}}}" for n, v in sorted(out.items())]
-    (OUT_TAB / "macros_update.tex").write_text("\n".join(hdr + body) + "\n", encoding="utf-8")
+    (OUT_TAB / "macros_update.tex").write_text("\n".join(hdr + body) + "\n", encoding="utf-8", newline="\n")
     return out
 
 
@@ -262,7 +255,7 @@ Claim in this paper & Original & Rerun & Status \\
 \end{{table}}
 """
     _check_used(tex, defined, "tab_update_verdicts")
-    (OUT_TAB / "tab_update_verdicts.tex").write_text(tex, encoding="utf-8")
+    (OUT_TAB / "tab_update_verdicts.tex").write_text(tex, encoding="utf-8", newline="\n")
 
     rows = "\n".join(f"{a} & {b} & {c} \\\\" for a, b, c in TRADEOFF_ROWS)
     tex = rf"""% SINH TỰ ĐỘNG bởi scripts/build_update_section.py -- KHÔNG sửa tay.
@@ -284,7 +277,7 @@ Trade-off & Evidence & Practical choice \\
 \end{{table}}
 """
     _check_used(tex, defined, "tab_update_tradeoffs")
-    (OUT_TAB / "tab_update_tradeoffs.tex").write_text(tex, encoding="utf-8")
+    (OUT_TAB / "tab_update_tradeoffs.tex").write_text(tex, encoding="utf-8", newline="\n")
 
 
 # ---------------------------------------------------------------- hình
