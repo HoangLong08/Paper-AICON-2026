@@ -88,9 +88,12 @@ Bài học: hàng đợi đẩy chạy nền (kể cả process tách riêng) CH
 
 ## Việc kế tiếp
 
-1. ~~Khôi phục bài hội nghị~~: xong ngày 05/12.
-2. `journal/REPORT.md` v2 (cập nhật 16 seed + ablation + trade-off) → `p5-results-pack.zip` → trang báo cáo riêng tư cho thầy.
-3. Bản thảo journal: tạm dừng, chờ thầy quyết.
+1. ~~Khôi phục bài hội nghị~~: xong ngày 05/12 (commit `4c764d3`, `paper-overleaf.zip` đóng gói lại).
+2. ~~`journal/REPORT.md` v2 → `p5-results-pack.zip` → trang báo cáo riêng tư~~: xong ngày 05/12.
+   - REPORT v2 và cờ `--results-only` ở commit `e545204`. Gói biên dịch lại được `results_book` (14 trang).
+   - Trang riêng tư "Cập nhật paper 5": https://claude.ai/artifact/Rhx7QGCYeqJ7fEYwcVUMyG (chỉ chủ sở hữu xem; chia sẻ cho thầy từ menu Share trên claude.ai).
+3. Người dùng gửi thầy: link trang + `p5-results-pack.zip` + `paper-overleaf.zip`.
+4. Bản thảo journal: tạm dừng, chờ thầy quyết.
 
 ## Quyết định đã chốt (không mở lại nếu không có lý do mới)
 
