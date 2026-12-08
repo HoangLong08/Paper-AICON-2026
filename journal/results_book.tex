@@ -12,13 +12,13 @@
 \newcommand{\tabfile}[1]{\IfFileExists{tables/#1.tex}{\input{tables/#1}}{}}
 
 \begin{document}
-\title{Update Compression for Federated Learning over LEO Constellations:\\ Journal-Extension Results Book}
-\author{Internal document for the authors. Every number is generated from \texttt{results/j/} (deterministic harness,
-16 seeds per cell) by the scripts named in the header of this file.}
+\title{Window-Aware Compression for FL over LEO Constellations:\\ Final Results (16 Seeds, Ablations, Trade-offs)}
+\author{Every number is generated from \texttt{results/j/} (deterministic harness, 16 seeds per cell) by the scripts
+named in the header of this file.}
 \maketitle
 
 \begin{abstract}
-This book collects every table and figure of the journal extension, with draft captions. The confirmatory tests
+This book collects every table and figure of the rerun. The confirmatory tests
 (R1 replication of H1, R2 second-dataset mechanism check, H5 Pareto ladder, H7 small head against the
 quantum-inspired head under the uplink assumption) were fixed in preregistration Amendment~4 before any run; all
 other material is exploratory and is labelled as such. Ablation A3 exposed an implementation error: server-side
@@ -27,7 +27,9 @@ satellite replica. Every fixed top-$k$ baseline therefore measures this error, a
 day-7 accuracy of window-aware scheduling with the preregistered ladder by about 5 points (85.7\% against 80.6\%
 under the correct design). The confirmatory verdicts are reported as computed on the preregistered design;
 Section~\ref{sec:efcorr} reports the same tests under the correct design, mapped to keep, qualify or withdraw by a
-rule fixed before those runs were seen (Amendments~5 and~6).
+rule fixed before those runs were seen (Amendments~5 and~6). Amendment~7 re-tested the corrected design on fresh
+seeds 16--31: the replication family is confirmed, and none of four scarce-contact regimes shows value for window
+information (Table~\ref{tab:A7}).
 \end{abstract}
 
 \section{Setting, definitions and reproducibility}\label{sec:setting}
@@ -41,7 +43,7 @@ partition, initialisation and SGD order, while all seeds share one SGP4 pass sch
 signed-rank, pairs with zero difference dropped, exact null when there are no ties; Holm within each declared
 family; seed-level bootstrap 95\% CI of the mean difference (2{,}000 resamples); Hodges--Lehmann estimate with exact
 signed-rank CI for confirmatory tests. In tables, $\pm$ is the standard deviation over seeds. \textbf{Determinism.}
-All 4{,}630 runs executed on Intel Xeon @\,2.20\,GHz Kaggle CPUs with torch 2.11.0 (CPU build), AVX2 kernels,
+All runs, including the error-feedback and fresh-seed waves, executed on Intel Xeon @\,2.20\,GHz Kaggle CPUs with torch 2.11.0 (CPU build), AVX2 kernels,
 \texttt{MKL\_CBWR=COMPATIBLE,STRICT}, oneDNN off and one thread; repeated jobs and canaries are bit-identical across
 notebooks on that CPU model. Reproducibility across CPU vendors is not established (an AMD notebook diverged before
 the pinning was adopted). RESISC45 features were extracted once on a GPU and are distributed by hash.
@@ -99,7 +101,7 @@ residual (Section~\ref{sec:efcorr}); their large gaps are not evidence for windo
 \caption{Sensitivity analysis. The same configuration under three error-feedback modes, 2.4\,kbps, $n=16$, bars:
 95\% CI. Open markers: preregistered design (EF on both sides; the server residual is added to a delta that already
 contains it). Filled: correct design (EF on the client only). Crosses: no EF. (a) EuroSAT accuracy at day 7,
-(b) EuroSAT normalised AUC, (c) RESISC45 accuracy at day 7. Missing markers: wave 5 pending.}
+(b) EuroSAT normalised AUC, (c) RESISC45 accuracy at day 7. Missing markers: configuration not run in that mode.}
 \label{fig:efcorr}
 \end{figure*}
 \tabfile{tab_F1}

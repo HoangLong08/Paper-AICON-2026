@@ -148,7 +148,7 @@ def tab_confirm():
     rows = [r for r in rows if r]
     if rows:
         sig2 = r1.get("floor_2sigma", float("nan"))
-        table("tab_confirmatory", "Confirmatory tests of the journal extension (preregistration Amendment~4), computed "
+        table("tab_confirmatory", "Confirmatory tests of the rerun (preregistration Amendment~4), computed "
               "on the preregistered design. $\\Delta$: mean paired difference in accuracy points (AUC points for the "
               "H5 primary row) with seed-level bootstrap 95\\% CI; HL: Hodges--Lehmann estimate (the estimand of the "
               "signed-rank test) with its exact signed-rank CI ($\\geq$95\\%); $r_\\mathrm{rb}$: matched-pairs "

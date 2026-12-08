@@ -95,7 +95,14 @@ Bài học: hàng đợi đẩy chạy nền (kể cả process tách riêng) CH
 2. ~~`journal/REPORT.md` v2 → `p5-results-pack.zip` → trang báo cáo riêng tư~~: xong ngày 05/12.
    - REPORT v2 và cờ `--results-only` ở commit `e545204`. Gói biên dịch lại được `results_book` (14 trang).
    - Trang riêng tư "Cập nhật paper 5": https://claude.ai/artifact/Rhx7QGCYeqJ7fEYwcVUMyG (chỉ chủ sở hữu xem; chia sẻ cho thầy từ menu Share trên claude.ai).
-3. Người dùng gửi thầy: link trang + `p5-results-pack.zip` + `paper-overleaf.zip`.
+3. ~~Người dùng gửi thầy: link trang + `p5-results-pack.zip` + `paper-overleaf.zip`~~. **Đổi ngày 08/12:** ý thầy chỉ cần **kết quả cuối cùng**, nên chỉ gửi **`journal/results_book.pdf`** (14 trang, đủ bảng và hình). Người dùng đã chọn.
+   - Đã sửa trước khi gửi:
+     - tiêu đề thành "Final Results (16 Seeds, Ablations, Trade-offs)", bỏ "journal extension / internal";
+     - tóm tắt thêm một câu về Amendment 7;
+     - bỏ caption lỗi thời "wave 5 pending";
+     - bỏ số run cũ 4.630.
+   - Caption của `tab_confirmatory` sửa ngay trong `build_tables_journal.py`.
+   - Mục 7 trong bài hội nghị: người dùng bảo "đừng quan tâm", nên để nguyên. `paper-overleaf.zip` hiện 21 trang.
 4. Bản thảo journal: tạm dừng, chờ thầy quyết.
 
 ## Quyết định đã chốt (không mở lại nếu không có lý do mới)
