@@ -345,7 +345,7 @@ def build_figure() -> None:
     OUT_FIG.mkdir(parents=True, exist_ok=True)
     # không cắt bbox: giữ đúng bề rộng khối chữ LNCS
     fig.savefig(OUT_FIG / "fig_update_a7.pdf", bbox_inches=None)
-    fig.savefig(OUT_FIG / "fig_update_a7.png", dpi=200, bbox_inches=None)
+    fig.savefig(OUT_FIG / "fig_update_a7.png", dpi=300, bbox_inches=None)  # 300 dpi: cũng gửi rời trong p5-figures.zip
     plt.close(fig)
 
 

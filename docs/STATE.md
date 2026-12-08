@@ -95,7 +95,11 @@ Bài học: hàng đợi đẩy chạy nền (kể cả process tách riêng) CH
 2. ~~`journal/REPORT.md` v2 → `p5-results-pack.zip` → trang báo cáo riêng tư~~: xong ngày 05/12.
    - REPORT v2 và cờ `--results-only` ở commit `e545204`. Gói biên dịch lại được `results_book` (14 trang).
    - Trang riêng tư "Cập nhật paper 5": https://claude.ai/artifact/Rhx7QGCYeqJ7fEYwcVUMyG (chỉ chủ sở hữu xem; chia sẻ cho thầy từ menu Share trên claude.ai).
-3. ~~Người dùng gửi thầy: link trang + `p5-results-pack.zip` + `paper-overleaf.zip`~~. **Đổi ngày 08/12:** ý thầy chỉ cần **kết quả cuối cùng**, nên chỉ gửi **`journal/results_book.pdf`** (14 trang, đủ bảng và hình). Người dùng đã chọn.
+3. ~~Người dùng gửi thầy: link trang + `p5-results-pack.zip` + `paper-overleaf.zip`~~. **Đổi ngày 08/12:** ý thầy là **chỉ kết quả, từng hình một, mỗi hình một file riêng**.
+   - Gửi thầy: **`p5-figures.zip`**, đóng bằng `python scripts/build_journal_pack.py --figures-only`.
+   - Gói gồm 11 hình kết quả, mỗi hình một PNG 300 dpi kèm PDF vector trong `pdf/`, cộng `00_danh_sach_hinh.txt` (mỗi hình cho thấy gì, commit).
+   - Bỏ ra hai hình không phải kết quả: sơ đồ harness và hình học pass.
+   - Trước đó (cũng ngày 08/12) đã tính gửi `journal/results_book.pdf`, nên đã sửa results book như dưới. Results book vẫn còn, nhưng không phải thứ gửi.
    - Đã sửa trước khi gửi:
      - tiêu đề thành "Final Results (16 Seeds, Ablations, Trade-offs)", bỏ "journal extension / internal";
      - tóm tắt thêm một câu về Amendment 7;
